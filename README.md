@@ -53,7 +53,7 @@ Choose Clerk for authentication, Turso for hosted data, TanStack Source for repo
 | Stage | What the agent does |
 |---|---|
 | [Discover](uniflow-web/references/discovery.md) | Interview in your language, resolve dependencies and agree on a first release |
-| [Visual Direction](uniflow-web/references/visual-direction.md) | Pick a preset, describe a custom theme or delegate the design. Shape the layout, illustrations, typography and motion through guided questions. |
+| [Visual Direction](uniflow-web/references/visual-direction.md) | Choose a preset, a custom theme or Apply all for four switchable accents. Use the compact layout and light/dark toggle. Shape the layout, illustrations, typography and motion through guided questions. |
 | [Specify](uniflow-web/references/verification.md) | Bind AEL requirements to code, acceptance examples and checks |
 | [Design](uniflow-web/references/web.md) | Use SolidJS and StyleX with isolated React-based Astryx controls and Glassart styling |
 | [Build](uniflow-web/references/architecture.md) | Use TanStack Start, Effect, Turso, Drizzle ORM, TanStack DB, Formisch, Valibot and Clerk where applicable |

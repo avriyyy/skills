@@ -10,13 +10,13 @@ Use the [discovery question protocol](discovery.md) in the user's language. Ask 
 
 ### Round one — palette
 
-Ask which theme fits the brand. Recommend one based on the audience and explain why. If the tool has room, present Sky (airy blue and lilac), Peach (warm and welcoming), Sage (natural and calm), Mist (quiet and neutral) and “Surprise me”. If choices are limited, first offer a recommended preset, more palettes and delegation. Show the remaining presets only if requested.
+Use the host question tool to ask which gradient accents the finished site should offer. Unless already decided, explicitly include **Apply all** (Indonesian **Terapkan semuanya**) alongside Sky, Peach, Sage and Mist. Explain that Apply all gives visitors four switchable gradients. If the tool limits choices, keep Apply all in the first round with a recommended preset and “More palettes”. Offer remaining presets in the follow-up. Preserve free text and delegation.
 
-Example question in Indonesian for a focus planner:
+> Aksen gradasi apa yang kamu mau? Pilih Sky, Peach, Sage, Mist, atau Terapkan semuanya agar pengunjung bisa mengganti aksen di navbar. Kamu juga bisa mengetik tema sendiri atau bilang “bebas”.
 
-> Tema apa yang kamu inginkan? Aku sarankan Sky karena biru mudanya memberi latar yang tenang untuk daftar tugas. Kamu juga bisa mengetik warna sendiri atau bilang “bebas”.
-
-Keep accent and light/dark preference independent. A design-time question does not imply a runtime theme picker.
+- **Apply all** enables the [four-sector accent switch](web.md#theme-control). Show one active gradient at a time, starting with Sky unless specified.
+- **Single preset or custom** keeps that palette fixed. Retain the circular light/dark toggle without the accent fan.
+- **Surprise me** delegates the decision. Never interpret it as a request to enable all accents automatically.
 
 ### Round two — composition and imagery
 

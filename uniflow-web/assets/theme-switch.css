@@ -1,0 +1,88 @@
+.ga-picker {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.ga-picker button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+}
+.ga-picker .ga-mode {
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: light-dark(#ffffff87, #ffffff15);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+.ga-mode img {
+  filter: invert(0);
+}
+.ga-mode[aria-pressed="true"] img {
+  filter: invert(1);
+}
+.ga-picker .ga-expand {
+  display: none;
+  background: none;
+  border: 0;
+  font-size: 20px;
+  width: 26px;
+  height: 44px;
+}
+.ga-fan {
+  position: absolute;
+  top: 100%;
+  left: 18px;
+  transform: translateX(-50%);
+  padding-top: 4px;
+  width: 168px;
+  z-index: 3;
+}
+.ga-fan svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 6px 12px #14163430);
+  transform-origin: 50% 0;
+  animation: unfold 0.18s ease-out;
+}
+.ga-fan path {
+  stroke: light-dark(white, #222532);
+  stroke-width: 2;
+  cursor: pointer;
+}
+.ga-fan path:is(:focus-visible, :hover) {
+  stroke: #353746;
+  outline: none;
+  stroke-width: 3;
+}
+.ga-fan text {
+  pointer-events: none;
+  fill: #161724;
+  font: bold 18px sans-serif;
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@media (any-pointer: coarse) {
+  .ga-picker .ga-expand {
+    display: grid;
+  }
+  .ga-mode {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .ga-fan {
+    left: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ga-fan svg {
+    animation: none;
+  }
+}

@@ -40,7 +40,7 @@ export function Preferences() {
 - Replace the sample action in panel.ts with the actual Astryx subtree. Keep one React root per cohesive surface. Update it with new props and dispose it on unmount. Keep Formisch and the source of truth for form values in Solid. Pass serializable values and event callbacks across the client boundary. Never pass framework-specific children or hooks between renderers.
 - Use StyleX `stylex.attrs` on Solid DOM elements and `stylex.props` for React DOM. Use documented Astryx variants, sizes and xstyle slots. Preserve component layout, spacing, radii, interaction, motion and loading states. Avoid additional blur or animated decoration.
 - Render meaningful content and critical navigation in Solid SSR. Keep an accessible native path for critical actions before hydration. The included panel is client-only, with a native fallback on load failure. Adapt the fallback when changing the action. Check keyboard and focus behavior on recovery.
-- Set data-glassart to sky, peach, sage, mist or a [custom theme](visual-direction.md) independently of light and dark mode. Use a labeled navbar picker if requested. Use data-ga-canvas once on a continuous background or on individual catalog stages.
+- Set data-glassart to sky, peach, sage, mist or a [custom theme](visual-direction.md) independently of light and dark mode. Follow the theme control below. Use data-ga-canvas once on a continuous background or on individual catalog stages.
 - Verify the production build, hydration, lazy chunk failure, unmount during import, mode changes and identity changes. Inspect actual computed fonts on headings, buttons and fields. Check the 40 paths, internal control icons and menus. Verify mobile wrapping, zoom, motion preferences and contrast across supported modes. Aim for 4.5:1 for normal text and 3:1 for large text and essential UI boundaries.
 
 ## Persistent navigation
@@ -48,3 +48,14 @@ export function Preferences() {
 For long landing pages with section links, default to a sticky topbar unless the brief specifies another behavior. Place it at the page root outside the hero and short or clipped containers. Use top: 0, an appropriate stacking order below dialogs, and a legible surface over scrolled content. Reserve the actual header height plus breathing room with scroll-padding on the scrolling element. Avoid duplicate navigation bars.
 
 Keep the brand and main action reachable on small screens. Give the menu button an accessible name, expanded state and controls relationship. Close on selection or Escape and return focus appropriately. Test at the beginning, middle and end of the page, direct fragment loads, keyboard focus, mobile widths and zoom. Confirm the bar stays visible and each target heading clears it.
+
+## Theme control
+
+Default to a circular navbar button that toggles Light and Dark on click or tap. Use the Glassart sun and moon icons and an accessible name. Respect the user's explicit mode, then saved settings, then system preference. Keep the Solid shell, Astryx Theme, portals and document color scheme synchronized.
+
+For **Apply all**, copy [ThemeSwitch.tsx](../assets/ThemeSwitch.tsx), [theme-switch.css](../assets/theme-switch.css) and the sun.svg and moon.svg files from [icons](../assets/icons/) with their relative paths intact. Render `<ThemeSwitch onMode={setMode} />` in the Solid navbar and pass the same mode signal to AstryxPanel. Use the Glassart CSS variables --ga-a and --ga-b for the page gradient. For a fixed accent, implement just the mode button and leave data-glassart unchanged.
+
+- Hovering the circle opens a semicircle directly below it. Divide it into four equal 45-degree sectors from left to right, Sky, Peach, Sage, Mist. Keep a continuous pointer path into the fan. Entering a sector immediately applies and saves that accent. Mark the active sector with a check.
+- Clicking the circle changes only mode. Touch users open the fan with a separate adjacent chevron and tap a sector. Keep the fan inside the viewport at both edges and above page content. Adapt the horizontal offset to the navbar layout.
+- Support ArrowDown from the circle, Tab between choices, Enter or Space to select, and Escape to dismiss. Respect reduced motion. Keep preferences local and tolerate storage failures.
+- Verify all eight mode and accent combinations, persisted selection, readable surfaces, sticky navigation, keyboard navigation and mobile tap targets. Use actual pointer movement through all four sectors.
