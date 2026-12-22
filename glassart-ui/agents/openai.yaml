@@ -1,4 +1,4 @@
 interface:
   display_name: "Glassart UI"
-  short_description: "Build interfaces with the Glassart design system"
-  default_prompt: "Use $glassart-ui to design and implement this interface with Glassart styling and interactions."
+  short_description: "Build and audit Glassart UI with anti-slop checks"
+  default_prompt: "Use $glassart-ui to build this interface around the user's main task, apply Glassart styling, and verify the interactions."

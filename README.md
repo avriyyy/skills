@@ -26,7 +26,7 @@ npx skills add avriyyy/skills --list
 
 ## Glassart UI
 
-Includes Wonder component references, design tokens, hand-drawn SVG icons, local fonts, motion guidance, and an [offline form example](glassart-ui/assets/form.html). No Wonder connection is needed after installation.
+Includes Wonder component references, design tokens, hand-drawn SVG icons, local fonts, motion guidance, and an [offline form example](glassart-ui/assets/form.html). The built-in [anti-slop UI checks](glassart-ui/references/ui-quality.md) cover layout, content, visual hierarchy, and working interactions. No separate skill or Wonder connection is required.
 
 Install only Glassart UI and follow the prompts to select your agent and installation scope.
 
