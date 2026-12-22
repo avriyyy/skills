@@ -6,7 +6,7 @@ A collection of reusable [Agent Skills](https://agentskills.io/specification). E
 
 | Skill | Use it for | Install |
 | --- | --- | --- |
-| [Glassart UI](glassart-ui/SKILL.md) | Apply Glassart colors to shadcn/ui with built-in anti-slop checks | [`glassart-ui`](#glassart-ui) |
+| [Glassart UI](glassart-ui/SKILL.md) | Build Astryx and StyleX interfaces with Glassart colors, typography, icons and anti-slop checks | [`glassart-ui`](#glassart-ui) |
 
 ## Installation
 
@@ -26,7 +26,7 @@ npx skills add avriyyy/skills --list
 
 ## Glassart UI
 
-Use shadcn/ui components with the [Glassart color theme](glassart-ui/assets/glassart.css). Sky, Peach, Sage, and Mist each support light and dark modes. Fonts, icons, spacing, radii, shadows, and interactions follow the selected shadcn preset. Glassart adds no blur or custom motion.
+Use Astryx components and StyleX with the [Glassart theme](glassart-ui/assets/glassart.css). Sky, Peach, Sage and Mist support light and dark modes. The skill bundles Patrick Hand, Nunito Sans and [40 hand-drawn icons](glassart-ui/references/icons.md) covering all 30 built-in Astryx icon names in v0.7.33 plus 10 Glassart extras. Astryx supplies sizing, spacing, elevation and interactions.
 
 The skill includes [integration instructions](glassart-ui/references/web.md) and [anti-slop UI checks](glassart-ui/references/ui-quality.md). Installing the skill makes this guidance available to your agent. Ask the agent to apply it to your project when ready.
 

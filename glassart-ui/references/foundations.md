@@ -1,6 +1,6 @@
-# Glassart color reference
+# Glassart foundations
 
-The original Wonder Color board and prototype accent picker supply the palette. The [49 source colors](../assets/tokens.json) retain their original paths, including aliases and eight-digit alpha. The [shadcn mapping](../assets/glassart.css) adapts those colors to product roles. The installed shadcn preset defines every non-color decision.
+The original Wonder Color board and prototype accent picker supply the palette. The [49 source colors](../assets/tokens.json) retain their original paths, including aliases and eight-digit alpha. The [Astryx mapping](../assets/glassart.css) applies them to Neutral theme roles.
 
 | Accent | Light pair | Dark pair |
 |---|---|---|
@@ -13,15 +13,22 @@ The light base is #F7F8FC and the dark base is #14161F. Sky pairs with the origi
 
 ## Role mapping
 
-| shadcn role | Glassart color |
+| Astryx role | Glassart value |
 |---|---|
-| background / foreground | Mode base and black or white ink |
-| primary / primary-foreground | Primary ink at 92% with inverse text and icons |
-| secondary, muted, accent | First stop at 50%, second at 32%, first at 80%, respectively, each mixed with base |
-| muted-foreground | Ink at 76% |
-| border / input / ring | Divider ink at 14%, control boundary at 56%, full ink before preset opacity modifiers |
-| card / sidebar | White or #090B13 fill at 24% / 64% |
-| popover | White at 94% in light mode, solid #090B13 in dark mode |
-| destructive, chart series, status | Retain existing semantic distinctions and test contrast |
+| background-body, background-surface | Mode base |
+| text-primary, text-secondary | Black or white ink at 100% and 76% |
+| accent, on-accent | Action ink at 92% and inverse text |
+| neutral, background-muted, accent-muted | First stop at 50%, second at 32%, first at 80%, each mixed with base |
+| border, border-control | Divider ink at 14%, control ink at 56% |
+| background-card | Frosted white or #090B13 at 24% |
+| background-popover | White at 94% or solid #090B13 |
 
-Apply alpha to the surface color alone. For images or complex backgrounds use an opaque surface if text becomes difficult to read. Never add blur to compensate. Keep icon geometry and font settings untouched. Check the selected and hover treatments in context, especially when multiple translucent surfaces overlap.
+Retain semantic status and chart colors. Test actual composites, especially menus over text. Use opaque surfaces where contrast needs it.
+
+## Type
+
+Use the bundled Latin WOFF2 files with their OFL licenses. Keep system fallbacks for missing glyphs. Preserve Astryx sizes, line heights and responsive behavior.
+
+- Patrick Hand 400 for headings and short button labels. Keep actions concise and use sentence case.
+- Nunito Sans 400 for body copy, inputs, descriptions and metadata. Use 600 for emphasis, labels and selected text.
+- Check ascenders, descenders and wrapping at 200% zoom. Allow text to grow before changing the scale.

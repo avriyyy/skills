@@ -33,7 +33,7 @@ Use the project spacing scale to express relationships. Keep label and hint clos
 ## Keep the Glassart identity
 
 - **Canvas.** Use one active Glassart accent pair with the neutral base. Sky and Lilac together form one theme. Keep the gradient continuous across the page. Do not add unrelated glow, radial orbs, background grids, or a fresh gradient per section. Separate preview blocks are appropriate in component documentation.
-- **Components.** Use the target shadcn preset for typography, icons, geometry, elevation, and motion. Avoid redundant containers, decorative badges, uninformative arrows, and extra effects. Separate groups through structure before introducing new surfaces.
+- **Components.** Use Astryx geometry, elevation and motion with Glassart typography and icons. Avoid redundant containers, decorative badges, uninformative arrows, and extra effects. Separate groups through structure before introducing new surfaces.
 - **Feedback.** Keep the existing accessible interaction model. A spinner belongs to pending work. Stop it on completion or failure. Avoid decorative loops or animation that competes with the task.
 - **Color.** Distinguish selection, focus, disabled and error states with readable labels or meaningful cues as well as color. Keep status colors and chart series distinct.
 
@@ -65,7 +65,7 @@ For example, when the task is to retry a failed deployment, put the project, env
 Check applicable items against the actual result. In an implementation task, fix failures within scope before handing off. In an audit, report findings without editing.
 
 1. **Purpose.** The first view makes the next decision clear. Each section supports it or another explicit requirement.
-2. **Visual hierarchy.** One accent family, legible surfaces, and consistent shadcn components. Compare typography, spacing, icons, and interaction states with the unthemed preset.
+2. **Visual hierarchy.** One accent family, legible surfaces, and consistent Astryx components. Check Glassart fonts and icon paths, then verify spacing and interaction states against Astryx.
 3. **Evidence.** Trace each claim or metric to data. Check sample labels, actual destinations and confirmation states.
 4. **Interaction.** Exercise the main path, keyboard focus, cancel, repeat activation, failure, and recovery. Confirm the resulting state or navigation.
 5. **Resilience.** Check compact and wide layouts, long text, supported themes, reduced motion, and applicable empty and loading states.

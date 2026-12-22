@@ -1,40 +1,45 @@
-# shadcn/ui integration
+# Astryx integration
 
-## Inspect the target
+## Set up the theme
 
-Read components.json, the generated CSS, the theme provider, and nearby component usage. Check the package manager, registry style, primitive library, icon library, font setup, aliases, and CSS variable syntax. Use the project's existing UI imports. Follow the official [theming guide](https://ui.shadcn.com/docs/theming) and [components.json reference](https://ui.shadcn.com/docs/components-json) for the installed setup.
+Inspect the lockfile and follow the installed [Astryx](https://astryx.atmeta.com/components) APIs. This React example uses matching versions of @astryxdesign/core and @astryxdesign/theme-neutral (tested with 0.7.33). Use the project's package manager and honor peer dependencies. For new layouts configure StyleX with the project's bundler. The built theme ships compiled CSS.
 
-For a new project use the requested stack with the standard shadcn setup and CSS variables enabled. Keep the preset's generated defaults. Avoid reinitializing an existing app, replacing customized components, or adding a second styling engine. If the project has no shadcn setup and only needs colors, adapt its theme tokens directly.
+Copy [glassart.css](../assets/glassart.css), [tokens.css](../assets/tokens.css), [glassart-icons.tsx](../assets/glassart-icons.tsx) and the entire fonts directory under one local assets directory. Keep paths relative. The registry embeds the SVG paths. Source SVGs are only needed for editing or standalone use.
 
-## Apply the palette
+Set `data-glassart="sky"` on the document html element before first paint. Apply the following imports once, in order, in the global entry. Keep the existing application root and integrate the theme where the provider lives. In server-rendered apps keep interactive controls and the theme object in the client boundary.
 
-1. Copy [glassart.css](../assets/glassart.css) and [tokens.css](../assets/tokens.css) into the same project-owned style directory. Import glassart.css once. It imports tokens.css. No font, icon, component, or animation files are needed.
-2. The CSS assumes full color values, as used by Tailwind v4 shadcn themes. Retain the generated semantic utility mappings, including the existing theme inline block. Keep CSS imports at the top, after the preset imports. If a later default wins, place the overrides after the defaults or adjust the scope to match the project's theme selector.
-3. Set data-glassart on the same root that owns the dark class, typically html. Put data-ga-canvas on a single existing page surface only when a gradient is desired. Keep both settings available to portal content through the root.
-4. Use built-in variants and semantic utilities such as bg-card, text-card-foreground, bg-primary, text-primary-foreground and border-input. Keep utility names, focus treatment, disabled behavior, sizes, and icon components intact.
-5. If the user wants an accent picker, set data-glassart to sky, peach, sage or mist without changing the mode. Use the existing preference mechanism. Reuse the existing shadcn dropdown or select and provide a visible selected state.
+```tsx
+import "@astryxdesign/core/reset.css"
+import "@astryxdesign/core/astryx.css"
+import "@astryxdesign/theme-neutral/theme.css"
+import "./assets/glassart.css"
+import { Theme } from "@astryxdesign/core/theme"
+import { Icon } from "@astryxdesign/core/Icon"
+import { Button } from "@astryxdesign/core/Button"
+import { glassartTheme } from "./assets/glassart-icons"
 
-Example for a CSS entry point with its other imports already present.
-
-```css
-@import "./glassart/glassart.css";
+export function Example({ dark, save }: { dark: boolean, save: () => void }) {
+  return (
+    <Theme theme={glassartTheme} mode={dark ? "dark" : "light"}>
+      <main data-ga-canvas="">
+        <h1>Preferences</h1>
+        <p><Icon icon="ga:moon" /> Dark mode is {dark ? "on" : "off"}.</p>
+        <Button variant="primary" label="Save" onClick={save} />
+      </main>
+    </Theme>
+  )
+}
 ```
 
-Example static markup for dark Sage. In an app, let the theme provider manage the dark class.
+The registry keeps Neutral's theme name to match its compiled selectors. Pass the theme object so the hand-drawn overrides reach internal controls. For a custom theme, merge the icon maps into its existing registry and adjust the CSS scope to its actual theme name. Preserve unrelated overrides.
 
-```html
-<html class="dark" data-glassart="sage">
-  <body class="bg-background text-foreground" data-ga-canvas>
-    <!-- Existing application -->
-  </body>
-</html>
-```
+## Compose the screen
 
-For legacy hsl(var(--token)) consumers, convert values to the expected channels and preserve alpha where supported, or map those utilities to complete colors first. Never insert hex values inside hsl(). With a data-theme provider, adapt the dark selector to its actual attribute. If using a scoped preview, ensure its portal host inherits the same scope and mode.
+- Use Astryx components, slots and documented size props first. Use StyleX for app-specific layout and responsive rules. Pass xstyle only where supported. Avoid overriding generated class names.
+- Use data-ga-canvas once on a continuous background, or on individual demo stages in a component catalog. Leave it off for a plain base.
+- Set document.documentElement.dataset.glassart to sky, peach, sage or mist. Reuse existing preference storage. If requested, use a labeled navbar menu with a visible current choice. Theme mode controls light-dark() independently.
+- Keep focus rings, disabled behavior, reduced motion and semantic status cues. Use the existing loading and error patterns.
 
-## Acceptance checks
+## Verify
 
-- Compare the same shadcn controls before and after. Font family, font size, icon paths, geometry, radii, shadows, blur, transitions, and event handlers should remain unchanged in a color-only edit.
-- Test supported light and dark modes, including menus rendered in portals. Check all exposed accents, selection, hover, focus-visible, destructive actions, invalid fields and disabled states. Confirm toggling mode retains the accent.
-- Measure composite contrast on the actual surface. Aim for 4.5:1 for body text and 3:1 for meaningful boundaries and focus indicators. Check preset opacity modifiers. Correct failing color pairs at the semantic layer.
-- Check compact and wide layouts, keyboard-only use and reduced transparency. Removing data-glassart should restore the preset colors. Report any behavior that was not exercised.
+Inspect computed fonts on headings, button labels and fields after fonts load. Check that the registry renders Glassart paths for both direct icons and built-in slots. Exercise keyboard navigation, dialogs and portaled menus. Check all eight mode and accent pairs, reduced transparency and mobile wrapping. Aim for 4.5:1 normal text contrast and 3:1 for large text and essential UI boundaries.
