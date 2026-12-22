@@ -10,12 +10,12 @@ A collection of reusable [Agent Skills](https://agentskills.io/specification). E
 
 ## Before installing
 
-Install Node.js with npm, and Git. This repository is private. Use a GitHub account with read access and configure [GitHub SSH authentication](https://docs.github.com/en/authentication/connecting-to-github-with-ssh).
+Install Node.js with npm and Git. The public repository works without a GitHub account or SSH key.
 
 List the available skills without installing them.
 
 ```sh
-npx skills add git@github.com:avriyyy/skills.git --list
+npx skills add avriyyy/skills --list
 ```
 
 The commands below use the [Skills CLI](https://github.com/vercel-labs/skills). Choose one installation scope per skill. The `--skill` flag selects a single skill even as the collection grows. Omit `-y` to review the installation before confirming.
@@ -28,14 +28,14 @@ Includes Wonder component references, design tokens, hand-drawn SVG icons, local
 Run from the project root. The skill goes into `.agents/skills/glassart-ui/`.
 
 ```sh
-npx skills add git@github.com:avriyyy/skills.git --skill glassart-ui --agent codex -y
+npx skills add avriyyy/skills --skill glassart-ui --agent codex -y
 ```
 
 **Install for Codex across projects**
 Run from any directory. The skill goes into `~/.agents/skills/glassart-ui/`.
 
 ```sh
-npx skills add git@github.com:avriyyy/skills.git --skill glassart-ui --agent codex --global -y
+npx skills add avriyyy/skills --skill glassart-ui --agent codex --global -y
 ```
 
 **Try it**
