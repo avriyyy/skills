@@ -22,7 +22,21 @@ Use the host question tool to ask which gradient accents the finished site shoul
 
 Offer two or three layouts tied to the actual content. For a planner, a centered headline above a live demo lets visitors try it immediately. A split layout gives explanatory copy more space. For a dashboard, prioritize the working surface over a marketing hero.
 
-Ask which visual treatment supports the message. Options may include product UI alone, original SVG line art, generated illustration, supplied photography or no imagery. Ask about subject, style or cropping only if unresolved. Never reuse an example landscape by default.
+#### Optional background illustration
+
+Once the purpose and layout are clear, ask one dedicated question using the host's question tool. Skip it if the user has already answered or delegated the whole visual direction. Choosing a palette or a layout alone does not settle this question. Accept a custom description in the same reply.
+
+> Mau pakai ilustrasi di latar belakang website? Kamu bisa langsung ketik gambaran yang kamu mau, termasuk objek, gaya, atau letaknya.
+
+- Ya, buatkan yang sesuai dengan tema website
+- Ya, saya punya konsep atau referensi sendiri
+- Tidak, cukup warna atau gradasi
+
+Wait for the answer. If the user declines, omit decorative background graphics and skip illustration follow-ups. Keep requested product screenshots, demos and useful icons. If they have a concept but have not described it, ask one free-text question inviting a description or reference image. Honor specific requests and exclusions. Do not ask users to repeat details or choose a rendering technology.
+
+When the user delegates the artwork, derive a motif from the product's purpose, audience and brand. Describe the choice in one sentence in the brief. For example, a music app might use flowing sound waves, an architecture studio might use faint building elevations, and a ceramics shop might use overlapping clay silhouettes. These are examples only. Never carry mountains, paper planes or any previous project's motif into a new site by default.
+
+Treat the illustration as a responsive background layer behind the chosen section. Adapt its composition to the available space. Keep the strongest details away from text, controls and demos. Avoid attaching decorative objects to cards. For layered SVGs derive fills from accent and mode tokens, soften distant layers and blend edges into the page. Preserve the subject across themes. For raster assets use suitable crops and overlays. Keep decorative layers out of the accessibility tree and pointer interactions. Check all enabled palettes and modes at desktop and mobile widths for legibility, distortion and overflow.
 
 ### Round three — typography and motion
 
