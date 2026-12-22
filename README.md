@@ -4,11 +4,18 @@
 
 A collection of reusable [Agent Skills](https://agentskills.io/specification). Each skill lives in its own directory and can be installed independently.
 
+Install **Uniflow Web** for the complete workflow, or pick one specialist for a focused task. Each package carries its own resources. No additional Uniflow installs are required.
+
 ## Catalog
 
 | Skill | Use it for | Install |
 | --- | --- | --- |
 | [Uniflow Web](uniflow-web/SKILL.md) | Brainstorm, specify, build and verify websites with guided questions and Glassflow UI | [`uniflow-web`](#uniflow-web) |
+| [Uniflow Discovery](uniflow-discovery/SKILL.md) | Turn an idea into a scoped product brief and acceptance examples | [`uniflow-discovery`](#uniflow-discovery) |
+| [Uniflow Style](uniflow-style/SKILL.md) | Design or review Glassflow UI in your existing frontend stack | [`uniflow-style`](#uniflow-style) |
+| [Uniflow Webframe](uniflow-webframe/SKILL.md) | Build routes, forms, authentication, server logic and persistence | [`uniflow-webframe`](#uniflow-webframe) |
+| [Uniflow Verify](uniflow-verify/SKILL.md) | Check requirements, behavior and state transitions with AEL, Oracles and tla-ts | [`uniflow-verify`](#uniflow-verify) |
+| [Uniflow Deploy](uniflow-deploy/SKILL.md) | Check service access, prepare releases and handle authorized deployments | [`uniflow-deploy`](#uniflow-deploy) |
 
 ## Installation
 
@@ -63,6 +70,67 @@ Choose Clerk for authentication, Turso for hosted data, TanStack Source for repo
 | [Deliver](uniflow-web/references/delivery.md) | Prepare review on TanStack Source and deployment to Cloudflare Workers when requested |
 
 Glassflow UI includes Patrick Hand, Nunito Sans, [40 hand-drawn icons](uniflow-web/references/icons.md) and [Sky, Peach, Sage and Mist](uniflow-web/references/foundations.md) in light and dark modes. The [UI quality checklist](uniflow-web/references/ui-quality.md) covers content, accessibility and interaction states.
+
+## Uniflow Discovery
+
+Turn an idea into a scoped product brief and acceptance examples.
+
+```sh
+npx skills add avriyyy/skills --skill uniflow-discovery
+```
+
+> Use $uniflow-discovery. Explore a studio booking site with me. Resolve cancellations and double bookings. Stop at the brief.
+
+## Uniflow Style
+
+Design or review Glassflow UI in your existing frontend stack.
+
+```sh
+npx skills add avriyyy/skills --skill uniflow-style
+```
+
+> Use $uniflow-style. Restyle my dashboard with Sage, keep the current framework and check mobile navigation.
+
+## Uniflow Webframe
+
+Build routes, forms, authentication, server logic and persistence.
+
+```sh
+npx skills add avriyyy/skills --skill uniflow-webframe
+```
+
+> Use $uniflow-webframe. Implement the booking flow from this brief, including validation and atomic slot claims. Keep the existing design.
+
+## Uniflow Verify
+
+Check requirements, behavior and state transitions with AEL, Oracles and tla-ts.
+
+```sh
+npx skills add avriyyy/skills --skill uniflow-verify
+```
+
+> Use $uniflow-verify. Verify that two users cannot claim the last slot. Report evidence and model limits.
+
+## Uniflow Deploy
+
+Check service access, prepare releases and handle authorized deployments.
+
+```sh
+npx skills add avriyyy/skills --skill uniflow-deploy
+```
+
+> Use $uniflow-deploy. Check Cloudflare preview readiness and the rollback plan. Do not publish yet.
+
+## Maintaining Uniflow
+
+Edit each skill's entry instructions and agent metadata in its own directory. Shared references, scripts and assets live in `uniflow-web/`. After editing them, run the following commands from the repository root with Python 3.9 or newer. Commit the synchronized copies so each installation works on its own.
+
+```sh
+python3 scripts/sync-skills.py
+python3 scripts/sync-skills.py --check
+```
+
+The check detects missing, changed or stale copies and local Markdown links that leave a skill or point to missing resources. Review stale files before removing them.
 
 ## Adding a skill
 

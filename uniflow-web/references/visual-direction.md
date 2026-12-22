@@ -6,7 +6,7 @@ Run this stage after product brainstorming and before closing the brief for a ne
 
 Read the user's words, brand assets, screenshots and current UI first. Carry forward all settled choices. “You decide”, “bebas” and “surprise me” delegate the relevant decisions. When the user delegates everything, select a coherent direction, explain it briefly and proceed within scope. If only the palette is delegated, preserve their other instructions.
 
-Use the [discovery question protocol](discovery.md) in the user's language. Ask through the host's native question tool, falling back to numbered chat choices. Ask only about open decisions. Keep each round short, then wait. Users may answer **any question in their own words**, combine ideas, provide a reference or delegate. Use the host's built-in free-text entry when available. Otherwise offer a custom reply path in chat. Never force a preset or duplicate the host's Other field.
+Use the [discovery question protocol](questions.md) in the user's language. Ask through the host's native question tool, falling back to numbered chat choices. Ask only about open decisions. Keep each round short, then wait. Users may answer **any question in their own words**, combine ideas, provide a reference or delegate. Use the host's built-in free-text entry when available. Otherwise offer a custom reply path in chat. Never force a preset or duplicate the host's Other field.
 
 ### Round one — palette
 

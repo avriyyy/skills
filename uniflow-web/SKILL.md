@@ -1,11 +1,25 @@
 ---
 name: uniflow-web
-description: Brainstorm, specify, design, build, verify, or ship websites and web apps with a guided requirements interview and the Uniflow stack. Use when starting a website, planning a redesign, implementing a web feature, applying Glassflow UI, or invoking uniflow-web alone. Preserve existing project constraints for scoped work.
+description: Coordinate a complete website or multi-stage redesign from guided discovery through Glassflow UI, implementation, verification and release. Use for end-to-end web projects or an explicit uniflow-web invocation.
 ---
 
 # Uniflow Web
 
 Work in the user's language. Start with the problem to solve. Keep one shared brief through discovery, implementation and verification. Use the host agent's actual tools and preserve the user's scope.
+
+## Coordinate the work
+
+This package includes the five specialist workflows. Use its local guides directly. Never require a sibling skill installation or start another interview when switching stages. For a narrow request enter the relevant stage and stop at the requested outcome.
+
+| Stage | Input | Carry forward |
+|---|---|---|
+| Discovery | Idea or current product | Agreed journey, limits, acceptance IDs and open decisions |
+| Style | Brief and brand | Visual direction, component states and responsive rules |
+| Webframe | Journey and UI states | Working vertical slice, contracts and migration notes |
+| Verify | Acceptance IDs and implementation | Reproductions, checks, gaps and release risks |
+| Deploy | Verified revision and authorized target | Actual environment, smoke results and rollback target |
+
+Define acceptance before coding. Reuse the same IDs through testing and release. When requirements change, revisit dependent decisions and rerun affected checks. On resumption, recover the last verified state and continue from the next unresolved item. Report progress in conversation unless the user requests a separate artifact.
 
 ## First turn
 

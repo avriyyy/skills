@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow Deploy"
+  short_description: "Prepare Git reviews and controlled cloud releases"
+  default_prompt: "Use $uniflow-deploy. Check release readiness and identify the requested environment before publishing anything."

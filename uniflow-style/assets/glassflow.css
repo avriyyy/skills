@@ -1,0 +1,73 @@
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("./fonts/hand.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("./fonts/body.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* Set data-glassflow on html. Theme owns color-scheme, including portals. */
+html[data-glassflow] {
+  --ga-a: light-dark(#c7e8f7, #1c4054);
+  --ga-b: light-dark(#dcd5fa, #393052);
+}
+html[data-glassflow="peach"] {
+  --ga-a: light-dark(#ffdbca, #51363d);
+  --ga-b: light-dark(#f5e7cf, #433140);
+}
+html[data-glassflow="sage"] {
+  --ga-a: light-dark(#c9eadc, #193e38);
+  --ga-b: light-dark(#deebc6, #34422c);
+}
+html[data-glassflow="mist"] {
+  --ga-a: light-dark(#e3e6ea, #343943);
+  --ga-b: light-dark(#efeff6, #212532);
+}
+
+html[data-glassflow]:is([data-astryx-theme="neutral"]),
+html[data-glassflow] [data-astryx-theme="neutral"] {
+  --font-family-heading: "Patrick Hand", system-ui, sans-serif;
+  --font-family-body: "Nunito Sans", system-ui, sans-serif;
+  --text-heading-1-weight: 400;
+  --text-heading-2-weight: 400;
+  --text-heading-3-weight: 400;
+  --text-heading-4-weight: 400;
+  --text-heading-5-weight: 400;
+  --text-heading-6-weight: 400;
+  --color-background-body: light-dark(var(--ga-theme-light-color-canvas-base), var(--ga-theme-dark-color-canvas-base));
+  --color-background-surface: var(--color-background-body);
+  --color-background-card: light-dark(var(--ga-theme-light-color-glass-frosted), var(--ga-theme-dark-color-glass-frosted));
+  --color-background-popover: light-dark(var(--ga-theme-light-color-glass-menu-over-ink), var(--ga-theme-dark-color-glass-solid));
+  --color-background-muted: color-mix(in srgb, var(--ga-b) 32%, var(--color-background-body));
+  --color-text-primary: light-dark(black, white);
+  --color-text-secondary: light-dark(var(--ga-theme-light-color-ink-secondary), var(--ga-theme-dark-color-ink-secondary));
+  --color-accent: light-dark(var(--ga-theme-light-color-ink-action), var(--ga-theme-dark-color-ink-action));
+  --color-on-accent: light-dark(white, black);
+  --color-accent-muted: color-mix(in srgb, var(--ga-a) 80%, var(--color-background-body));
+  --color-neutral: color-mix(in srgb, var(--ga-a) 50%, var(--color-background-body));
+  --color-border: light-dark(var(--ga-theme-light-color-ink-divider), var(--ga-theme-dark-color-ink-divider));
+  --color-border-control: light-dark(var(--ga-theme-light-color-ink-boundary), var(--ga-theme-dark-color-ink-boundary));
+}
+
+html[data-glassflow] .astryx-button {
+  font-family: var(--font-family-heading);
+  font-weight: 400;
+}
+html[data-glassflow] [data-ga-canvas] {
+  background-image: linear-gradient(150deg, var(--color-background-body) 8%, var(--ga-a) 49%, var(--ga-b) 76%, var(--color-background-body));
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-glassflow] [data-astryx-theme="neutral"],
+  html[data-glassflow][data-astryx-theme="neutral"] {
+    --color-background-card: var(--color-background-body);
+    --color-background-popover: var(--color-background-body);
+    --color-accent: var(--color-text-primary);
+  }
+}

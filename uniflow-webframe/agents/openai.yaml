@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow Webframe"
+  short_description: "Build typed full-stack web application features"
+  default_prompt: "Use $uniflow-webframe. Inspect my project and help me implement one complete application flow."

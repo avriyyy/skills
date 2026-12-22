@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow Style"
+  short_description: "Design and refine responsive Glassflow UI"
+  default_prompt: "Use $uniflow-style. Help me choose a visual direction and apply Glassflow UI within my existing stack."

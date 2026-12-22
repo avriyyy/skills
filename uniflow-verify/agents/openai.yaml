@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow Verify"
+  short_description: "Specify behavior and verify implementation claims"
+  default_prompt: "Use $uniflow-verify. Verify the most important behavior of this feature and report the evidence and gaps."

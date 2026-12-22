@@ -1,0 +1,13 @@
+---
+name: uniflow-webframe
+description: Design or implement application architecture, routes, server logic, authentication, forms and persistence using the Uniflow stack. Use for scoped engineering work with an existing product goal.
+---
+
+# Uniflow Webframe
+
+Inspect the current stack and preserve existing integrations. If invoked alone, ask which user flow or technical boundary to build. Distinguish an architecture proposal from authorized implementation.
+
+1. Read [Application boundaries](references/architecture.md). Define the actor, input, success result, access rules and failure cases. Inspect installed versions and choose only the needed layers.
+2. For new apps prefer TanStack Start with SolidJS, TypeScript, Effect, Formisch and Valibot, Drizzle with Turso and TanStack DB. Follow [service preferences](references/services.md) when external access is relevant. Keep the existing visual system. Isolate React-only controls from Solid JSX.
+3. Start with a failing behavior example. Implement one vertical slice from route to validated command, authorized domain operation, durable state and a reconciled UI. Include pending, empty, denied and recovery paths where relevant.
+4. Run type checks, integration tests and the production build. Check data isolation, retries and a fresh read after mutation. Summarize changed boundaries, migration requirements and evidence. Leave publishing and production changes outside a local build request.

@@ -2,13 +2,7 @@
 
 Apply the grill-me interview pattern within this skill. Learn facts from the workspace, challenge assumptions with concrete cases, and let the user decide product tradeoffs. Carry forward facts, decisions, rejected options, open dependencies and delegated choices across turns. Keep this in conversation until writing project artifacts is in scope.
 
-## Ask through the host
-
-Inspect the tools exposed in the current mode. Prefer structured user input. Examples include request_user_input or request_user_input_async in Codex, AskUserQuestion in Claude Code, question in OpenCode and ask_user in Gemini CLI. Follow the exposed schema and limits. If no question tool is callable, ask the same questions as numbered choices in chat. Never print a fake tool call, ask the user to install an integration or use a shell prompt.
-
-Use a short, localized question per decision. Offer two to four concrete choices when useful. Put a recommended choice first with its benefit when the context supports it. Keep custom answers possible. Use free text for names, ideas and unusual constraints. Do not duplicate a host-provided custom answer field. Keep secrets out of questions.
-
-Group independent decisions in rounds of one to three questions, respecting smaller tool limits. Wait for the reply, including when the tool returns asynchronously. Accept a short answer, edits, partial replies or a request for guidance. Treat “yes” as accepting a clear recommendation only. Keep unanswered branches open. If a tool fails, switch to chat without repeating answered questions. If input is dismissed, pause that branch.
+Follow the [question protocol](questions.md) for every round.
 
 ## Empty invocation
 
@@ -35,10 +29,10 @@ Revisit only affected branches when the user changes direction. If they say “y
 
 ## Visual Direction
 
-For new websites and redesigns, follow [Visual Direction](visual-direction.md) now. Carry the selected or delegated theme, layout, imagery, typography and motion into the brief. Keep a bare invocation focused on the opening question until the product goal is clear.
+For new websites and redesigns, use the visual direction guide if included. Otherwise capture brand constraints and references for the designer. Carry the selected or delegated theme, layout, imagery, typography and motion into the brief. Keep a bare invocation focused on the opening question until the product goal is clear.
 
 ## Close the interview
 
-Return a brief in the user's words with the audience, outcome, main journey, essential content and permissions, first release, exclusions, visual direction, constraints, acceptance examples and open risks. Ask through the question tool whether to build the agreed first release, revise the brief or stop at the plan when this choice remains open. A confirmed brief authorizes only the chosen work. Do not ask twice.
+Return a brief in the user's words with the audience, outcome, main journey, essential content and permissions, first release, exclusions, visual direction, constraints, acceptance examples and open risks. When implementation is in scope, ask whether to build, revise or stop at the plan if the choice remains open. A confirmed brief authorizes only the chosen work. Do not ask twice.
 
 **Example progression.** For “Buat website booking studio”, establish whether customers reserve immediately or submit a request. Only immediate reservations need a decision about when a slot becomes unavailable. After that decision, test what happens when two visitors choose the last slot. If the owner only wants inquiries via a link, leave inventory and customer accounts out of scope.
