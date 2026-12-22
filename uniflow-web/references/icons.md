@@ -1,6 +1,6 @@
 # Glassart icon catalog
 
-Use Astryx Icon with the exact key below. The [theme registry](../assets/glassart-icons.tsx) covers the 30 built-in IconName entries in Astryx core 0.7.33. The extra ga: keys keep product icons separate. Optional third-party sets have their own names.
+Use Astryx Icon with the exact key below. The [theme registry](../assets/glassart-icons.ts) covers the 30 built-in IconName entries in Astryx core 0.7.33. The extra ga: keys keep product icons separate. Optional third-party sets have their own names.
 
 | Purpose | Keys |
 |---|---|

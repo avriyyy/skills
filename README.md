@@ -6,7 +6,7 @@ A collection of reusable [Agent Skills](https://agentskills.io/specification). E
 
 | Skill | Use it for | Install |
 | --- | --- | --- |
-| [Glassart UI](glassart-ui/SKILL.md) | Build Astryx and StyleX interfaces with Glassart colors, typography, icons and anti-slop checks | [`glassart-ui`](#glassart-ui) |
+| [Uniflow Web](uniflow-web/SKILL.md) | Brainstorm, specify, build and verify websites with guided questions and Glassart UI | [`uniflow-web`](#uniflow-web) |
 
 ## Installation
 
@@ -24,23 +24,38 @@ To list available skills without installing them, run the following command.
 npx skills add avriyyy/skills --list
 ```
 
-## Glassart UI
+## Uniflow Web
 
-Use Astryx components and StyleX with the [Glassart theme](glassart-ui/assets/glassart.css). Sky, Peach, Sage and Mist support light and dark modes. The skill bundles Patrick Hand, Nunito Sans and [40 hand-drawn icons](glassart-ui/references/icons.md) covering all 30 built-in Astryx icon names in v0.7.33 plus 10 Glassart extras. Astryx supplies sizing, spacing, elevation and interactions.
-
-The skill includes [integration instructions](glassart-ui/references/web.md) and [anti-slop UI checks](glassart-ui/references/ui-quality.md). Installing the skill makes this guidance available to your agent. Ask the agent to apply it to your project when ready.
-
-Install only Glassart UI and follow the prompts to select your agent and installation scope.
+Install the skill and choose your agent and scope when prompted.
 
 ```sh
-npx skills add avriyyy/skills --skill glassart-ui
+npx skills add avriyyy/skills --skill uniflow-web
 ```
 
-For a global installation across projects, append `--global`.
+Append `--global` to make it available across projects. Uniflow Web replaces the former `glassart-ui` skill. Install the new name and remove the old entry from your agent if it still appears. The skill includes the interview and visual guidance. Installation does not provision services or install the application stack.
 
-**Example prompt**
+### Start a session
 
-> Use glassart-ui to build a responsive account settings page with Sky and Mist accents, light and dark modes, and an accessible save flow. Keep the existing routes and API.
+Invoke **uniflow-web** from your agent's skill picker or use its mention syntax, such as `$uniflow-web`. No extra prompt is required. The agent asks whether you want to start a website, improve one or explore ideas. It uses the host's question UI when available and numbered chat choices otherwise.
+
+**Example prompts**
+
+> Use uniflow-web to explore a studio booking website. Help me decide how reservations should work. Stop after the brief.
+
+> Use uniflow-web to build the agreed booking flow. Verify retries and competing reservations. Keep deployment local.
+
+### Workflow and stack
+
+| Stage | What the agent does |
+|---|---|
+| [Discover](uniflow-web/references/discovery.md) | Interview in your language, resolve dependencies and agree on a first release |
+| [Specify](uniflow-web/references/verification.md) | Bind AEL requirements to code, acceptance examples and checks |
+| [Design](uniflow-web/references/web.md) | Use SolidJS and StyleX with isolated React-based Astryx controls and Glassart styling |
+| [Build](uniflow-web/references/architecture.md) | Use TanStack Start, Effect, Turso, Drizzle ORM, TanStack DB, Formisch, Valibot and Clerk where applicable |
+| [Verify](uniflow-web/references/verification.md) | Exercise real user flows, behavioral laws with TanStack Oracles and bounded models with tla-ts |
+| [Deliver](uniflow-web/references/delivery.md) | Prepare review on TanStack Source and deployment to Cloudflare Workers when requested |
+
+Glassart includes Patrick Hand, Nunito Sans, [40 hand-drawn icons](uniflow-web/references/icons.md) and [Sky, Peach, Sage and Mist](uniflow-web/references/foundations.md) in light and dark modes. The [UI quality checklist](uniflow-web/references/ui-quality.md) covers content, accessibility and interaction states.
 
 ## Adding a skill
 

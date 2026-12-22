@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow Web"
+  short_description: "Brainstorm, build and verify websites with guided questions"
+  default_prompt: "Use $uniflow-web to guide me through my website requirements. Start with the next unanswered decision using the available question tool."

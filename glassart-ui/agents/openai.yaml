@@ -1,4 +1,0 @@
-interface:
-  display_name: "Glassart UI"
-  short_description: "Build Astryx interfaces with Glassart fonts, colors and icons"
-  default_prompt: "Use $glassart-ui to build this screen with Astryx and StyleX, apply the Glassart palette, typography and hand-drawn icons, and verify accessibility."

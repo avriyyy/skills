@@ -1,0 +1,44 @@
+# SolidJS, Astryx and Glassart
+
+Use TanStack Start's Solid renderer for routes, SSR, data and page layout. Astryx core 0.7.33 uses React. Isolate React in one lazy panel for a related group of interactive controls. Do not render React components directly as Solid JSX or switch the whole app to React. For a project that forbids React, disclose the constraint and resolve it before substituting components.
+
+## Connect the bundled example
+
+1. Verify compatible peer versions for Solid, React, react-dom, @astryxdesign/core and @astryxdesign/theme-neutral. Match core and Neutral versions. Configure the StyleX compiler for the project's build. Use the Solid JSX transform for .tsx and keep React element creation in .ts files.
+2. Copy [AstryxPanel.tsx](../assets/AstryxPanel.tsx), [panel.ts](../assets/panel.ts), [glassart-icons.ts](../assets/glassart-icons.ts), [glassart.css](../assets/glassart.css), [tokens.css](../assets/tokens.css) and the [fonts with licenses](../assets/fonts/) into one local directory. The registry already embeds the paths. Individual SVGs are available for native Solid markup.
+3. Import these styles once in the global entry in this order. Respect existing resets and avoid duplicate imports.
+
+```ts
+import "@astryxdesign/core/reset.css"
+import "@astryxdesign/core/astryx.css"
+import "@astryxdesign/theme-neutral/theme.css"
+import "./assets/glassart.css"
+```
+
+4. Set `data-glassart="sky"` on html before paint. Keep a persistent Solid wrapper with `data-astryx-theme="neutral"` and color-scheme matching the selected mode for SSR. Use one shared preference for both renderers. The root Astryx Theme synchronizes document attributes and removes them on unmount. Keep the panel mounted across route changes where practical. Test portals, theme changes and teardown.
+5. In a Solid component pass data and callbacks to the panel. Adapt this example to a real action. The example renders a single button to demonstrate the boundary.
+
+```tsx
+import { createSignal } from "solid-js"
+import { AstryxPanel } from "./assets/AstryxPanel"
+
+export function Preferences() {
+  const [dark, setDark] = createSignal(false)
+  const mode = (): "dark" | "light" => dark() ? "dark" : "light"
+  return (
+    <main data-astryx-theme="neutral" data-ga-canvas="" style={{ "color-scheme": mode() }}>
+      <h1>Preferences</h1>
+      <AstryxPanel mode={mode()} label={dark() ? "Light mode" : "Dark mode"}
+        onAction={() => setDark(value => !value)} />
+    </main>
+  )
+}
+```
+
+## Adapt safely
+
+- Replace the sample action in panel.ts with the actual Astryx subtree. Keep one React root per cohesive surface. Update it with new props and dispose it on unmount. Keep Formisch and the source of truth for form values in Solid. Pass serializable values and event callbacks across the client boundary. Never pass framework-specific children or hooks between renderers.
+- Use StyleX `stylex.attrs` on Solid DOM elements and `stylex.props` for React DOM. Use documented Astryx variants, sizes and xstyle slots. Preserve component layout, spacing, radii, interaction, motion and loading states. Avoid additional blur or animated decoration.
+- Render meaningful content and critical navigation in Solid SSR. Keep an accessible native path for critical actions before hydration. The included panel is client-only, with a native fallback on load failure. Adapt the fallback when changing the action. Check keyboard and focus behavior on recovery.
+- Set data-glassart to sky, peach, sage or mist independently of light and dark mode. Use a labeled navbar picker if requested. Use data-ga-canvas once on a continuous background or on individual catalog stages.
+- Verify the production build, hydration, lazy chunk failure, unmount during import, mode changes and identity changes. Inspect actual computed fonts on headings, buttons and fields. Check the 40 paths, internal control icons and menus. Verify mobile wrapping, zoom, motion preferences and contrast across supported modes. Aim for 4.5:1 for normal text and 3:1 for large text and essential UI boundaries.

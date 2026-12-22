@@ -4,13 +4,11 @@ import type { IconName } from "@astryxdesign/core/Icon"
 import { neutralTheme } from "@astryxdesign/theme-neutral/built"
 
 function ink(d: string, strokeWidth: number): React.ReactElement {
-  return (
-    <svg aria-hidden="true" focusable="false" width="1em" height="1em"
-      viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} />
-    </svg>
-  )
+  return React.createElement("svg", {
+    "aria-hidden": true, focusable: "false", width: "1em", height: "1em",
+    viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+    strokeWidth, strokeLinecap: "round", strokeLinejoin: "round",
+  }, React.createElement("path", { d }))
 }
 
 export const glassartIcons = {

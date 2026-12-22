@@ -1,0 +1,29 @@
+---
+name: uniflow-web
+description: Brainstorm, specify, design, build, verify, or ship websites and web apps with a guided requirements interview and the Uniflow stack. Use when starting a website, planning a redesign, implementing a web feature, applying Glassart UI, or invoking uniflow-web alone. Preserve existing project constraints for scoped work.
+---
+
+# Uniflow Web
+
+Work in the user's language. Start with the problem to solve. Keep one shared brief through discovery, implementation and verification. Use the host agent's actual tools and preserve the user's scope.
+
+## First turn
+
+Read [Discovery](references/discovery.md) before asking anything. Inspect relevant project facts read-only. Never make the user research their own repo.
+
+- **Invocation alone**, including a command, mention or generic launcher prompt with no goal. Resume a clearly active brief if present. Otherwise ask one native choice question about starting a site, improving a site, or exploring ideas. Wait for an answer. Do not choose a product, scaffold files, install packages or start a build.
+- **New site, redesign or open-ended feature.** Brainstorm first. Ask the unresolved decisions whose prerequisites are known in one short round. Use the host's question tool whenever available. Give a recommendation with a reason. Recompute after each response. End discovery with a concise brief and a choice of next action. Respect a complete, already agreed brief or explicit instructions to use judgment and proceed.
+- **Scoped fix, review or continuation.** Reuse known decisions. Ask only about material ambiguity. Stay in the requested mode. A review or planning request ends with findings or a plan.
+
+An unanswered question stays open. While waiting, do only independent read-only research. No timeout, preselected option or tool failure counts as agreement.
+
+## From brief to delivery
+
+1. **Define acceptance.** Identify the primary actor, outcome, essential path, scope exclusions and observable failures. Read [Specification and verification](references/verification.md). Capture new product intent in AEL. Link each behavior to an observable example and a stable ID.
+2. **Choose boundaries.** Read [Architecture](references/architecture.md). Default to TanStack Start with SolidJS and TypeScript, Effect, Drizzle with Turso, TanStack DB, Formisch with Valibot, Clerk and Cloudflare Workers. Activate the pieces the agreed behavior needs. Keep the user's explicit stack choices. Verify installed versions and adapters before writing integration code.
+3. **Design the first usable path.** Read [UI quality](references/ui-quality.md), [Glassart foundations](references/foundations.md), [Astryx integration](references/web.md) and [icons](references/icons.md) for UI work. Use StyleX and the Glassart assets. Keep React-based Astryx inside a lazy boundary in Solid. Preserve server-rendered content and native form semantics.
+4. **Build one complete path at a time.** Start with a failing example. Connect real UI, validation, authorization, domain logic, durable state and recovery as applicable. Verify the outcome before expanding. Keep scope, assumptions and evidence current when a decision changes.
+5. **Verify.** Run the relevant project checks, behavior examples and TanStack Oracles laws. Model sensitive state transitions with tla-ts. Check responsive layout, keyboard use, errors, retries and persistence. Distinguish passing, failing, blocked and inapplicable checks.
+6. **Deliver.** Follow [Delivery](references/delivery.md) for TanStack Source and Cloudflare. Honor existing remotes and release permissions. Report what works, what was tested, assumptions, remaining risks and the actual deployment state. Never imply a release from a local build.
+
+Use references selectively. Keep small tasks small. Do not require a separate interview skill, private MCP server or additional coding agent.
