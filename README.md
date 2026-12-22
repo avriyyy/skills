@@ -6,7 +6,7 @@ A collection of reusable [Agent Skills](https://agentskills.io/specification). E
 
 | Skill | Use it for | Install |
 | --- | --- | --- |
-| [Uniflow Web](uniflow-web/SKILL.md) | Brainstorm, specify, build and verify websites with guided questions and Glassart UI | [`uniflow-web`](#uniflow-web) |
+| [Uniflow Web](uniflow-web/SKILL.md) | Brainstorm, specify, build and verify websites with guided questions and Glass UI | [`uniflow-web`](#uniflow-web) |
 
 ## Installation
 
@@ -32,7 +32,7 @@ Install the skill and choose your agent and scope when prompted.
 npx skills add avriyyy/skills --skill uniflow-web
 ```
 
-Append `--global` to make it available across projects. Uniflow Web replaces the former `glassart-ui` skill. Install the new name and remove the old entry from your agent if it still appears. The skill includes the interview and visual guidance. Installation does not provision services or install the application stack.
+Append `--global` to make it available across projects. The skill includes the interview and visual guidance. Installation does not provision services or install the application stack.
 
 ### Start a session
 
@@ -55,12 +55,12 @@ Choose Clerk for authentication, Turso for hosted data, TanStack Source for repo
 | [Discover](uniflow-web/references/discovery.md) | Interview in your language, resolve dependencies and agree on a first release |
 | [Visual Direction](uniflow-web/references/visual-direction.md) | Choose a preset, a custom theme or Apply all for four switchable accents. Use the compact layout and light/dark toggle. Choose a clean background, describe your own illustration or let the agent design one for your site. |
 | [Specify](uniflow-web/references/verification.md) | Bind AEL requirements to code, acceptance examples and checks |
-| [Design](uniflow-web/references/web.md) | Use SolidJS and StyleX with isolated React-based Astryx controls and Glassart styling |
+| [Design](uniflow-web/references/web.md) | Use SolidJS and StyleX with isolated React-based Astryx controls and Glass UI styling |
 | [Build](uniflow-web/references/architecture.md) | Use TanStack Start, Effect, Turso, Drizzle ORM, TanStack DB, Formisch, Valibot and Clerk where applicable |
 | [Verify](uniflow-web/references/verification.md) | Exercise real user flows, behavioral laws with TanStack Oracles and bounded models with tla-ts |
 | [Deliver](uniflow-web/references/delivery.md) | Prepare review on TanStack Source and deployment to Cloudflare Workers when requested |
 
-Glassart includes Patrick Hand, Nunito Sans, [40 hand-drawn icons](uniflow-web/references/icons.md) and [Sky, Peach, Sage and Mist](uniflow-web/references/foundations.md) in light and dark modes. The [UI quality checklist](uniflow-web/references/ui-quality.md) covers content, accessibility and interaction states.
+Glass UI includes Patrick Hand, Nunito Sans, [40 hand-drawn icons](uniflow-web/references/icons.md) and [Sky, Peach, Sage and Mist](uniflow-web/references/foundations.md) in light and dark modes. The [UI quality checklist](uniflow-web/references/ui-quality.md) covers content, accessibility and interaction states.
 
 ## Adding a skill
 
