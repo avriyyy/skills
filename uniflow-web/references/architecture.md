@@ -6,7 +6,7 @@ For new applications use the defaults below. Start with the smallest complete fl
 |---|---|---|
 | Contract | [AEL](https://ael.sh/docs/) | Bind intent and invariants to implementation and tests |
 | Web | [TanStack Start for Solid](https://tanstack.com/start/latest/docs/framework/solid/overview) and TypeScript | Routes, SSR, loaders, server functions and error boundaries |
-| Presentation | [Astryx](https://astryx.atmeta.com/) and [StyleX](https://stylexjs.com/) | Glassart theme and isolated React controls inside the Solid app |
+| Presentation | [Astryx](https://astryx.atmeta.com/) and [StyleX](https://stylexjs.com/) | Glassflow UI theme and isolated React controls inside the Solid app |
 | Forms | [Formisch](https://formisch.dev/) and [Valibot](https://valibot.dev/) | Accessible fields, validation and typed input contracts |
 | Identity | [Clerk](https://clerk.com/docs/reference/backend/authenticate-request) | Establish a verified principal on every protected request |
 | Domain | [Effect](https://effect.website/) | Use cases, typed errors, dependencies and resource lifetime |

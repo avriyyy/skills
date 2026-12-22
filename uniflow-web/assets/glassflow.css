@@ -13,26 +13,26 @@
   font-display: swap;
 }
 
-/* Set data-glassart on html. Theme owns color-scheme, including portals. */
-html[data-glassart] {
+/* Set data-glassflow on html. Theme owns color-scheme, including portals. */
+html[data-glassflow] {
   --ga-a: light-dark(#c7e8f7, #1c4054);
   --ga-b: light-dark(#dcd5fa, #393052);
 }
-html[data-glassart="peach"] {
+html[data-glassflow="peach"] {
   --ga-a: light-dark(#ffdbca, #51363d);
   --ga-b: light-dark(#f5e7cf, #433140);
 }
-html[data-glassart="sage"] {
+html[data-glassflow="sage"] {
   --ga-a: light-dark(#c9eadc, #193e38);
   --ga-b: light-dark(#deebc6, #34422c);
 }
-html[data-glassart="mist"] {
+html[data-glassflow="mist"] {
   --ga-a: light-dark(#e3e6ea, #343943);
   --ga-b: light-dark(#efeff6, #212532);
 }
 
-html[data-glassart]:is([data-astryx-theme="neutral"]),
-html[data-glassart] [data-astryx-theme="neutral"] {
+html[data-glassflow]:is([data-astryx-theme="neutral"]),
+html[data-glassflow] [data-astryx-theme="neutral"] {
   --font-family-heading: "Patrick Hand", system-ui, sans-serif;
   --font-family-body: "Nunito Sans", system-ui, sans-serif;
   --text-heading-1-weight: 400;
@@ -56,16 +56,16 @@ html[data-glassart] [data-astryx-theme="neutral"] {
   --color-border-control: light-dark(var(--ga-theme-light-color-ink-boundary), var(--ga-theme-dark-color-ink-boundary));
 }
 
-html[data-glassart] .astryx-button {
+html[data-glassflow] .astryx-button {
   font-family: var(--font-family-heading);
   font-weight: 400;
 }
-html[data-glassart] [data-ga-canvas] {
+html[data-glassflow] [data-ga-canvas] {
   background-image: linear-gradient(150deg, var(--color-background-body) 8%, var(--ga-a) 49%, var(--ga-b) 76%, var(--color-background-body));
 }
 @media (prefers-reduced-transparency: reduce) {
-  html[data-glassart] [data-astryx-theme="neutral"],
-  html[data-glassart][data-astryx-theme="neutral"] {
+  html[data-glassflow] [data-astryx-theme="neutral"],
+  html[data-glassflow][data-astryx-theme="neutral"] {
     --color-background-card: var(--color-background-body);
     --color-background-popover: var(--color-background-body);
     --color-accent: var(--color-text-primary);

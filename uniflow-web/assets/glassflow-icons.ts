@@ -11,7 +11,7 @@ function ink(d: string, strokeWidth: number): React.ReactElement {
   }, React.createElement("path", { d }))
 }
 
-export const glassartIcons = {
+export const glassflowIcons = {
   "arrowDown": ink("M12.1 3.4q-.3 8.4-.1 17M5.1 13.5l6.9 6.9q3.7-3.4 6.8-7.2", 2),
   "arrowUp": ink("M12 20.3q-.3-8 .2-16.8M5.2 10.9l7-7.4q3.6 3.4 6.6 7", 2),
   "arrowsUpDown": ink("M7.2 19.4Q6.8 12 7.3 4M3 8.5 7.3 4l4 4.2m5.5-3.6q.3 7.2-.1 15.6m-4.2-4.3 4.2 4.3 4.2-4.6", 2),
@@ -58,7 +58,7 @@ export const extraIcons = {
 }
 
 // Keep the built theme name so its scoped stylesheet still applies.
-export const glassartTheme = {
+export const glassflowTheme = {
   ...neutralTheme,
-  icons: { ...neutralTheme.icons, ...glassartIcons, ...extraIcons },
+  icons: { ...neutralTheme.icons, ...glassflowIcons, ...extraIcons },
 }

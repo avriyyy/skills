@@ -49,13 +49,13 @@ Include a compact visual brief with palette, layout, focal point, artwork source
 - **Custom theme.** Preserve the user's actual color intent. Define a named selector after the bundled stylesheet in the project, map both accent stops and adapt surface and ink roles when necessary. Check text, controls, focus and status contrast on the final composite. For example, a request for midnight violet could start with these project-local values.
 
 ```css
-html[data-glassart="midnight-violet"] {
+html[data-glassflow="midnight-violet"] {
   --ga-a: light-dark(#ded6ff, #282047);
   --ga-b: light-dark(#c3def4, #19384c);
 }
 ```
 
-- **SVG.** Draw original paths in a responsive viewBox. Separate layers for depth, reserve quiet space behind text and keep strokes consistent with Glassart icons. Use deterministic geometry, optimize repeated shapes and inspect mobile crops. Hide decorative artwork from assistive technology and provide a text alternative for meaningful imagery.
+- **SVG.** Draw original paths in a responsive viewBox. Separate layers for depth, reserve quiet space behind text and keep strokes consistent with Glassflow UI icons. Use deterministic geometry, optimize repeated shapes and inspect mobile crops. Hide decorative artwork from assistive technology and provide a text alternative for meaningful imagery.
 - **Image generation.** Use the available image tool when appropriate and authorized. Describe the subject, composition, medium, palette, lighting, aspect ratio, focal point and text-safe area. Keep UI copy and buttons in HTML. Inspect the result, export responsive assets and reserve dimensions. If generation is unavailable, offer an SVG, supplied asset or image-free treatment. Do not claim an image was generated.
 - **Motion.** Use interaction feedback with a purpose. Keep content usable without animation. Provide a static reduced-motion state for added movement.
 

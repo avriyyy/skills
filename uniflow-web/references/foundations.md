@@ -1,6 +1,6 @@
-# Glassart foundations
+# Glassflow UI foundations
 
-The original Wonder Color board and prototype accent picker supply the palette. The [49 source colors](../assets/tokens.json) retain their original paths, including aliases and eight-digit alpha. The [Astryx mapping](../assets/glassart.css) applies them to Neutral theme roles.
+The original Wonder Color board and prototype accent picker supply the palette. The [49 source colors](../assets/tokens.json) retain their original paths, including aliases and eight-digit alpha. The [Astryx mapping](../assets/glassflow.css) applies them to Neutral theme roles.
 
 | Accent | Light pair | Dark pair |
 |---|---|---|
@@ -13,7 +13,7 @@ The light base is #F7F8FC and the dark base is #14161F. Sky pairs with the origi
 
 ## Role mapping
 
-| Astryx role | Glassart value |
+| Astryx role | Glassflow UI value |
 |---|---|
 | background-body, background-surface | Mode base |
 | text-primary, text-secondary | Black or white ink at 100% and 76% |

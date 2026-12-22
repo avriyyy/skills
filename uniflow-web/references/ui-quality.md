@@ -1,4 +1,4 @@
-# Glassart UI quality
+# Glassflow UI quality
 
 Apply these checks to the actual task. Preserve explicit requests and product requirements. For a focused edit, limit changes to the affected flow. For design-only work, specify the intended behavior and flag anything that needs implementation.
 
@@ -30,12 +30,12 @@ Use a single column for sequential work, a split when users need two things toge
 
 Use the project spacing scale to express relationships. Keep label and hint close, add space between complete groups, and reserve the largest intervals for changes of subject. Vary section structure with content. Keep repeated records aligned for scanning.
 
-## Keep the Glassart identity
+## Keep the Glassflow UI identity
 
 Apply these defaults to choices left open by the [visual brief](visual-direction.md).
 
-- **Canvas.** Use one active Glassart accent pair with the neutral base. Sky and Lilac together form one theme. Keep the gradient continuous across the page. Do not add unrelated glow, radial orbs, background grids, or a fresh gradient per section. Separate preview blocks are appropriate in component documentation.
-- **Components.** Use Astryx geometry, elevation and motion with Glassart typography and icons. Avoid redundant containers, decorative badges, uninformative arrows, and extra effects. Separate groups through structure before introducing new surfaces.
+- **Canvas.** Use one active Glassflow UI accent pair with the neutral base. Sky and Lilac together form one theme. Keep the gradient continuous across the page. Do not add unrelated glow, radial orbs, background grids, or a fresh gradient per section. Separate preview blocks are appropriate in component documentation.
+- **Components.** Use Astryx geometry, elevation and motion with Glassflow UI typography and icons. Avoid redundant containers, decorative badges, uninformative arrows, and extra effects. Separate groups through structure before introducing new surfaces.
 - **Feedback.** Keep the existing accessible interaction model. A spinner belongs to pending work. Stop it on completion or failure. Avoid decorative loops or animation that competes with the task.
 - **Color.** Distinguish selection, focus, disabled and error states with readable labels or meaningful cues as well as color. Keep status colors and chart series distinct.
 
@@ -67,7 +67,7 @@ For example, when the task is to retry a failed deployment, put the project, env
 Check applicable items against the actual result. In an implementation task, fix failures within scope before handing off. In an audit, report findings without editing.
 
 1. **Purpose.** The first view makes the next decision clear. Each section supports it or another explicit requirement.
-2. **Visual hierarchy.** One accent family, legible surfaces, and consistent Astryx components. Check Glassart fonts and icon paths, then verify spacing and interaction states against Astryx.
+2. **Visual hierarchy.** One accent family, legible surfaces, and consistent Astryx components. Check Glassflow UI fonts and icon paths, then verify spacing and interaction states against Astryx.
 3. **Evidence.** Trace each claim or metric to data. Check sample labels, actual destinations and confirmation states.
 4. **Interaction.** Exercise the main path, keyboard focus, cancel, repeat activation, failure, and recovery. Confirm the resulting state or navigation.
 5. **Resilience.** Check compact and wide layouts, long text, supported themes, reduced motion, and applicable empty and loading states.

@@ -1,6 +1,6 @@
-# Glassart icon catalog
+# Glassflow UI icon catalog
 
-Use Astryx Icon with the exact key below. The [theme registry](../assets/glassart-icons.ts) covers the 30 built-in IconName entries in Astryx core 0.7.33. The extra ga: keys keep product icons separate. Optional third-party sets have their own names.
+Use Astryx Icon with the exact key below. The [theme registry](../assets/glassflow-icons.ts) covers the 30 built-in IconName entries in Astryx core 0.7.33. The extra ga: keys keep product icons separate. Optional third-party sets have their own names.
 
 | Purpose | Keys |
 |---|---|
@@ -9,7 +9,7 @@ Use Astryx Icon with the exact key below. The [theme registry](../assets/glassar
 | Feedback | check, checkDouble, error, info, success, warning |
 | Actions | close, copy, eyeSlash, microphone, moreHorizontal, search, stop, upload, wrench |
 | Scheduling | calendar, clock |
-| Glassart extras | ga:alert, ga:book, ga:edit, ga:home, ga:moon, ga:pen, ga:plus, ga:save, ga:spinner, ga:sun |
+| Glassflow UI extras | ga:alert, ga:book, ga:edit, ga:home, ga:moon, ga:pen, ga:plus, ga:save, ga:spinner, ga:sun |
 
 Use the Astryx size prop. Let strokes inherit currentColor. Keep decorative glyphs hidden from assistive technology and label the enclosing control. Pair status icons with text. Use ga:save for bookmarking, check for confirmation and ga:spinner only for pending work.
 

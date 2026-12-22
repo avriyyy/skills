@@ -21,7 +21,7 @@ export function ThemeSwitch(props: {
     setActive(n);
     setDark(d);
     const root = document.documentElement;
-    root.dataset.glassart = accents[n].toLowerCase();
+    root.dataset.glassflow = accents[n].toLowerCase();
     const mode = d ? "dark" : "light";
     root.style.colorScheme = mode;
     root.dataset.theme = mode;

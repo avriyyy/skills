@@ -3,7 +3,7 @@ import { createElement as h } from "react"
 import { createRoot } from "react-dom/client"
 import { Theme } from "@astryxdesign/core/theme"
 import { Button } from "@astryxdesign/core/Button"
-import { glassartTheme } from "./glassart-icons"
+import { glassflowTheme } from "./glassflow-icons"
 
 export type PanelProps = {
   mode: "light" | "dark"
@@ -16,7 +16,7 @@ export function mountPanel(host: HTMLElement, onError: () => void) {
   return {
     update({ mode, label, onAction }: PanelProps) {
       const action = h(Button, { label, variant: "primary", onClick: onAction })
-      root.render(h(Theme, { theme: glassartTheme, mode, children: action }))
+      root.render(h(Theme, { theme: glassflowTheme, mode, children: action }))
     },
     dispose() {
       root.unmount()
