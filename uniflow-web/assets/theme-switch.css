@@ -2,6 +2,10 @@
   position: relative;
   display: flex;
   align-items: center;
+  flex: none;
+  height: 56px;
+  padding-inline: 11px;
+  box-sizing: content-box;
 }
 .ga-picker button {
   display: grid;
@@ -11,14 +15,12 @@
   padding: 0;
 }
 .ga-picker .ga-mode {
+  box-sizing: border-box;
   border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   background: light-dark(#ffffff87, #ffffff15);
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
-}
-.ga-mode img {
-  filter: invert(0);
+  width: 34px;
+  height: 34px;
 }
 .ga-mode[aria-pressed="true"] img {
   filter: invert(1);
@@ -28,61 +30,58 @@
   background: none;
   border: 0;
   font-size: 20px;
-  width: 26px;
+  width: 28px;
   height: 44px;
+  margin-left: 11px;
+  margin-right: -11px;
 }
-.ga-fan {
+.ga-ring {
   position: absolute;
-  top: 100%;
-  left: 18px;
-  transform: translateX(-50%);
-  padding-top: 4px;
-  width: 168px;
-  z-index: 3;
+  inset: 0 auto auto 0;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
 }
-.ga-fan svg {
+.ga-ring svg {
   display: block;
   width: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 6px 12px #14163430);
-  transform-origin: 50% 0;
-  animation: unfold 0.18s ease-out;
+  height: 100%;
+  animation: ga-appear 0.15s ease-out;
 }
-.ga-fan path {
-  stroke: light-dark(white, #222532);
-  stroke-width: 2;
+.ga-ring path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 6;
+  pointer-events: stroke;
   cursor: pointer;
+  transition: stroke-width 0.15s;
+  filter: drop-shadow(0 0 0.65px #12152780);
 }
-.ga-fan path:is(:focus-visible, :hover) {
-  stroke: #353746;
+.ga-ring path:is(:focus-visible, :hover, [aria-pressed="true"]) {
+  stroke-width: 8;
   outline: none;
-  stroke-width: 3;
 }
-.ga-fan text {
-  pointer-events: none;
-  fill: #161724;
-  font: bold 18px sans-serif;
+.ga-ring path:focus-visible {
+  outline: 2px solid currentColor;
 }
-@keyframes unfold {
+@keyframes ga-appear {
   from {
     opacity: 0;
-    transform: scale(0.8);
   }
 }
 @media (any-pointer: coarse) {
   .ga-picker .ga-expand {
     display: grid;
   }
-  .ga-mode {
-    min-width: 40px;
-    min-height: 40px;
-  }
-  .ga-fan {
-    left: 20px;
+  .ga-ring path {
+    stroke-width: 9;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ga-fan svg {
+  .ga-ring svg {
     animation: none;
+  }
+  .ga-ring path {
+    transition: none;
   }
 }

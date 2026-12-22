@@ -14,8 +14,8 @@ Use the host question tool to ask which gradient accents the finished site shoul
 
 > Aksen gradasi apa yang kamu mau? Pilih Sky, Peach, Sage, Mist, atau Terapkan semuanya agar pengunjung bisa mengganti aksen di navbar. Kamu juga bisa mengetik tema sendiri atau bilang “bebas”.
 
-- **Apply all** enables the [four-sector accent switch](web.md#theme-control). Show one active gradient at a time, starting with Sky unless specified.
-- **Single preset or custom** keeps that palette fixed. Retain the circular light/dark toggle without the accent fan.
+- **Apply all** enables the [compact accent ring](web.md#theme-control). Show one active gradient at a time, starting with Sky unless specified.
+- **Single preset or custom** keeps that palette fixed. Retain the circular light/dark toggle without the accent ring.
 - **Surprise me** delegates the decision. Never interpret it as a request to enable all accents automatically.
 
 ### Round two — composition and imagery

@@ -112,11 +112,11 @@ export function ThemeSwitch(props: {
       >
         ⌄
       </button>
-      <div class="ga-fan" id="ga-choices" hidden={!open()}>
-        <svg viewBox="-84 -2 168 86" role="group" aria-label="Accent">
+      <div class="ga-ring" id="ga-choices" hidden={!open()}>
+        <svg viewBox="-28 -28 56 56" role="group" aria-label="Accent">
           <For each={accents}>
             {(name, i) => {
-              const angle = () => ((157.5 - 45 * i()) * Math.PI) / 180;
+              const angle = () => ((225 + 90 * i()) * Math.PI) / 180;
               return (
                 <>
                   <defs>
@@ -126,9 +126,9 @@ export function ThemeSwitch(props: {
                     </linearGradient>
                   </defs>
                   <path
-                    d="M0 0H-80A80 80 0 0 0 -56.569 56.569Z"
-                    transform={"rotate(" + -45 * i() + ")"}
-                    fill={"url(#ga-" + name + ")"}
+                    d="M-22.65 -4 A23 23 0 0 1 -4 -22.65"
+                    transform={"rotate(" + 90 * i() + ")"}
+                    stroke={"url(#ga-" + name + ")"}
                     role="button"
                     tabindex="0"
                     aria-label={name}
@@ -147,14 +147,15 @@ export function ThemeSwitch(props: {
                   >
                     <title>{name}</title>
                   </path>
-                  <text
-                    x={53 * Math.cos(angle())}
-                    y={53 * Math.sin(angle()) + 6}
-                    text-anchor="middle"
-                    aria-hidden="true"
-                  >
-                    {active() === i() ? "✓" : ""}
-                  </text>
+                  {active() === i() && (
+                    <circle
+                      cx={23 * Math.cos(angle())}
+                      cy={23 * Math.sin(angle())}
+                      r="1.7"
+                      fill="#171927"
+                      pointer-events="none"
+                    />
+                  )}
                 </>
               );
             }}
