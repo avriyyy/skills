@@ -1,141 +1,98 @@
-# Skills
+# Uniflow Skills
 
-[![skills.sh](https://skills.sh/b/avriyyy/skills)](https://skills.sh/avriyyy/skills)
+[![Skills CLI](https://img.shields.io/badge/skills.sh-CLI-171717)](https://skills.sh/docs)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-specification-45556C)](https://agentskills.io/specification)
 
-A collection of reusable [Agent Skills](https://agentskills.io/specification). Each skill lives in its own directory and can be installed independently.
+Six reusable skills for coding agents building web applications. Start with an idea, agree on the product and visual direction, then carry the same acceptance criteria through implementation, testing and release.
 
-Install **Uniflow Web** for the complete workflow, or pick one specialist for a focused task. Each package carries its own resources. No additional Uniflow installs are required.
+[Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [Examples](#examples) · [Technical stack](#technical-stack) · [Maintenance](#maintenance)
 
-## Catalog
+## Quick start
 
-| Skill | Use it for | Install |
+Install **Uniflow Web** for the complete workflow. It includes all five specialist workflows and their resources in one package.
+
+```sh
+npx skills add avriyyy/uniflow-skills --skill uniflow-web
+```
+
+Use Node.js with npm and Git. Follow the [Skills CLI](https://github.com/vercel-labs/skills) prompts to select your agent and installation scope. Append `--global` to make the skill available across projects.
+
+Open your agent's skill picker and choose **Uniflow Web**, or enter `$uniflow-web` in agents that support skill mentions. With no prompt, the agent asks whether you want to explore an idea, start a new site or improve an existing one.
+
+## Skill catalog
+
+Choose a specialist when you already know which part of the project needs work. Each skill installs independently.
+
+| Skill | Best for | Expected result |
 | --- | --- | --- |
-| [Uniflow Web](uniflow-web/SKILL.md) | Brainstorm, specify, build and verify websites with guided questions and Glassflow UI | [`uniflow-web`](#uniflow-web) |
-| [Uniflow Discovery](uniflow-discovery/SKILL.md) | Turn an idea into a scoped product brief and acceptance examples | [`uniflow-discovery`](#uniflow-discovery) |
-| [Uniflow Style](uniflow-style/SKILL.md) | Design or review Glassflow UI in your existing frontend stack | [`uniflow-style`](#uniflow-style) |
-| [Uniflow Webframe](uniflow-webframe/SKILL.md) | Build routes, forms, authentication, server logic and persistence | [`uniflow-webframe`](#uniflow-webframe) |
-| [Uniflow Verify](uniflow-verify/SKILL.md) | Check requirements, behavior and state transitions with AEL, Oracles and tla-ts | [`uniflow-verify`](#uniflow-verify) |
-| [Uniflow Deploy](uniflow-deploy/SKILL.md) | Check service access, prepare releases and handle authorized deployments | [`uniflow-deploy`](#uniflow-deploy) |
+| [**Uniflow Web**](uniflow-web/SKILL.md) | A complete site or redesign | A guided workflow from product brief to verified delivery |
+| [Discovery](uniflow-discovery/SKILL.md) | Exploring an idea or defining an MVP | A brief with user journeys, scope and acceptance examples |
+| [Style](uniflow-style/SKILL.md) | Designing or refining an interface | Responsive Glassflow UI adapted to your frontend |
+| [Webframe](uniflow-webframe/SKILL.md) | Building a full-stack feature | A working flow across routes, forms, domain logic and storage |
+| [Verify](uniflow-verify/SKILL.md) | Checking behavior and edge cases | Reproducible checks, counterexamples and coverage limits |
+| [Deploy](uniflow-deploy/SKILL.md) | Preparing a review or release | Readiness findings, release evidence and a rollback plan |
 
-## Installation
+### Install a specialist
 
-Install Node.js with npm and Git. The public repository works without a GitHub account or SSH key.
-
-Run the [Skills CLI](https://github.com/vercel-labs/skills) and follow the prompts to choose skills, agents, and installation scope.
+Run the command for the skill you want.
 
 ```sh
-npx skills add avriyyy/skills
+npx skills add avriyyy/uniflow-skills --skill uniflow-discovery
+npx skills add avriyyy/uniflow-skills --skill uniflow-style
+npx skills add avriyyy/uniflow-skills --skill uniflow-webframe
+npx skills add avriyyy/uniflow-skills --skill uniflow-verify
+npx skills add avriyyy/uniflow-skills --skill uniflow-deploy
 ```
 
-To list available skills without installing them, run the following command.
+To browse the collection interactively, run `npx skills add avriyyy/uniflow-skills`. Append `--list` to inspect the catalog without installing anything.
 
-```sh
-npx skills add avriyyy/skills --list
-```
+## Examples
 
-## Uniflow Web
+### Build a product with one skill
 
-Install the skill and choose your agent and scope when prompted.
+> Use $uniflow-web to build a booking site for a photography studio. Help me decide how reservations work, then implement the first release. Verify that two visitors cannot book the same slot. Keep it local.
 
-```sh
-npx skills add avriyyy/skills --skill uniflow-web
-```
+The agent asks about unresolved decisions in your language, using native questions where available. You can choose a recommendation, type your own answer or delegate a decision. The agreed brief carries forward across stages.
 
-Append `--global` to make it available across projects. The skill includes the interview and visual guidance. Installation does not provision services or install the application stack.
+### Start at a specific stage
 
-### Start a session
+| Skill | Example prompt |
+| --- | --- |
+| `$uniflow-discovery` | Interview me about cancellations and deposits. Stop at the booking brief. |
+| `$uniflow-style` | Redesign the calendar in Sage with a subtle studio backdrop. Keep our existing framework. |
+| `$uniflow-webframe` | Implement the reservation form and enforce slot ownership in storage. |
+| `$uniflow-verify` | Reproduce a double booking with two clients and turn the failure into a regression test. |
+| `$uniflow-deploy` | Check the preview environment and rollback plan. Do not publish yet. |
 
-Invoke **uniflow-web** from your agent's skill picker or use its mention syntax, such as `$uniflow-web`. No extra prompt is required. The agent asks whether you want to start a website, improve one or explore ideas. It uses the host's question UI when available and numbered chat choices otherwise.
+## Technical stack
 
-**Example prompts**
+The defaults below guide new projects. Existing projects retain their stack unless you request a migration. Installing a skill adds instructions and resources without provisioning services or installing application dependencies.
 
-> Use uniflow-web to explore a studio booking website. Help me decide how reservations should work. Stop after the brief.
+| Area | Defaults and guides |
+| --- | --- |
+| [Visual direction](uniflow-web/references/visual-direction.md) | Custom art direction, optional background illustrations and responsive layouts |
+| [Glassflow UI](uniflow-web/references/foundations.md) | Sky, Peach, Sage and Mist, light and dark modes, two fonts and [40 hand-drawn icons](uniflow-web/references/icons.md) |
+| [Frontend](uniflow-web/references/web.md) | TanStack Start, SolidJS, TypeScript and StyleX with isolated React-based Astryx controls |
+| [Application and data](uniflow-web/references/architecture.md) | Effect, Formisch, Valibot, Drizzle ORM, Turso and TanStack DB |
+| [Verification](uniflow-web/references/verification.md) | AEL specifications, behavior examples, TanStack Oracles and bounded tla-ts models |
+| [Delivery](uniflow-web/references/delivery.md) | TanStack Source and Cloudflare Workers |
 
-> Use uniflow-web to build the agreed booking flow. Verify retries and competing reservations. Keep deployment local.
+### Optional connections
 
-### Optional service connections
+Choose Clerk, Turso, TanStack Source and Cloudflare independently. When a task requires account access, the agent checks available MCP connections and offers setup, manual steps or local-only work. Connecting an account does not authorize deployment.
 
-Choose Clerk for authentication, Turso for hosted data, TanStack Source for repository work or Cloudflare for hosting independently. For account work, Uniflow checks available connections and offers official MCP access, manual setup or local-only work. It provides the relevant setup link if you opt in and the connection is missing. [Connection guide and MCP URLs](uniflow-web/references/services.md).
+See the [service connection guide](uniflow-web/references/services.md) for official endpoints and access checks.
 
-### Workflow and stack
+## Maintenance
 
-| Stage | What the agent does |
-|---|---|
-| [Discover](uniflow-web/references/discovery.md) | Interview in your language, resolve dependencies and agree on a first release |
-| [Visual Direction](uniflow-web/references/visual-direction.md) | Choose a preset, a custom theme or Apply all for four switchable accents. Use the compact layout and light/dark toggle. Choose a clean background, describe your own illustration or let the agent design one for your site. |
-| [Specify](uniflow-web/references/verification.md) | Bind AEL requirements to code, acceptance examples and checks |
-| [Design](uniflow-web/references/web.md) | Use SolidJS and StyleX with isolated React-based Astryx controls and Glassflow UI styling |
-| [Build](uniflow-web/references/architecture.md) | Use TanStack Start, Effect, Turso, Drizzle ORM, TanStack DB, Formisch, Valibot and Clerk where applicable |
-| [Verify](uniflow-web/references/verification.md) | Exercise real user flows, behavioral laws with TanStack Oracles and bounded models with tla-ts |
-| [Deliver](uniflow-web/references/delivery.md) | Prepare review on TanStack Source and deployment to Cloudflare Workers when requested |
+Edit each skill's instructions in its own `SKILL.md` and agent metadata in `agents/openai.yaml`. Shared guides, assets and scripts are maintained in `uniflow-web/`.
 
-Glassflow UI includes Patrick Hand, Nunito Sans, [40 hand-drawn icons](uniflow-web/references/icons.md) and [Sky, Peach, Sage and Mist](uniflow-web/references/foundations.md) in light and dark modes. The [UI quality checklist](uniflow-web/references/ui-quality.md) covers content, accessibility and interaction states.
-
-## Uniflow Discovery
-
-Turn an idea into a scoped product brief and acceptance examples.
-
-```sh
-npx skills add avriyyy/skills --skill uniflow-discovery
-```
-
-> Use $uniflow-discovery. Explore a studio booking site with me. Resolve cancellations and double bookings. Stop at the brief.
-
-## Uniflow Style
-
-Design or review Glassflow UI in your existing frontend stack.
-
-```sh
-npx skills add avriyyy/skills --skill uniflow-style
-```
-
-> Use $uniflow-style. Restyle my dashboard with Sage, keep the current framework and check mobile navigation.
-
-## Uniflow Webframe
-
-Build routes, forms, authentication, server logic and persistence.
-
-```sh
-npx skills add avriyyy/skills --skill uniflow-webframe
-```
-
-> Use $uniflow-webframe. Implement the booking flow from this brief, including validation and atomic slot claims. Keep the existing design.
-
-## Uniflow Verify
-
-Check requirements, behavior and state transitions with AEL, Oracles and tla-ts.
-
-```sh
-npx skills add avriyyy/skills --skill uniflow-verify
-```
-
-> Use $uniflow-verify. Verify that two users cannot claim the last slot. Report evidence and model limits.
-
-## Uniflow Deploy
-
-Check service access, prepare releases and handle authorized deployments.
-
-```sh
-npx skills add avriyyy/skills --skill uniflow-deploy
-```
-
-> Use $uniflow-deploy. Check Cloudflare preview readiness and the rollback plan. Do not publish yet.
-
-## Maintaining Uniflow
-
-Edit each skill's entry instructions and agent metadata in its own directory. Shared references, scripts and assets live in `uniflow-web/`. After editing them, run the following commands from the repository root with Python 3.9 or newer. Commit the synchronized copies so each installation works on its own.
+After changing shared resources, run these commands from the repository root with Python 3.9 or newer.
 
 ```sh
 python3 scripts/sync-skills.py
 python3 scripts/sync-skills.py --check
+npx skills add . --list
 ```
 
-The check detects missing, changed or stale copies and local Markdown links that leave a skill or point to missing resources. Review stale files before removing them.
-
-## Adding a skill
-
-1. Create a top-level folder named after the skill, such as `my-skill/`.
-2. Add `SKILL.md` with YAML frontmatter. Set `name` to the folder name and use `description` to explain what the skill does and when to use it.
-3. Include only the supporting files the skill needs in `references/`, `assets/`, `scripts/`, or `agents/`.
-4. Add a catalog row and a section with a skill-specific installation command, replacing the value after `--skill` with the new name. Include one example prompt.
-5. From the repository root, run `npx skills add . --list` and confirm the new skill appears.
+Review stale resources and commit the synchronized copies together. The check detects missing or changed copies and broken local links inside each skill.
