@@ -1,30 +1,40 @@
-# Web integration
+# shadcn/ui integration
 
-Adapt to the host stack. [Form reference](../assets/form.html) runs offline and demonstrates a two-field panel, native selection, local font loading, busy feedback, and independent mode and accent. Its simulated submission is only for measurement. Keep the project's real handlers, destinations, localization and accessible semantics.
+## Inspect the target
 
-## Working with the assets
+Read components.json, the generated CSS, the theme provider, and nearby component usage. Check the package manager, registry style, primitive library, icon library, font setup, aliases, and CSS variable syntax. Use the project's existing UI imports. Follow the official [theming guide](https://ui.shadcn.com/docs/theming) and [components.json reference](https://ui.shadcn.com/docs/components-json) for the installed setup.
 
-- For plain CSS, copy `glassart.css`, `tokens.css` and `fonts/` together to a project-owned directory. Import glassart.css once. It imports the token file. Keep relative URLs working in the production build. Distribute each font with its OFL license. Use icons selectively and keep documentation screenshots outside the shipped UI.
-- Place `class="ga"` on the theme root. Set `data-mode="light|dark"` and `data-accent="sky|peach|sage|mist"` there. Set `ga-canvas` on that root or a page child for the product gradient. Use a zero-margin page shell for full bleed. A portal outside this root needs the same theme context. Hydrate from saved preferences or system mode before first paint.
-- For a design-token pipeline, transform [tokens.json](../assets/tokens.json) into native or framework equivalents. Follow `aliasOf` by name. Convert pixel dimensions once at the platform boundary. Preserve alpha, line boxes and the case-sensitive font family names. Keep the shared accent and mode mapping in one place.
-- Inline the files in [icons](../assets/icons/) with accessible names on the parent controls. An externally loaded image generally cannot inherit the button's currentColor. Preserve viewBox, paths, caps and joins. Set the standalone svg class to `ga-icon`. Prefer the actual font files and vector paths over similar-looking third-party sets.
-- The starter stylesheet implements foundation roles and common controls. Compose the remaining masters with the same tokens and [component recipes](components.md). Use a project's accessible component primitives where available.
+For a new project use the requested stack with the standard shadcn setup and CSS variables enabled. Keep the preset's generated defaults. Avoid reinitializing an existing app, replacing customized components, or adding a second styling engine. If the project has no shadcn setup and only needs colors, adapt its theme tokens directly.
 
-## CSS usage
+## Apply the palette
 
-| Pattern | Composition |
-|---|---|
-| Layout | `ga-wrap` owns page width. `ga-grid` creates the responsive tracks. Set item spans at each breakpoint. `--ga-section` is the intended section gap. |
-| Panel | `ga-container` is an unpadded width observer. Put `ga-panel` directly inside. Use `ga-glass` alone for a custom layout. Choose `data-glass` from clear, elevated, thick, solid or omit for frosted. |
-| Typography | Apply `ga-display`, `ga-title`, `ga-heading`, `ga-body`, `ga-label`, `ga-hint` on semantic elements. |
-| Form | `ga-fields` contains `ga-field` groups. Put a control and optional hint inside `ga-stack`. `ga-control` styles an input or a wrapper around an icon and native input. For a select with an internal arrow, let the select span the entire hit area. |
-| Action | `ga-actions` groups `ga-button` controls. Use `data-size` sm/md/lg, `data-variant` primary/secondary/ghost/destructive, `data-icon-only` or `data-full`. Busy buttons must wrap visible text in a span, preserve a name, and guard repeat actions. See form.html. |
-| Menu | Anchor `ga-menu` with `ga-item` children using `--ga-gap-overlay`. Set `data-over-ink` for busy backgrounds, `data-open="true"` and `data-above="true"` as needed. Implement placement, focus, hidden state, escape, selection and outside dismissal in the host. |
-| Feedback | `ga-slot` contains `ga-bar`. Add `data-body` on the slot for a 24 px line. `ga-spin`, `ga-reveal` and `ga-route` opt into motion. Use the correct busy timing and status logic in code. |
+1. Copy [glassart.css](../assets/glassart.css) and [tokens.css](../assets/tokens.css) into the same project-owned style directory. Import glassart.css once. It imports tokens.css. No font, icon, component, or animation files are needed.
+2. The CSS assumes full color values, as used by Tailwind v4 shadcn themes. Retain the generated semantic utility mappings, including the existing theme inline block. Keep CSS imports at the top, after the preset imports. If a later default wins, place the overrides after the defaults or adjust the scope to match the project's theme selector.
+3. Set data-glassart on the same root that owns the dark class, typically html. Put data-ga-canvas on a single existing page surface only when a gradient is desired. Keep both settings available to portal content through the root.
+4. Use built-in variants and semantic utilities such as bg-card, text-card-foreground, bg-primary, text-primary-foreground and border-input. Keep utility names, focus treatment, disabled behavior, sizes, and icon components intact.
+5. If the user wants an accent picker, set data-glassart to sky, peach, sage or mist without changing the mode. Use the existing preference mechanism. Reuse the existing shadcn dropdown or select and provide a visible selected state.
+
+Example for a CSS entry point with its other imports already present.
+
+```css
+@import "./glassart/glassart.css";
+```
+
+Example static markup for dark Sage. In an app, let the theme provider manage the dark class.
+
+```html
+<html class="dark" data-glassart="sage">
+  <body class="bg-background text-foreground" data-ga-canvas>
+    <!-- Existing application -->
+  </body>
+</html>
+```
+
+For legacy hsl(var(--token)) consumers, convert values to the expected channels and preserve alpha where supported, or map those utilities to complete colors first. Never insert hex values inside hsl(). With a data-theme provider, adapt the dark selector to its actual attribute. If using a scoped preview, ensure its portal host inherits the same scope and mode.
 
 ## Acceptance checks
 
-- At 390 px the [form reference](../assets/form.html) has 16 px page insets, a 358 × 260 panel, 16 px panel padding, and 326 × 44 controls. Height is 32 + 2 × (20 + 8 + 44) + 16 + 24 + 44. One line of helper text inside a control stack adds 24. Keep dimensions content-driven.
-- At outer panel widths 479 and 480 check for 16 and 24 px inner padding respectively. Inspect the layout at 320, 390, 768 and 1440 px and with 200% text. Check long localized labels and text entry, overlay clipping, and local table scrolling.
-- Verify actual loaded faces for “Save changes”, “Pengaturan”, “0O” and “1Il”. Check icons at 16/20/24 in light and dark, including inverse ink on primary controls. Verify all four accent pairs in both modes. Check critical contrast against the composite.
-- Exercise Tab, Shift+Tab, Enter, Space, arrows, Escape, touch, rapid reactivation, failure/retry, and reduced motion as applicable. Verify no displacement when hovering, submitting, opening overlays or resolving skeletons.
+- Compare the same shadcn controls before and after. Font family, font size, icon paths, geometry, radii, shadows, blur, transitions, and event handlers should remain unchanged in a color-only edit.
+- Test supported light and dark modes, including menus rendered in portals. Check all exposed accents, selection, hover, focus-visible, destructive actions, invalid fields and disabled states. Confirm toggling mode retains the accent.
+- Measure composite contrast on the actual surface. Aim for 4.5:1 for body text and 3:1 for meaningful boundaries and focus indicators. Check preset opacity modifiers. Correct failing color pairs at the semantic layer.
+- Check compact and wide layouts, keyboard-only use and reduced transparency. Removing data-glassart should restore the preset colors. Report any behavior that was not exercised.

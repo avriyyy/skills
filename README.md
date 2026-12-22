@@ -6,7 +6,7 @@ A collection of reusable [Agent Skills](https://agentskills.io/specification). E
 
 | Skill | Use it for | Install |
 | --- | --- | --- |
-| [Glassart UI](glassart-ui/SKILL.md) | Design, build, or review interfaces with the Glassart design system | [`glassart-ui`](#glassart-ui) |
+| [Glassart UI](glassart-ui/SKILL.md) | Apply Glassart colors to shadcn/ui with built-in anti-slop checks | [`glassart-ui`](#glassart-ui) |
 
 ## Installation
 
@@ -26,7 +26,9 @@ npx skills add avriyyy/skills --list
 
 ## Glassart UI
 
-Includes Wonder component references, design tokens, hand-drawn SVG icons, local fonts, motion guidance, and an [offline form example](glassart-ui/assets/form.html). The built-in [anti-slop UI checks](glassart-ui/references/ui-quality.md) cover layout, content, visual hierarchy, and working interactions. No separate skill or Wonder connection is required.
+Use shadcn/ui components with the [Glassart color theme](glassart-ui/assets/glassart.css). Sky, Peach, Sage, and Mist each support light and dark modes. Fonts, icons, spacing, radii, shadows, and interactions follow the selected shadcn preset. Glassart adds no blur or custom motion.
+
+The skill includes [integration instructions](glassart-ui/references/web.md) and [anti-slop UI checks](glassart-ui/references/ui-quality.md). Installing the skill makes this guidance available to your agent. Ask the agent to apply it to your project when ready.
 
 Install only Glassart UI and follow the prompts to select your agent and installation scope.
 
@@ -39,8 +41,6 @@ For a global installation across projects, append `--global`.
 **Example prompt**
 
 > Use glassart-ui to build a responsive account settings page with Sky and Mist accents, light and dark modes, and an accessible save flow. Keep the existing routes and API.
-
-Keep both font licenses alongside redistributed font files.
 
 ## Adding a skill
 

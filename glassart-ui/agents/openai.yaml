@@ -1,4 +1,4 @@
 interface:
   display_name: "Glassart UI"
-  short_description: "Build and audit Glassart UI with anti-slop checks"
-  default_prompt: "Use $glassart-ui to build this interface around the user's main task, apply Glassart styling, and verify the interactions."
+  short_description: "Apply Glassart colors to shadcn/ui interfaces"
+  default_prompt: "Use $glassart-ui to build this screen with shadcn/ui, apply Glassart colors, and verify usability without changing the preset fonts or icons."
