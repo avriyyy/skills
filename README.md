@@ -1,5 +1,7 @@
 # Skills
 
+[![skills.sh](https://skills.sh/b/avriyyy/skills)](https://skills.sh/avriyyy/skills)
+
 A collection of reusable [Agent Skills](https://agentskills.io/specification). Each skill lives in its own directory and can be installed independently.
 
 ## Catalog
