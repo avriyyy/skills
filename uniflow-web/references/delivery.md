@@ -8,6 +8,8 @@ When publishing is in scope, use the connected integration or authenticated src 
 
 ## Cloudflare Workers
 
+Use this path when Cloudflare is selected. For remote operations follow [Service connections](services.md) before setup or deployment. Reuse an authorized MCP where supported. For manual delivery, prepare the build and precise remaining steps without accessing the account.
+
 1. Check the [Solid hosting guide](https://tanstack.com/start/latest/docs/framework/solid/guide/hosting) and the project's pinned Cloudflare Vite plugin and Wrangler versions. Use the Solid server entry. Confirm compatibility dates, runtime APIs and resource limits. Avoid Node-only database drivers and undeclared environment assumptions.
 2. Keep local, preview and production bindings separate. Use Cloudflare secrets for private Clerk and Turso credentials. Use separate databases or isolated test fixtures and appropriate Clerk origins. Keep personal data, tokens and session cookies out of logs. Cache only public content at the shared edge.
 3. Run formatting checks, lint, type checks, AEL checks, relevant behavior tests, model checks and a production build. Smoke-test under the Worker runtime. Check direct navigation, hydration, asset delivery, signed-out and signed-in behavior, error recovery and persisted results. Test on a narrow screen and with a keyboard.

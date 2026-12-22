@@ -28,7 +28,8 @@ Wait. Do not recommend a project type without evidence. A repository in the curr
 2. **Scope.** Walk through the shortest useful visit from entry to success. Separate launch needs from later ideas. Confirm pages only after identifying tasks. For content sites identify the source of copy, imagery and primary action. Preserve existing URLs on redesigns.
 3. **Rules.** Ask about roles, ownership, visibility, retention, external systems and exceptions only when they affect the flow. Test a risky assumption with a specific scenario such as two people booking the same time. Resolve contradictions before depending on an answer.
 4. **Experience.** Establish language, tone, brand references, device priorities and accessibility needs. Offer Glassart Sky and the existing project conventions as informed defaults. Avoid asking nontechnical users to pick libraries or repeat the stack.
-5. **Release.** Identify hosting or compliance constraints, deadlines, target environments and intentional exclusions. Discover build commands, services and deployment configuration yourself. Leave credentials and production changes for the appropriate authorized step.
+5. **Services.** Ask whether the product needs sign-in or a hosted environment only when unclear and relevant. Follow [Service connections](services.md) for provider and access choices. Keep Clerk and Cloudflare independent. Defer connection prompts until an account operation is needed.
+6. **Release.** Identify hosting or compliance constraints, deadlines, target environments and intentional exclusions. Discover build commands, services and deployment configuration yourself. Leave credentials and production changes for the appropriate authorized step.
 
 Revisit only affected branches when the user changes direction. If they say “you decide”, propose reasonable defaults, mark assumptions and proceed within the delegated scope. If the user wants brainstorming only, finish with options and a recommendation.
 

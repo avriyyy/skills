@@ -44,6 +44,10 @@ Invoke **uniflow-web** from your agent's skill picker or use its mention syntax,
 
 > Use uniflow-web to build the agreed booking flow. Verify retries and competing reservations. Keep deployment local.
 
+### Optional service connections
+
+Choose whether you need authentication or hosting. For account work, Uniflow checks available connections and offers official MCP access, manual setup or local-only work. It provides the relevant setup link if you opt in and the connection is missing. [Connection guide and MCP URLs](uniflow-web/references/services.md).
+
 ### Workflow and stack
 
 | Stage | What the agent does |

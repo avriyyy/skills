@@ -17,10 +17,14 @@ Read [Discovery](references/discovery.md) before asking anything. Inspect releva
 
 An unanswered question stays open. While waiting, do only independent read-only research. No timeout, preselected option or tool failure counts as agreement.
 
+## Optional services
+
+Follow [Service connections](references/services.md) when authentication, hosting or another external service becomes relevant. Resolve the need and provider first. For remote account work, check available tools before offering setup. Prefer official MCP with the user's consent. If missing and wanted, provide the matching connection URL and setup guide through the conversation, then recheck access. Respect manual setup, alternatives and local-only work. Skip connection prompts for unrelated services and code-only tasks.
+
 ## From brief to delivery
 
 1. **Define acceptance.** Identify the primary actor, outcome, essential path, scope exclusions and observable failures. Read [Specification and verification](references/verification.md). Capture new product intent in AEL. Link each behavior to an observable example and a stable ID.
-2. **Choose boundaries.** Read [Architecture](references/architecture.md). Default to TanStack Start with SolidJS and TypeScript, Effect, Drizzle with Turso, TanStack DB, Formisch with Valibot, Clerk and Cloudflare Workers. Activate the pieces the agreed behavior needs. Keep the user's explicit stack choices. Verify installed versions and adapters before writing integration code.
+2. **Choose boundaries.** Read [Architecture](references/architecture.md). Default to TanStack Start with SolidJS and TypeScript, Effect, Drizzle with Turso, TanStack DB, and Formisch with Valibot. Offer Clerk for authentication and Cloudflare Workers for hosting when needed. Activate the pieces the agreed behavior needs. Keep the user's explicit stack choices. Verify installed versions and adapters before writing integration code.
 3. **Design the first usable path.** Read [UI quality](references/ui-quality.md), [Glassart foundations](references/foundations.md), [Astryx integration](references/web.md) and [icons](references/icons.md) for UI work. Use StyleX and the Glassart assets. Keep React-based Astryx inside a lazy boundary in Solid. Preserve server-rendered content and native form semantics.
 4. **Build one complete path at a time.** Start with a failing example. Connect real UI, validation, authorization, domain logic, durable state and recovery as applicable. Verify the outcome before expanding. Keep scope, assumptions and evidence current when a decision changes.
 5. **Verify.** Run the relevant project checks, behavior examples and TanStack Oracles laws. Model sensitive state transitions with tla-ts. Check responsive layout, keyboard use, errors, retries and persistence. Distinguish passing, failing, blocked and inapplicable checks.

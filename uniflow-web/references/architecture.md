@@ -15,6 +15,8 @@ For new applications use the defaults below. Start with the smallest complete fl
 | Evidence | [TanStack Oracles](https://github.com/TanStack/oracles) and [tla-ts](https://github.com/aidenybai/tla-ts) | Behavioral laws and bounded model checking |
 | Delivery | [TanStack Source](https://source.tanstack.com/docs) and [Cloudflare Workers](https://tanstack.com/start/latest/docs/framework/solid/guide/hosting) | Git review and edge runtime |
 
+Treat hosted services as choices. Use [Service connections](services.md) for remote operations. Apply the Clerk and Cloudflare guidance below only to selected providers. Keep live account access optional for local development.
+
 ## Build one request end to end
 
 1. Use the Solid framework guide and @tanstack/solid-start. Render meaningful HTML on the server. Put route data in a loader, UI-local state in Solid signals, and multi-record reactive views in @tanstack/solid-db. Keep a single owner for each value. Create request-scoped clients for private SSR data.
