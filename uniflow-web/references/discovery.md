@@ -33,6 +33,10 @@ Wait. Do not recommend a project type without evidence. A repository in the curr
 
 Revisit only affected branches when the user changes direction. If they say “you decide”, propose reasonable defaults, mark assumptions and proceed within the delegated scope. If the user wants brainstorming only, finish with options and a recommendation.
 
+## Visual Direction
+
+For new websites and redesigns, follow [Visual Direction](visual-direction.md) now. Carry the selected or delegated theme, layout, imagery, typography and motion into the brief. Keep a bare invocation focused on the opening question until the product goal is clear.
+
 ## Close the interview
 
 Return a brief in the user's words with the audience, outcome, main journey, essential content and permissions, first release, exclusions, visual direction, constraints, acceptance examples and open risks. Ask through the question tool whether to build the agreed first release, revise the brief or stop at the plan when this choice remains open. A confirmed brief authorizes only the chosen work. Do not ask twice.

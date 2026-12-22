@@ -15,7 +15,7 @@ import "@astryxdesign/theme-neutral/theme.css"
 import "./assets/glassart.css"
 ```
 
-4. Set `data-glassart="sky"` on html before paint. Keep a persistent Solid wrapper with `data-astryx-theme="neutral"` and color-scheme matching the selected mode for SSR. Use one shared preference for both renderers. The root Astryx Theme synchronizes document attributes and removes them on unmount. Keep the panel mounted across route changes where practical. Test portals, theme changes and teardown.
+4. Set the chosen accent on html (for example `data-glassart="sky"`) before paint. Keep a persistent Solid wrapper with `data-astryx-theme="neutral"` and color-scheme matching the selected mode for SSR. Use one shared preference for both renderers. The root Astryx Theme synchronizes document attributes and removes them on unmount. Keep the panel mounted across route changes where practical. Test portals, theme changes and teardown.
 5. In a Solid component pass data and callbacks to the panel. Adapt this example to a real action. The example renders a single button to demonstrate the boundary.
 
 ```tsx
@@ -40,5 +40,5 @@ export function Preferences() {
 - Replace the sample action in panel.ts with the actual Astryx subtree. Keep one React root per cohesive surface. Update it with new props and dispose it on unmount. Keep Formisch and the source of truth for form values in Solid. Pass serializable values and event callbacks across the client boundary. Never pass framework-specific children or hooks between renderers.
 - Use StyleX `stylex.attrs` on Solid DOM elements and `stylex.props` for React DOM. Use documented Astryx variants, sizes and xstyle slots. Preserve component layout, spacing, radii, interaction, motion and loading states. Avoid additional blur or animated decoration.
 - Render meaningful content and critical navigation in Solid SSR. Keep an accessible native path for critical actions before hydration. The included panel is client-only, with a native fallback on load failure. Adapt the fallback when changing the action. Check keyboard and focus behavior on recovery.
-- Set data-glassart to sky, peach, sage or mist independently of light and dark mode. Use a labeled navbar picker if requested. Use data-ga-canvas once on a continuous background or on individual catalog stages.
+- Set data-glassart to sky, peach, sage, mist or a [custom theme](visual-direction.md) independently of light and dark mode. Use a labeled navbar picker if requested. Use data-ga-canvas once on a continuous background or on individual catalog stages.
 - Verify the production build, hydration, lazy chunk failure, unmount during import, mode changes and identity changes. Inspect actual computed fonts on headings, buttons and fields. Check the 40 paths, internal control icons and menus. Verify mobile wrapping, zoom, motion preferences and contrast across supported modes. Aim for 4.5:1 for normal text and 3:1 for large text and essential UI boundaries.

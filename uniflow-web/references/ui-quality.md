@@ -32,6 +32,8 @@ Use the project spacing scale to express relationships. Keep label and hint clos
 
 ## Keep the Glassart identity
 
+Apply these defaults to choices left open by the [visual brief](visual-direction.md).
+
 - **Canvas.** Use one active Glassart accent pair with the neutral base. Sky and Lilac together form one theme. Keep the gradient continuous across the page. Do not add unrelated glow, radial orbs, background grids, or a fresh gradient per section. Separate preview blocks are appropriate in component documentation.
 - **Components.** Use Astryx geometry, elevation and motion with Glassart typography and icons. Avoid redundant containers, decorative badges, uninformative arrows, and extra effects. Separate groups through structure before introducing new surfaces.
 - **Feedback.** Keep the existing accessible interaction model. A spinner belongs to pending work. Stop it on completion or failure. Avoid decorative loops or animation that competes with the task.
