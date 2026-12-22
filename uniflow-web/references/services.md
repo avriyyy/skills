@@ -30,6 +30,12 @@ Use the setup guide for clickable installation instructions. Paste the remote UR
 |---|---|---|---|
 | Cloudflare | [Cloudflare MCP setup](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/) | `https://mcp.cloudflare.com/mcp` | Account, Worker or project, environment and required permissions |
 | Clerk | [Clerk MCP setup](https://clerk.com/docs/guides/ai/mcp/clerk-mcp-server) | `https://mcp.clerk.com/mcp` | Workspace, application, development or production instance and role |
+| Turso | [Turso MCP setup](https://docs.turso.tech/integrations/mcp) | `https://mcp.turso.ai/mcp` | Organization, database, environment and SQL access |
+| TanStack Source | [Source MCP setup](https://source.tanstack.com/docs/mcp) | `https://source.tanstack.com/mcp` | Source account, repository, target branch and review permissions |
+
+**Turso.** Skip account setup for local schema design and migration generation. For authorized remote inspection, start with database metadata. Avoid reading customer rows when the schema is enough. Check the target and write authorization before applying migrations or changing data.
+
+**TanStack Source.** Local Git work requires no forge connection. Use the Source endpoint for repository, issue, pull request and CI operations on Source. Verify the repository against the existing remote. Keep an existing GitHub or other forge workflow unless the user requests migration.
 
 For any other chosen service, check its official documentation for a supported connection first. Never guess an endpoint. If an official connection is unavailable, offer the provider's documented manual workflow or an authorized alternative.
 

@@ -19,7 +19,7 @@ An unanswered question stays open. While waiting, do only independent read-only 
 
 ## Optional services
 
-Follow [Service connections](references/services.md) when authentication, hosting or another external service becomes relevant. Resolve the need and provider first. For remote account work, check available tools before offering setup. Prefer official MCP with the user's consent. If missing and wanted, provide the matching connection URL and setup guide through the conversation, then recheck access. Respect manual setup, alternatives and local-only work. Skip connection prompts for unrelated services and code-only tasks.
+Follow [Service connections](references/services.md) when Clerk, Turso, TanStack Source, Cloudflare or another external service becomes relevant. Resolve the need and provider first. For remote account work, check available tools before offering setup. Prefer official MCP with the user's consent. If missing and wanted, provide the matching connection URL and setup guide through the conversation, then recheck access. Respect manual setup, alternatives and local-only work. Skip connection prompts for unrelated services and code-only tasks.
 
 ## From brief to delivery
 
