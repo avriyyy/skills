@@ -42,3 +42,9 @@ export function Preferences() {
 - Render meaningful content and critical navigation in Solid SSR. Keep an accessible native path for critical actions before hydration. The included panel is client-only, with a native fallback on load failure. Adapt the fallback when changing the action. Check keyboard and focus behavior on recovery.
 - Set data-glassart to sky, peach, sage, mist or a [custom theme](visual-direction.md) independently of light and dark mode. Use a labeled navbar picker if requested. Use data-ga-canvas once on a continuous background or on individual catalog stages.
 - Verify the production build, hydration, lazy chunk failure, unmount during import, mode changes and identity changes. Inspect actual computed fonts on headings, buttons and fields. Check the 40 paths, internal control icons and menus. Verify mobile wrapping, zoom, motion preferences and contrast across supported modes. Aim for 4.5:1 for normal text and 3:1 for large text and essential UI boundaries.
+
+## Persistent navigation
+
+For long landing pages with section links, default to a sticky topbar unless the brief specifies another behavior. Place it at the page root outside the hero and short or clipped containers. Use top: 0, an appropriate stacking order below dialogs, and a legible surface over scrolled content. Reserve the actual header height plus breathing room with scroll-padding on the scrolling element. Avoid duplicate navigation bars.
+
+Keep the brand and main action reachable on small screens. Give the menu button an accessible name, expanded state and controls relationship. Close on selection or Escape and return focus appropriately. Test at the beginning, middle and end of the page, direct fragment loads, keyboard focus, mobile widths and zoom. Confirm the bar stays visible and each target heading clears it.

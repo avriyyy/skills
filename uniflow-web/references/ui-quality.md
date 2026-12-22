@@ -72,3 +72,5 @@ Check applicable items against the actual result. In an implementation task, fix
 4. **Interaction.** Exercise the main path, keyboard focus, cancel, repeat activation, failure, and recovery. Confirm the resulting state or navigation.
 5. **Resilience.** Check compact and wide layouts, long text, supported themes, reduced motion, and applicable empty and loading states.
 6. **Report.** Summarize what was tested with concrete evidence. Mark unverified items explicitly. For a requested checklist, use Pass, Fail, or Untested with one observation per applicable item.
+
+7. **Navigation.** On long landing pages verify the [persistent topbar](web.md#persistent-navigation) stays visible past the hero and never covers anchor targets or focused controls.
