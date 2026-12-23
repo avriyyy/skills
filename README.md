@@ -91,7 +91,9 @@ Install **Uniflow OM** independently and connect [OpenMarket MCP](https://openma
 
 With no arguments, the [automatic screener](uniflow-om/references/screener.md) compares up to 32 liquid crypto pairs by turnover, volume growth and momentum. It starts at 15M and checks eight timeframes from 1M to 1W for up to three finalists. It chooses one execution timeframe and one setup or reports why it is waiting. Screening alone creates no alerts.
 
-OpenMarket supplies candles and renders a temporary chart by default. The agent compares closed order flow, open interest where applicable and nearby volume profile levels. It looks for a future pullback or retest even if the current price offers poor risk to reward. The annotated PNG shows one conditional setup or a clearly labeled projection awaiting a breakout. If neither has credible levels, the agent explains why. TP1 and TP2 each cover 50% of the original position. Minimum risk to reward is 1:1 at TP1 and 1:2 at TP2, measured from the least favorable entry. Unconfirmed breakout projections do not create alerts.
+OpenMarket supplies candles and renders a temporary chart by default. The agent compares closed order flow, open interest where applicable and nearby volume profile levels. It looks for a future pullback or retest even if the current price offers poor risk to reward. The annotated PNG shows one conditional setup or a clearly labeled projection awaiting a breakout. If neither has credible levels, the agent explains why. Unconfirmed breakout projections do not create alerts.
+
+TP1 closes 50% at **exactly 1R** before costs. Its distance from the least favorable entry equals the distance to the stop. TP2 covers the remaining 50% at a structural target of **at least 2R**, including costs when modeled.
 
 The position diagram uses the exact entry, stop and TP2 with a dashed line at TP1. The entry zone and position span the plan's review window, subject to OpenMarket's two-bar drawing minimum. The full summary stays in chat.
 

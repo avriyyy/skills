@@ -121,13 +121,13 @@ class Candles(unittest.TestCase):
 
 class Plans(unittest.TestCase):
     def test_rejected_quote_can_have_a_valid_retest(self):
-        for side, last, stop, tp1, tp2, edge, zone in [
-            ("long", 101, 98, 103, 104, "high <= 100", (99, 100)),
-            ("short", 99, 102, 97, 96, "low >= 100", (100, 101)),
+        for side, last, stop, tp2, edge, zone in [
+            ("long", 101, 98, 104, "high <= 100", (99, 100)),
+            ("short", 99, 102, 96, "low >= 100", (100, 101)),
         ]:
             with self.assertRaisesRegex(ValueError, edge):
-                plan.check(PERP, side, last, last, stop, tp1, last, tp2)
-            p = plan.check(PERP, side, *zone, stop, tp1, last, tp2)
+                plan.check(PERP, side, last, last, stop, None, last, tp2)
+            p = plan.check(PERP, side, *zone, stop, None, last, tp2)
             self.assertEqual(p["entry"], 100)
             self.assertEqual(p["last"], last)
             self.assertEqual(len(plan.alerts(p, PERP, side)), 1)
@@ -139,7 +139,8 @@ class Plans(unittest.TestCase):
         ]:
             with self.assertRaisesRegex(ValueError, edge):
                 plan.check(PERP, side, 100, 100, stop, tp1, 100, tp2, tick=0.25, cost_bps=10)
-            plan.check(PERP, side, valid, valid, stop, tp1, 100, tp2, tick=0.25, cost_bps=10)
+            p = plan.check(PERP, side, valid, valid, stop, None, 100, tp2, tick=0.25, cost_bps=10)
+            self.assertEqual(p["gross_rr"][0], "1:1.00")
 
     def test_future_break_then_retest_only(self):
         for side, low, high, stop, tp1, last, tp2 in [
@@ -166,12 +167,38 @@ class Plans(unittest.TestCase):
         self.assertEqual(p["gross_rr_both_50_50"], "1:1.50")
         self.assertIsNone(p["adjusted_rr"])
 
-    def test_both_thresholds_and_costs(self):
-        for t1, t2, bps in [(101.9999, 105, 0), (102, 103.9999, 0), (102, 104, 1), (103, 104, 1)]:
-            with self.assertRaisesRegex(ValueError, "fails"):
-                plan.check(PERP, "long", 99, 100, 98, t1, 101, t2, cost_bps=bps)
-        p = plan.check(PERP, "long", 99, 100, 98, 103, 101, 105, cost_bps=10)
-        self.assertEqual(p["adjusted_rr"], ["1:1.38", "1:2.33"])
+    def test_first_target_fixed_even_with_extra_room_to_tp2(self):
+        for side, low, high, stop, last, tp2, expected in [
+            ("long", 99, 100, 98, 101, 107, 102),
+            ("short", 100, 101, 102, 99, 93, 98),
+        ]:
+            p = plan.check(PERP, side, low, high, stop, None, last, tp2)
+            self.assertEqual(p["targets"], [expected, tp2])
+            self.assertEqual(p["gross_rr"], ["1:1.00", "1:3.50"])
+            self.assertEqual(p["gross_rr_both_50_50"], "1:2.25")
+            for delta in [-0.0001, 0.0001, 1]:
+                with self.assertRaisesRegex(ValueError, "exactly 1R"):
+                    plan.check(PERP, side, low, high, stop, expected + delta, last, tp2)
+            p["targets"][0] += 1
+            with self.assertRaisesRegex(ValueError, "exactly 1R"):
+                plan.diagram(p, PERP, side, 600, 631, 3)
+
+    def test_quote_past_one_r_cannot_use_a_more_distant_resistance(self):
+        self.assertEqual(plan.first_target(145, 51), 239)
+        with self.assertRaisesRegex(ValueError, "exactly 1R at 239"):
+            plan.check(PERP, "long", 133, 145, 51, 357.9, 330, 415)
+        with self.assertRaisesRegex(ValueError, "first target"):
+            plan.check(PERP, "long", 133, 145, 51, None, 330, 415)
+
+    def test_exact_price_before_costs_and_minimum_net_tp2(self):
+        for t2, bps in [(103.9999, 0), (104, 1)]:
+            with self.assertRaisesRegex(ValueError, "TP2 fails"):
+                plan.check(PERP, "long", 99, 100, 98, None, 101, t2, cost_bps=bps)
+        p = plan.check(PERP, "long", 99, 100, 98, None, 101, 105, cost_bps=10)
+        self.assertEqual(p["targets"], [102, 105])
+        self.assertEqual(p["adjusted_rr"], ["1:0.90", "1:2.33"])
+        with self.assertRaisesRegex(ValueError, "costs consume"):
+            plan.check(PERP, "long", 99, 100, 98, None, 101, 120, cost_bps=200)
 
     def test_invalid(self):
         for args in [(SPOT, "short", 100, 101, 102, 98, 99, 96),
@@ -194,7 +221,7 @@ class Plans(unittest.TestCase):
         self.assertEqual(line["tool"], "HorizontalRay")
         self.assertEqual([x["price"] for x in zone["anchors"]], [100, 101])
         self.assertEqual(line["anchors"][0]["price"], 98)
-        self.assertEqual(line["text"], "TP1 50%  98")
+        self.assertEqual(line["text"], "TP1 1R  50%  98")
         self.assertNotIn("text", box)
         self.assertNotIn("text", zone)
         self.assertEqual(plan.alerts(p, PERP, "short"), [
@@ -209,7 +236,7 @@ class Plans(unittest.TestCase):
 
     def test_long_diagram_tracks_plan_and_exact_review_window(self):
         venue = market.resolve("TESTUSDT.P", "15M")
-        p = plan.check(venue, "long", 99.25, 100.25, 98, 103, 101, 105.5)
+        p = plan.check(venue, "long", 99.25, 100.25, 98, None, 101, 105.5)
         for bars in [1, 3, 7]:
             chart = plan.diagram(p, venue, "long", 900, 915, bars)
             self.assertEqual(chart["review_by"], market.iso(900 + bars * 900))
@@ -221,10 +248,10 @@ class Plans(unittest.TestCase):
                              [("entry", 900000, 100.25), ("target", end, 105.5), ("stop", end, 98)])
             self.assertEqual([(a["time"], a["price"]) for a in zone["anchors"]],
                              [(900000, 99.25), (end, 100.25)])
-            self.assertEqual(line["anchors"], [{"role": "point", "time": 900000, "price": 103}])
+            self.assertEqual(line["anchors"], [{"role": "point", "time": 900000, "price": 102.5}])
             self.assertEqual(line["style"]["lineStyle"], "dashed")
             self.assertNotIn("\n", line["text"])
-            self.assertEqual(line["text"], "TP1 50%  103")
+            self.assertEqual(line["text"], "TP1 1R  50%  102.50")
 
     def test_only_near_entry_edge_in_either_direction(self):
         for venue, side, sl, tp1, tp2 in [(SPOT, "long", 98, 102, 104), (PERP, "short", 101, 97, 95)]:
@@ -237,7 +264,7 @@ class Plans(unittest.TestCase):
                     self.assertTrue(all(a["exchange"] == venue["exchange"] for a in alerts))
 
     def test_entry_alert_expires_with_plan_and_can_be_disabled(self):
-        argv = ["plan.py", "TESTUSDT.P", "5M", "long", "100", "100", "98", "102",
+        argv = ["plan.py", "TESTUSDT.P", "5M", "long", "100", "100", "98",
                 "--tp2", "104", "--last", "101", "--anchor", market.iso(600), "--valid-bars", "2"]
         with patch.object(plan.time, "time", return_value=631), patch.object(sys, "argv", argv):
             result = plan.main()

@@ -22,12 +22,16 @@ def rr(reward, risk):
     return "1:" + str((reward / risk).quantize(Decimal("0.01"), rounding=ROUND_DOWN))
 
 
-def entry_bound(side, sl, targets, bps, step):
-    """Worst possible entry satisfying both RR floors with these fixed exits."""
+def first_target(entry, stop):
+    """Mirror the stop across the reference entry for an exact gross 1R partial."""
+    return price(2 * price(entry) - price(stop))
+
+
+def entry_bound(side, sl, tp2, bps, step):
+    """Worst possible entry satisfying the TP2 floor with this fixed stop and exit."""
     long = side == "long"
     factor = 1 + (bps if long else -bps) / 10000
-    bounds = [(target + n * sl) / ((n + 1) * factor) for n, target in enumerate(targets, 1)]
-    limit = min(bounds) if long else max(bounds)
+    limit = (tp2 + 2 * sl) / (3 * factor)
     rounding = ROUND_DOWN if long else ROUND_UP
     if step is not None:
         return (limit / step).to_integral_value(rounding=rounding) * step
@@ -37,16 +41,21 @@ def entry_bound(side, sl, targets, bps, step):
 def check(market, side, low, high, sl, tp1, last, tp2, tick=None, cost_bps=None, project_break=None):
     if side not in ("long", "short") or (side == "short" and market["category"] != "PERPETUAL"):
         raise ValueError("Spot supports long or wait only")
-    low, high, sl, tp1, last = map(price, (low, high, sl, tp1, last))
-    targets = [tp1, price(tp2)]
+    low, high, sl, last, tp2 = map(price, (low, high, sl, last, tp2))
+    long = side == "long"
+    entry = high if long else low
+    expected = first_target(entry, sl)
+    if tp1 is not None and price(tp1) != expected:
+        raise ValueError(f"TP1 must be exactly 1R at {expected:f}. Omit TP1 to calculate it automatically")
+    tp1 = expected
+    targets = [tp1, tp2]
     trigger = price(project_break) if project_break is not None else None
     step = price(tick) if tick is not None else None
     if step and any(p is not None and p % step for p in (low, high, sl, *targets, trigger)):
         raise ValueError("Off-tick level. Recheck evidence and recalculate")
-    long = side == "long"
-    entry = high if long else low
-    ordered = sl < low <= high < tp1 if long else tp1 < low <= high < sl
-    if not ordered or (targets[1] - tp1) * (1 if long else -1) <= 0:
+    # The 2R requirement below also puts TP2 beyond the calculated 1R partial.
+    ordered = sl < low <= high < tp2 if long else tp2 < low <= high < sl
+    if not ordered:
         raise ValueError("Invalid stop, zone or target order")
     if trigger is not None:
         # Only a new, unconfirmed breakout followed by a retest of that level.
@@ -59,12 +68,13 @@ def check(market, side, low, high, sl, tp1, last, tp2, tick=None, cost_bps=None,
         raise ValueError("Invalid total cost in basis points")
     cost = entry * bps / 10000
     risk = abs(entry - sl)
-    for required, target in enumerate(targets, 1):
-        if abs(target - entry) - cost < required * (risk + cost):
-            bound = entry_bound(side, sl, targets, bps, step)
-            edge = "high <=" if long else "low >="
-            raise ValueError(f"TP{required} fails 1:{required} at the worst fill. With these exits, {edge} {bound:f}. "
-                             "Check a structural retest zone. The bound alone is not a setup")
+    if cost >= risk:
+        raise ValueError("Modeled costs consume the entire 1R partial")
+    if abs(tp2 - entry) - cost < 2 * (risk + cost):
+        bound = entry_bound(side, sl, tp2, bps, step)
+        edge = "high <=" if long else "low >="
+        raise ValueError(f"TP2 fails 1:2 at the worst fill. With this stop and TP2, {edge} {bound:f}. "
+                         "Check a structural retest zone. The bound alone is not a setup")
     blended = sum(abs(p - entry) for p in targets) / 2
     return {"entry": entry, "low": low, "high": high, "stop": sl, "last": last,
             "project_break": trigger,
@@ -98,6 +108,8 @@ def diagram(plan, market, side, anchor, now, valid_bars):
     if not anchor <= now < anchor + step or not aligned(anchor, market["interval"]):
         raise ValueError("Refresh snapshot. Use current bar open in UTC")
     tp1, tp2 = plan["targets"]
+    if tp1 != first_target(plan["entry"], plan["stop"]):
+        raise ValueError("TP1 drawing must be exactly 1R from entry")
     if side != ("long" if tp2 > plan["entry"] else "short"):
         raise ValueError("Position direction does not match the checked setup")
     # OpenMarket requires a minimum two-bar span. Do not extend the actual deadline.
@@ -118,8 +130,9 @@ def diagram(plan, market, side, anchor, now, valid_bars):
                          "style": {"color": "#679BFF18", "borderColor": "#679BFF99", "lineWidth": 1}})
     label = "Projected TP1" if plan.get("project_break") is not None else "TP1"
     drawings.append({"tool": "HorizontalRay", "anchors": [point("point", start, tp1)],
-                     "text": f"{label} 50%  {tp1:f}",
+                     "text": f"{label} 1R  50%  {tp1:f}",
                      "style": {"lineWidth": 1, "lineStyle": "dashed", "textPosition": "right",
+                               "textVerticalPosition": "bottom" if side == "long" else "top",
                                "color": "#159C83", "fontColor": "#159C83", "fontSize": 12}})
     return {"exchange": market["exchange"], "symbol": market["rawSymbol"], "interval": market["interval"],
             "review_by": iso(anchor + valid_bars * step), "drawings": drawings}
@@ -127,8 +140,9 @@ def diagram(plan, market, side, anchor, now, valid_bars):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for field in ("pair", "timeframe", "side", "low", "high", "sl", "tp1"):
+    for field in ("pair", "timeframe", "side", "low", "high", "sl"):
         parser.add_argument(field)
+    parser.add_argument("tp1", nargs="?", help="Optional legacy check. Must equal the calculated 1R price")
     parser.add_argument("--last", required=True, help="Latest trade reference")
     parser.add_argument("--tp2", required=True)
     parser.add_argument("--tick")
