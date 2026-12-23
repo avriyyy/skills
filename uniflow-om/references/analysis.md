@@ -22,7 +22,9 @@ Consider both bullish and bearish explanations. State the strongest contradictio
 
 ## 3. Add only useful confluence
 
-- **Uniflow Structure.** The [Pine overlay](../assets/uniflow-structure.pine) tests the prior 20-bar high and low. A diamond marks a one-sided sweep and close strictly inside. A triangle marks a directional close outside with body at least 0.6 times the preceding 14-bar simple mean true range. Two-sided breaches are ignored. Marks wait for the candle close. This is a range event, not automatic confirmation of a major trend change. The helper mirrors default settings. Custom inputs can change results.
+Use [OpenMarket order flow](order-flow.md) to test participation, absorption and room to the targets. Prefer closed evidence. Keep live snapshots separate.
+
+- **Uniflow Structure.** The local helper tests the prior 20-bar high and low on completed OpenMarket candles. A one-sided sweep must close strictly inside. A directional close outside needs a body at least 0.6 times the preceding 14-bar simple mean true range. Ignore two-sided breaches. Mark only decisive events using native drawing anchors. The [Pine version](../assets/uniflow-structure.pine) is a portable reference for comparison. Do not upload it or treat it as an installed OpenMarket study.
 - **Order block.** Identify the last opposing base before displacement that broke a confirmed swing. Bound it by actual candles, specify wick or body, count revisits and reject a close through the far edge. Avoid claiming knowledge of institutional orders.
 - **Imbalance.** A bullish three-bar gap requires the third low above the first high. Reverse for bearish. Distinguish open, partly filled and invalidated. Do not assume a gap must fill.
 - **Fibonacci.** Use one defensible completed impulse. Measure retracement from its end toward its origin. A 0.5 or 0.618 area matters only where separate structure agrees. Do not force targets with extensions.

@@ -2,7 +2,7 @@
 
 Lead with the decision. Keep one compact plan in the user's language. Include the venue, market type, symbol, execution frame, data source, UTC timestamp and live reference. Report the higher frame separately. Preserve decimals and distinguish a conditional plan from a completed action.
 
-Use the actual **final** image block from `chart_peek`. Send it via the host's image attachment mechanism. If the host requires a file, save the original image bytes using their actual MIME extension to a unique local output path, then embed that image. Check the image opens. Never send base64 text, invent a file path, share it publicly or pass off the baseline as annotated. Include the matching `chart_url` returned by Vela. A link may open the market without reproducing every drawing.
+Use the actual **final** image block from `chart_screenshot`. Send it via the host's image attachment mechanism. If the host requires a file, save the original image bytes using their actual MIME extension to a unique local output path, then embed that image. Check the image opens. Never send base64 text, invent a file path, share it publicly or pass off the baseline as annotated. Include the OpenMarket workspace link if returned. Flag a temporary workspace and its expiry.
 
 ## Valid plan
 
@@ -10,7 +10,7 @@ Use this compact structure. Replace the sample values and evidence. The syntheti
 
 > **TESTUSDT.P · Binance Perp · 15M · LONG bersyarat**
 >
-> Harga 101 USDT · 14:02 UTC · konteks 1H naik
+> Harga 101 USDT · 14:02 UTC · OpenMarket · konteks 1H naik
 >
 > *Embed the checked screenshot and link here.*
 >
@@ -21,7 +21,7 @@ Use this compact structure. Replace the sample values and evidence. The syntheti
 > - **Gabungan 1:1,5** jika keduanya tercapai. Acuan 100, sebelum biaya.
 > - Tinjau ulang pukul 14:45 UTC. Jangan kejar harga jika retest terlewat.
 >
-> - **Alasan** · Struktur 1H naik. Sweep di support disusul reclaim. Resistensi 102 bisa menahan kenaikan.
+> - **Alasan** · Struktur 1H naik. Sweep di support disusul reclaim. CVD tiga candle tertutup menguat. Resistensi 102 bisa menahan kenaikan.
 > - **Alert** · Entry 100 turun, SL 98 turun, TP1 102 naik, TP2 104 naik. *Insert actual status and channel for each.*
 > - Alert berdiri sendiri dan bisa aktif sebelum entry. Tinjau sisa alert saat skenario batal. Tidak ada order yang dikirim.
 
@@ -31,4 +31,4 @@ Give exact dated timestamps when crossing days. State the basis of costs, source
 
 - **WAIT** with reliable data. Include a verified watch-level screenshot, the disqualifying observation and an exact condition for reconsideration. No invented position, exit levels or alerts.
 - **BLOCKED** when the connection, market or data cannot be verified. Name the missing evidence and one recovery step. Avoid numeric plans based on stale or mismatched data.
-- **Partial delivery** when the analysis passed but an image, write or notification failed. Clearly separate verified analysis from missing artifacts. Include the Vela link when available, the precise failure and any confirmed changes. Do not claim a screenshot or alerts were delivered when they were not.
+- **Partial delivery** when the analysis passed but an image, write or notification failed. Clearly separate verified analysis from missing artifacts. Include the OpenMarket link when available, the precise failure and any confirmed changes. Do not claim a screenshot or alerts were delivered when they were not.

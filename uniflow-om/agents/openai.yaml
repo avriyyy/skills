@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow OM"
+  short_description: "Analyze order flow and chart Binance setups in OpenMarket"
+  default_prompt: "$uniflow-om BTCUSDT.P 5M"

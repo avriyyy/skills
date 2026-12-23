@@ -2,9 +2,8 @@
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "uniflow-vela" / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "uniflow-om" / "scripts"))
 import market
 import plan
 
@@ -19,11 +18,11 @@ class Candles(unittest.TestCase):
 
     def test_resolution(self):
         self.assertEqual(market.resolve("testusdt.p", "5m"), PERP)
-        self.assertEqual(PERP["vela_timeframe"], "5m")
+        self.assertEqual(PERP["interval"], "5m")
         self.assertEqual(PERP["rawSymbol"], "TESTUSDT")
         self.assertEqual(SPOT["category"], "SPOT")
         self.assertEqual(market.resolve("TESTUSDT", "1M")["interval"], "1m")
-        self.assertEqual(market.resolve("TESTUSDT", "1D")["vela_timeframe"], "1D")
+        self.assertEqual(market.resolve("TESTUSDT", "1D")["interval"], "1d")
         for pair, frame in [("COINBASE:BTCUSDT", "5m"), ("BTC.P.P", "4H"), ("BTCUSDT", "0M")]:
             with self.assertRaises(ValueError):
                 market.resolve(pair, frame)
@@ -37,7 +36,7 @@ class Candles(unittest.TestCase):
         self.assertEqual(result["structure_last40"], [])
         self.assertEqual(result["volume_vs_prior20_median"], 1)
 
-    def test_month_of_daily_fallback_includes_open_bar(self):
+    def test_month_of_daily_history_includes_open_bar(self):
         rows = [[i*86400, *values] for i, (_, *values) in enumerate(self.rows[:30])]
         now = 29 * 86400 + 60
         frame = market.summarize(rows, "1d", now)
@@ -45,6 +44,10 @@ class Candles(unittest.TestCase):
         self.assertTrue(frame["limited_history"])
         with self.assertRaises(ValueError):
             market.summarize(rows[2:], "1d", now)
+        limited = market.summarize(rows[-4:], "1d", now, context_only=True)
+        self.assertIn("context_check_required", limited)
+        self.assertNotIn("atr14", limited)
+        self.assertEqual(limited["closed_count"], 3)
 
     def test_events(self):
         for prices, event in [([100, 102, 99, 100], "sweep_high"),
@@ -66,32 +69,50 @@ class Candles(unittest.TestCase):
         with self.assertRaises(ValueError):
             market.summarize(self.rows, "5m", self.now)
 
-    def test_contract_filter_and_millisecond_conversion(self):
-        meta = {"symbol": "TESTUSDT", "status": "TRADING", "contractType": "PERPETUAL",
-                "filters": [{"filterType": "PRICE_FILTER", "tickSize": "0.1"}]}
-        def data(path, **args):
-            self.assertTrue(path.startswith("https://fapi.binance.com/fapi/v1/"))
-            if path.endswith("exchangeInfo"):
-                return {"symbols": [meta]}
-            if path.endswith("time"):
-                return {"serverTime": self.now * 1000}
-            self.assertEqual(args["symbol"], "TESTUSDT")
-            return [[0, 100, 101, 99, 100, 5, market.seconds(args["interval"])*1000-1]]
-        with patch.object(market, "public", data), patch.object(market.time, "time", return_value=self.now):
-            frames, tick, _ = market.binance(PERP)
-            self.assertEqual(tick, "0.1")
-            self.assertEqual(set(frames), {"1h", "5m"})
-            meta["contractType"] = "CURRENT_QUARTER"
-            with self.assertRaises(ValueError):
-                market.binance(PERP)
+    def test_requests(self):
+        req = market.requests(PERP)
+        self.assertEqual(req["chart_create"], {"symbol": "TESTUSDT", "interval": "5m",
+                                               "exchange": "BINANCE_FUTURES", "scratch": True})
+        self.assertEqual([x["interval"] for x in req["candles"]], ["5m", "1h"])
+        self.assertNotIn("gapfill", req["flow"][1])
+        self.assertEqual(len(market.requests(SPOT)["flow"]), 1)
+        self.assertEqual([x["metric"] for x in market.requests(SPOT)["context_metrics"]["queries"]],
+                         ["book_imbalance"])
+        self.assertEqual(req["profile"]["selector"]["quote"], "COIN")
+        self.assertEqual(market.requests(market.resolve("TESTUSDT", "30m"))["profile"]["queries"][0]["params"]["bars"], 96)
 
-    def test_fallback_identity_and_freshness(self):
+    def test_half_hour(self):
+        rows = [[900, 99, 100, 98, 99, 1], [1800, 100, 102, 97, 101, 10],
+                [2700, 101, 104, 98, 103, 5], [3600, 103, 104, 102, 102, 1]]
+        self.assertEqual(market.paired_bars(rows), [[1800, 100, 104, 97, 103, 15], rows[-1]])
+
+    def test_closed_flow(self):
+        def series(side, values):
+            oi = side == "oi"
+            return {"id": {"type": "OPEN_INTEREST_AGG" if oi else "TRADE_AGG",
+                           "side": side, "interval": "FIVE_MINUTES"},
+                    "unit": "coin", "columns": ["t", "close" if oi else "volume"],
+                    "rows": [[market.iso(i*300), v] for i, v in enumerate(values)]}
+        rows = [series("BUY", [2, 2, 2, 2, 4, 4, 4, 100000]),
+                series("SELL", [1, 2, 2, 2, 1, 1, 1, 1]),
+                series("oi", [100, 100, 100, 100, 101, 102, 103, 50])]
+        result = market.closed_flow(rows, PERP, 2100)
+        self.assertEqual(result["prior_3"]["cvd_coin"], 0)
+        self.assertEqual(result["latest_3"]["cvd_coin"], 9)
+        self.assertEqual(result["latest_3"]["taker_buy_ratio"], 0.8)
+        self.assertEqual(result["latest_3"]["oi_coin_change_pct"], 3)
+        rows[0]["rows"].pop(5)
+        self.assertNotIn("cvd_coin", market.closed_flow(rows, PERP, 2100)["latest_3"])
+        with self.assertRaises(ValueError):
+            market.closed_flow(rows, SPOT, 2100)
+
+    def test_market_identity_and_freshness(self):
         item = {"id": {**PERP, "interval": "FIVE_MINUTES", "type": "TRADE_SIDE_AGNOSTIC_AGG"},
                 "columns": ["t", "open", "high", "low", "close", "volume"],
                 "rows": [[market.iso(t), *vals] for t, *vals in self.rows],
                 "summary": {"last_trade_at": market.iso(self.now)}}
         data = {"data": {"series": [item]}}
-        self.assertEqual(market.openmarket(PERP, data, self.now)["5m"], self.rows)
+        self.assertEqual(market.openmarket(PERP, data, self.now)[0]["5m"], self.rows)
         for listing, when in [(SPOT, self.now), (PERP, self.now+91), (PERP, self.now-20)]:
             with self.assertRaises(ValueError):
                 market.openmarket(listing, data, when)
@@ -126,22 +147,28 @@ class Plans(unittest.TestCase):
         p = plan.check(PERP, "short", 100, 101, 102, 98, 99, 96)
         self.assertEqual(p["entry"], 100)
         box, zone, line = plan.diagram(p, PERP, "short", 600, 631, 3)["drawings"]
-        self.assertEqual((box["points"][0]["price"], box["stop"], box["target"]), (100, 102, 98))
-        self.assertEqual([x["price"] for x in zone["points"]], [100, 101])
-        self.assertEqual(line["points"][0]["price"], 96)
+        self.assertEqual(box["tool"], "ShortPosition")
+        self.assertEqual({a["role"]:a["price"] for a in box["anchors"]}, {"entry":100,"target":98,"stop":102})
+        self.assertEqual([a["time"] for a in box["anchors"]], [600000, 4200000, 4200000])
+        self.assertEqual(zone["tool"], "Rectangle")
+        self.assertEqual(line["tool"], "HorizontalRay")
+        self.assertEqual([x["price"] for x in zone["anchors"]], [100, 101])
+        self.assertEqual(line["anchors"][0]["price"], 96)
         requests = plan.alerts(p, PERP, "short")
-        self.assertTrue(all(a["symbol"] == "binance:TESTUSDT.P" and a["frequency"] == "once" for a in requests))
+        self.assertTrue(all(a["symbol"] == "TESTUSDT" and a["exchange"] == "BINANCE_FUTURES" and a["repeat"] == "once" for a in requests))
         self.assertEqual([a["condition"] for a in requests], ["cross_up", "cross_up", "cross_down", "cross_down"])
         for anchor in (300, 540, 900):
             with self.assertRaises(ValueError):
                 plan.diagram(p, PERP, "short", anchor, 631, 3)
 
     def test_long_entry_direction_and_inside(self):
-        for last, expected in [(101, ("100", "cross_down")), (98.5, ("99", "cross_up")),
+        for last, expected in [(101, (100, "cross_down")), (98.5, (99, "cross_up")),
                                (99, None), (99.5, None), (100, None)]:
             p = plan.check(SPOT, "long", 99, 100, 98, 102, last, 104)
             alerts = plan.alerts(p, SPOT, "long")
             self.assertEqual(len(alerts), 4 if expected else 3)
+            self.assertTrue(all(a["exchange"] == "BINANCE" for a in alerts))
+            self.assertEqual(plan.diagram(p, SPOT, "long", 600, 631, 3)["drawings"][0]["tool"], "LongPosition")
             if expected:
-                self.assertEqual((alerts[0]["level"], alerts[0]["condition"]), expected)
+                self.assertEqual((alerts[0]["value"], alerts[0]["condition"]), expected)
             self.assertEqual([a["condition"] for a in alerts[-3:]], ["cross_down", "cross_up", "cross_up"])

@@ -1,4 +1,4 @@
-"""Check a proposed setup and return Vela drawing arguments. Never sends a request."""
+"""Check a proposed setup and return OpenMarket drawing and alert arguments. Never sends a request."""
 import argparse
 from decimal import Decimal, InvalidOperation, ROUND_DOWN
 import json
@@ -57,7 +57,6 @@ def check(market, side, low, high, sl, tp1, last, tp2, tick=None, cost_bps=None)
 
 def alerts(plan, market, side):
     """Propose independent one-time price crossings. This function has no side effects."""
-    symbol = "binance:" + market["symbol"].split(":")[1]
     last = plan["last"]
     items = []
     if last > plan["high"]:
@@ -65,9 +64,9 @@ def alerts(plan, market, side):
     elif last < plan["low"]:
         items.append(("Entry", plan["low"]))
     items.extend([("SL", plan["stop"]), ("TP1 50%", plan["targets"][0]), ("TP2 50%", plan["targets"][1])])
-    return [{"name": f"UF {symbol.split(':')[1]} {market['interval']} {side.upper()} {name} {level:f}",
-             "symbol": symbol, "level": format(level, "f"),
-             "condition": "cross_up" if last < level else "cross_down", "frequency": "once"}
+    return [{"name": f"UF {market['pair']} {market['interval']} {side.upper()} {name} {level:f}",
+             "exchange": market["exchange"], "symbol": market["rawSymbol"], "value": float(level),
+             "condition": "cross_up" if last < level else "cross_down", "repeat": "once"}
             for name, level in items]
 
 
@@ -75,20 +74,25 @@ def diagram(plan, market, side, anchor, now, valid_bars):
     step = seconds(market["interval"])
     if not anchor <= now < anchor + step or not aligned(anchor, market["interval"]):
         raise ValueError("Refresh snapshot. Use current bar open in UTC")
-    start, end = iso(anchor), iso(anchor + step * 12)
-    def point(t, p):
-        return {"time": t, "price": float(p)}
-    label = side.upper() + " " + plan["gross_rr"][0] + " TP1 50%"
-    drawings = [{"type": "position", "points": [point(start, plan["entry"])],
-                 "end_time": end, "stop": float(plan["stop"]), "target": float(plan["targets"][0]),
-                 "tone": "bullish" if side == "long" else "bearish", "label": label}]
+    start, end = int(anchor * 1000), int((anchor + step * 12) * 1000)
+
+    def point(role, t, p):
+        return {"role": role, "time": t, "price": float(p)}
+
+    drawings = [{"tool": "LongPosition" if side == "long" else "ShortPosition",
+                 "anchors": [point("entry", start, plan["entry"]),
+                             point("target", end, plan["targets"][0]),
+                             point("stop", end, plan["stop"])],
+                 "style": {"positionStats": ["target", "stop", "riskReward"], "compactStats": True}}]
     if plan["low"] != plan["high"]:
-        drawings.append({"type": "zone", "points": [point(start, plan["low"]), point(end, plan["high"])],
-                         "label": "Entry", "tone": "neutral", "extend": False})
-    drawings.append({"type": "level", "points": [point(start, plan["targets"][1])],
-                     "label": "TP2 50% " + plan["gross_rr"][1], "tone": "projection",
-                     "dash": "dashed", "end_time": end})
-    return {"title": f"Uniflow {market['symbol']} {market['interval']} {label}",
+        drawings.append({"tool": "Rectangle",
+                         "anchors": [point("from", start, plan["low"]), point("to", end, plan["high"])],
+                         "style": {"color": "#679BFF18", "borderColor": "#679BFF99", "lineWidth": 1}})
+    tp2 = plan["targets"][1]
+    drawings.append({"tool": "HorizontalRay", "anchors": [point("point", start, tp2)],
+                     "text": f"TP2 50%  {tp2:f}  {plan['gross_rr'][1]}",
+                     "style": {"lineWidth": 1, "lineStyle": "dashed", "textPosition": "right"}})
+    return {"exchange": market["exchange"], "symbol": market["rawSymbol"], "interval": market["interval"],
             "review_by": iso(anchor + valid_bars * step), "drawings": drawings}
 
 

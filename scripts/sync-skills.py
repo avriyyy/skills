@@ -14,7 +14,7 @@ GUIDES = {
     'deploy': 'delivery services',
 }
 # Standalone workflows own their playbooks and scripts. Only writing rules are shared.
-STANDALONE = ('vela',)
+STANDALONE = ('om',)
 
 
 def resources(key):
