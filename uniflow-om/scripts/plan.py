@@ -1,6 +1,6 @@
 """Check a proposed setup and return OpenMarket drawing and alert arguments. Never sends a request."""
 import argparse
-from decimal import Decimal, InvalidOperation, ROUND_DOWN
+from decimal import Decimal, InvalidOperation, ROUND_DOWN, ROUND_UP
 import json
 import sys
 import time
@@ -22,21 +22,37 @@ def rr(reward, risk):
     return "1:" + str((reward / risk).quantize(Decimal("0.01"), rounding=ROUND_DOWN))
 
 
-def check(market, side, low, high, sl, tp1, last, tp2, tick=None, cost_bps=None):
+def entry_bound(side, sl, targets, bps, step):
+    """Worst possible entry satisfying both RR floors with these fixed exits."""
+    long = side == "long"
+    factor = 1 + (bps if long else -bps) / 10000
+    bounds = [(target + n * sl) / ((n + 1) * factor) for n, target in enumerate(targets, 1)]
+    limit = min(bounds) if long else max(bounds)
+    rounding = ROUND_DOWN if long else ROUND_UP
+    if step is not None:
+        return (limit / step).to_integral_value(rounding=rounding) * step
+    return limit.quantize(Decimal(1).scaleb(limit.adjusted() - 11), rounding=rounding).normalize()
+
+
+def check(market, side, low, high, sl, tp1, last, tp2, tick=None, cost_bps=None, project_break=None):
     if side not in ("long", "short") or (side == "short" and market["category"] != "PERPETUAL"):
         raise ValueError("Spot supports long or wait only")
     low, high, sl, tp1, last = map(price, (low, high, sl, tp1, last))
     targets = [tp1, price(tp2)]
-    if tick is not None:
-        step = price(tick)
-        if any(p % step for p in (low, high, sl, *targets)):
-            raise ValueError("Off-tick level. Recheck evidence and recalculate")
+    trigger = price(project_break) if project_break is not None else None
+    step = price(tick) if tick is not None else None
+    if step and any(p is not None and p % step for p in (low, high, sl, *targets, trigger)):
+        raise ValueError("Off-tick level. Recheck evidence and recalculate")
     long = side == "long"
     entry = high if long else low
     ordered = sl < low <= high < tp1 if long else tp1 < low <= high < sl
     if not ordered or (targets[1] - tp1) * (1 if long else -1) <= 0:
         raise ValueError("Invalid stop, zone or target order")
-    if not min(sl, tp1) < last < max(sl, tp1):
+    if trigger is not None:
+        # Only a new, unconfirmed breakout followed by a retest of that level.
+        if not low <= trigger <= high or (last >= low if long else last <= high):
+            raise ValueError("Projected break must be ahead of price and inside the future retest zone")
+    elif not min(sl, tp1) < last < max(sl, tp1):
         raise ValueError("Price already at or past invalidation or first target")
     bps = Decimal(str(cost_bps)) if cost_bps is not None else Decimal(0)
     if not bps.is_finite() or not 0 <= bps < 10000:
@@ -45,9 +61,13 @@ def check(market, side, low, high, sl, tp1, last, tp2, tick=None, cost_bps=None)
     risk = abs(entry - sl)
     for required, target in enumerate(targets, 1):
         if abs(target - entry) - cost < required * (risk + cost):
-            raise ValueError(f"TP{required} fails 1:{required} at the worst fill. Wait for a different setup")
+            bound = entry_bound(side, sl, targets, bps, step)
+            edge = "high <=" if long else "low >="
+            raise ValueError(f"TP{required} fails 1:{required} at the worst fill. With these exits, {edge} {bound:f}. "
+                             "Check a structural retest zone. The bound alone is not a setup")
     blended = sum(abs(p - entry) for p in targets) / 2
     return {"entry": entry, "low": low, "high": high, "stop": sl, "last": last,
+            "project_break": trigger,
             "targets": targets, "risk_per_unit": risk, "cost_per_unit": cost if cost_bps is not None else None,
             "gross_rr": [rr(abs(p - entry), risk) for p in targets],
             "gross_rr_both_50_50": rr(blended, risk),
@@ -57,6 +77,8 @@ def check(market, side, low, high, sl, tp1, last, tp2, tick=None, cost_bps=None)
 
 def alerts(plan, market, side):
     """Propose independent one-time price crossings. This function has no side effects."""
+    if plan.get("project_break") is not None:
+        return []
     last = plan["last"]
     items = []
     if last > plan["high"]:
@@ -104,6 +126,7 @@ def main():
     parser.add_argument("--tp2", required=True)
     parser.add_argument("--tick")
     parser.add_argument("--cost-bps", help="Total round-trip allowance in basis points of entry")
+    parser.add_argument("--project-break", help="Unconfirmed breakout level inside a future retest zone. No alerts")
     parser.add_argument("--anchor", required=True, help="closed_through_exclusive from market.py")
     parser.add_argument("--valid-bars", type=int, default=3, help="Review horizon including current bar")
     args = parser.parse_args()
@@ -111,7 +134,7 @@ def main():
         raise ValueError("Invalid review horizon")
     market = resolve(args.pair, args.timeframe)
     plan = check(market, args.side, args.low, args.high, args.sl, args.tp1,
-                 args.last, args.tp2, args.tick, args.cost_bps)
+                 args.last, args.tp2, args.tick, args.cost_bps, args.project_break)
     return {**plan, **diagram(plan, market, args.side, epoch(args.anchor), time.time(), args.valid_bars),
             "entry_in_zone_now": plan["low"] <= plan["last"] <= plan["high"],
             "alert_requests": alerts(plan, market, args.side)}
@@ -121,4 +144,4 @@ if __name__ == "__main__":
     try:
         print(json.dumps(main(), default=lambda d: format(d, "f"), allow_nan=False))
     except (ValueError, InvalidOperation, OverflowError, OSError) as exc:
-        sys.exit(f"NO TRADE: {exc}")
+        sys.exit(f"CANDIDATE REJECTED: {exc}")

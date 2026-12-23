@@ -1,6 +1,6 @@
 # Deliver the outlook
 
-Lead with the decision. Keep one compact plan in the user's language. Include the venue, market type, symbol, execution frame, data source, UTC timestamp and live reference. Report the higher frame separately. Preserve decimals and distinguish a conditional plan from a completed action.
+Lead with one side and its status. Use a sentence to describe the expected path, where price must react and by when. Keep the live reference separate from the proposed entry. Include the venue, market type, symbol, execution frame, data source and UTC timestamp. Report the higher frame separately. Preserve decimals and distinguish a conditional plan from a completed action.
 
 Use the actual **final** image block from `chart_screenshot`. Send it via the host's image attachment mechanism. If the host requires a file, save the original image bytes using their actual MIME extension to a unique local output path, then embed that image. Check the image opens. Never send base64 text, invent a file path, share it publicly or pass off the baseline as annotated. Include the OpenMarket workspace link if returned. Flag a temporary workspace and its expiry.
 
@@ -10,7 +10,9 @@ Lead with the selected pair, execution timeframe and decision. Include the UTC s
 
 For a screen with no candidates there is no chart to create. Report WAIT for no suitable opportunity, BLOCKED for unusable data. For a reliable watch candidate without a valid setup, show its watch levels and the condition for another review. Never arm a shortlist.
 
-## Valid plan
+## Conditional plan or projection
+
+When only the entry trigger remains, label it conditional and give the exact trigger. If the break itself remains hypothetical, label it a projection, include both the break and retest rules, and report alerts as inactive. Both include an entry range, SL, TP1 and TP2, worst-fill RR, expiration, cancellation and an annotated chart. A missed trigger means no entry. Avoid presenting two opposing calls.
 
 Use this compact structure. Replace the sample values and evidence. The synthetic example is for formatting only. Never send its values to a service.
 
@@ -35,6 +37,6 @@ Give exact dated timestamps when crossing days. State the basis of costs, source
 
 ## Other outcomes
 
-- **WAIT** with reliable data. Include a verified watch-level screenshot, the disqualifying observation and an exact condition for reconsideration. No invented position, exit levels or alerts.
+- **WAIT** only if no defensible future entry survives. Explain what invalidates the best candidate beyond a poor immediate fill. Include a verified watch-level screenshot and an exact condition for reconsideration. No invented position, exit levels or alerts.
 - **BLOCKED** when the connection, market or data cannot be verified. Name the missing evidence and one recovery step. Avoid numeric plans based on stale or mismatched data.
 - **Partial delivery** when the analysis passed but an image, write or notification failed. Clearly separate verified analysis from missing artifacts. Include the OpenMarket link when available, the precise failure and any confirmed changes. Do not claim a screenshot or alerts were delivered when they were not.

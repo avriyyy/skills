@@ -1,6 +1,6 @@
 # OpenMarket price alerts
 
-For a live invocation automatically prepare one-time notifications after a current LONG or SHORT passes both RR checks and the annotated chart is verified. Respect `--no-alerts`, explicit opt-outs and host permissions. Skip writes for examples, dry runs, read-only reviews, WAIT, BLOCKED, expired plans, unresolved instrument mismatches and failed visual verification.
+For a live invocation automatically prepare one-time notifications after a conditional LONG or SHORT passes both RR checks and the annotated chart is verified. Price can still be outside the entry zone. A hypothetical breakout (`--project-break`) generates no alerts. Recheck the structure and rerun the standard plan on fresh data if asked after the break. Respect `--no-alerts`, explicit opt-outs and host permissions. Skip writes for examples, dry runs, read-only reviews, WAIT, BLOCKED, expired plans, unresolved instrument mismatches and failed visual verification.
 
 ## Access
 

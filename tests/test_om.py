@@ -119,6 +119,45 @@ class Candles(unittest.TestCase):
 
 
 class Plans(unittest.TestCase):
+    def test_rejected_quote_can_have_a_valid_retest(self):
+        for side, last, stop, tp1, tp2, edge, zone in [
+            ("long", 101, 98, 103, 104, "high <= 100", (99, 100)),
+            ("short", 99, 102, 97, 96, "low >= 100", (100, 101)),
+        ]:
+            with self.assertRaisesRegex(ValueError, edge):
+                plan.check(PERP, side, last, last, stop, tp1, last, tp2)
+            p = plan.check(PERP, side, *zone, stop, tp1, last, tp2)
+            self.assertEqual(p["entry"], 100)
+            self.assertEqual(p["last"], last)
+            self.assertEqual(len(plan.alerts(p, PERP, side)), 4)
+
+    def test_entry_limit_accounts_for_costs_and_tick_direction(self):
+        for side, stop, tp1, tp2, edge, valid in [
+            ("long", 98, 102, 104, "high <= 99.75", 99.75),
+            ("short", 102, 98, 96, "low >= 100.25", 100.25),
+        ]:
+            with self.assertRaisesRegex(ValueError, edge):
+                plan.check(PERP, side, 100, 100, stop, tp1, 100, tp2, tick=0.25, cost_bps=10)
+            plan.check(PERP, side, valid, valid, stop, tp1, 100, tp2, tick=0.25, cost_bps=10)
+
+    def test_future_break_then_retest_only(self):
+        for side, low, high, stop, tp1, last, tp2 in [
+            ("long", 99, 100, 98, 102, 95, 104),
+            ("short", 100, 101, 102, 98, 105, 96),
+        ]:
+            args = (PERP, side, low, high, stop, tp1, last, tp2)
+            with self.assertRaisesRegex(ValueError, "invalidation"):
+                plan.check(*args)
+            p = plan.check(*args, project_break=100)
+            self.assertEqual(p["gross_rr"], ["1:1.00", "1:2.00"])
+            self.assertEqual(plan.alerts(p, PERP, side), [])
+            with self.assertRaisesRegex(ValueError, "Projected break"):
+                plan.check(*args, project_break=95)
+            with self.assertRaisesRegex(ValueError, "Projected break"):
+                plan.check(PERP, side, low, high, stop, tp1, 100, tp2, project_break=100)
+            with self.assertRaisesRegex(ValueError, "fails"):
+                plan.check(*args, project_break=100, cost_bps=5)
+
     def test_exact_minima(self):
         p = plan.check(SPOT, "long", 99, 100, 98, 102, 101, 104)
         self.assertEqual(p["entry"], 100)

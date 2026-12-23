@@ -18,7 +18,15 @@ Work from evidence toward a falsifiable scenario. These are discretionary filter
 | Range rotation | Repeated defense at both edges, no sustained acceptance outside | Reclaim an edge with room to the midpoint and opposite edge. Avoid initiating from the middle. |
 | Break and retest | Compression, decisive close through a boundary, participation or follow-through | Require acceptance on retest. Cancel on return through the wrong side. Do not chase an extended candle. |
 
-Consider both bullish and bearish explanations. State the strongest contradiction. Require a clear location, a completed structural event and independent confirmation such as participation or a defended retest. Do not count correlated indicators as separate evidence. A candidate awaiting only the specified entry trigger can be a conditional plan. Missing structural evidence, major unresolved conflict or no credible second objective means WAIT. For spot, bearish structure means WAIT with a reclaim condition.
+Consider both directions and name the strongest contradiction. State the most plausible sequence over a defined horizon. Separate observed structure from anticipated price action. For spot, a bearish forecast can only support a future long reclaim or WAIT.
+
+### Find the next entry
+
+1. Start from the market location. In a trend, identify the defended origin or retest. In a range, evaluate the next test of the stronger edge. In compression, identify which boundary is under pressure and where price could retest after a close beyond it. Prefer a reachable area given ATR and time left.
+2. Build each candidate independently from observed swings, a protected invalidation and two attainable targets. Keep the actual quote in `--last`. Use a future fill inside the proposed zone. If confirmation would leave price outside the zone, specify the subsequent retest required for entry. Cancel on a missed retest, failure level, early target hit or expiry. Never assume a fill at an earlier candle.
+3. Prefer a **conditional LONG or SHORT** backed by a completed structural event and independent evidence such as participation or a defended retest. Entry can still be ahead. State what must happen before entry and what would disprove the forecast. Do not double count correlated indicators.
+4. If the direction and levels are defensible but the structural break is still ahead, model a **projected LONG or SHORT** using `--project-break LEVEL`. The projected break must lie within the proposed future retest zone. Require a close through that level followed by a successful retest. This is a new hypothetical sequence only. Never revive an invalidated plan. Revalidate normally after the break before issuing alerts.
+5. Choose one path. Prefer stronger evidence, cleaner invalidation and accessible targets. If none survives, give the directional lean with the missing evidence and a precise condition for reassessment. Do not invent certainty, levels or a win rate.
 
 ## 3. Add only useful confluence
 
@@ -44,10 +52,10 @@ Use [OpenMarket order flow](order-flow.md) to test participation, absorption and
 Run [plan.py](../scripts/plan.py) from the skill directory. Supply the actual live reference and the current candle's UTC open from the same snapshot. Replace all placeholders. Omit optional flags when unknown.
 
 ```text
-python3 scripts/plan.py PAIR TF long|short LOW HIGH SL TP1 --tp2 TP2 --last LAST --anchor OPEN_UTC [--tick TICK] [--cost-bps BPS] [--valid-bars N]
+python3 scripts/plan.py PAIR TF long|short LOW HIGH SL TP1 --tp2 TP2 --last LAST --anchor OPEN_UTC [--tick TICK] [--cost-bps BPS] [--valid-bars N] [--project-break LEVEL]
 ```
 
-Risk is the absolute distance from the worst fill to SL. Reward is the distance to each target. Report risk:reward as 1:R. Require **TP1 >= 1:1** and **TP2 >= 1:2** independently, before rounding. The helper truncates displayed R to two decimals. An insufficient result means WAIT. Never stretch TP or shrink SL just to qualify.
+Risk is the absolute distance from the worst fill to SL. Reward is the distance to each target. Report risk:reward as 1:R. Require **TP1 >= 1:1** and **TP2 >= 1:2** independently, before rounding. The helper truncates displayed R to two decimals. An RR failure returns the limiting entry price for those fixed exits. Check whether an actual support or resistance zone satisfies that bound. Rerun the helper on the entire zone. Never use the bound as a technical level, stretch TP or shrink SL just to qualify.
 
 If known, use a conservative total round-trip allowance in basis points of entry for fees, slippage and relevant funding. The helper subtracts this per-unit cost from reward and adds it to risk. Apply the same thresholds after costs. If costs are unknown, label the ratios gross. Do not assume zero costs or a guaranteed stop fill.
 

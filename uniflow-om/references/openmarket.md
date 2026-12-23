@@ -29,7 +29,7 @@ Read `chart_drawing_list` before layering drawings. Use `chart_drawing_schema` f
 | Context | `FibonacciRetracement` with chronological `from` and `to` on a confirmed impulse, or `TrendLine` with `start` and `end` through confirmed pivots. |
 | Missing price labels | A compact `Note` or `Text` with one `point` in open space. Include entry, SL and TP1 with 50% when native stats are insufficient. |
 
-Use at most two context annotations. For WAIT, mark one or two observed levels and a short condition without a position. `chart_drawing_auto` is useful for exploratory swings with an explicit lookback and strength. Verify its anchors. Never let automatic swing selection replace validated position levels. Do not move prices to make the image fit.
+Use at most two context annotations. For a projected break, add a visible label with the direction, required close and retest. The position diagram shows hypothetical risk only. For WAIT, mark one or two observed levels and a short condition without a position. `chart_drawing_auto` is useful for exploratory swings with an explicit lookback and strength. Verify its anchors. Never let automatic swing selection replace validated position levels. Do not move prices to make the image fit.
 
 ## Verify and deliver
 
