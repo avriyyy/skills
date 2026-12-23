@@ -36,4 +36,4 @@ Inspect `chart_indicator_list` with the pane index for existing studies or witho
 - For rotation, consider SESSION_VOLUME_PROFILE or VWAP with an explicit session.
 - For a narrow execution question, consider VOLUME_FOOTPRINT or ORDERBOOK_HEATMAP if permitted. Keep the final chart legible.
 
-Use at most one extra study by default. Remove only temporary studies this run added by exact ID. Never change plan settings or switch markets to unlock a feature. Keep `market_screen` and `metric_screen` for explicit cross-market requests. A single-pair command does not need a broad scan.
+Use at most one extra study by default. Remove only temporary studies this run added by exact ID. Never change plan settings or switch markets to unlock a feature. Use `market_screen` and `metric_screen` for [automatic screening](screener.md) and explicit cross-market requests. A single-pair command does not need a broad scan.

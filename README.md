@@ -38,7 +38,7 @@ Each skill installs independently. Uniflow Web includes the six web specialists.
 | [Verify](uniflow-verify/SKILL.md) | Checking behavior and edge cases | Reproducible checks, counterexamples and coverage limits |
 | [Critic](uniflow-critic/SKILL.md) | Exploring an existing app as a visitor | A CRITIC.md report with observed problems, evidence and retest steps |
 | [Deploy](uniflow-deploy/SKILL.md) | Preparing a review or release | Readiness findings, release evidence and a rollback plan |
-| [**Uniflow OM**](uniflow-om/SKILL.md) | Reviewing Binance spot or perpetual markets | An OpenMarket screenshot, conditional trading plan and automatic price alerts, or a reason to wait |
+| [**Uniflow OM**](uniflow-om/SKILL.md) | Screening momentum or reviewing a Binance pair | An OpenMarket screenshot, conditional trading plan and automatic price alerts, or a reason to wait |
 
 ### Install a specialist
 
@@ -81,9 +81,15 @@ Install **Uniflow OM** independently and connect [OpenMarket MCP](https://openma
 
 | Command | Market |
 | --- | --- |
+| `$uniflow-om` | Screen Binance USDT perpetuals automatically |
+| `$uniflow-om --spot` | Screen Binance USDT spot pairs for long setups |
+| `$uniflow-om 15M` | Screen perpetuals and keep the execution timeframe at 15 minutes |
+| `$uniflow-om BTCUSDT.P` | Find the momentum timeframe for one pair |
 | `$uniflow-om BTCUSDT.P 5M` | Binance perpetual, 5 minutes |
 | `$uniflow-om ETHUSDT 4H` | Binance spot, 4 hours |
 | `$uniflow-om SOLUSDT.P 1H --no-alerts` | Review the hourly chart without arming alerts |
+
+With no arguments, the [automatic screener](uniflow-om/references/screener.md) compares up to 32 liquid crypto pairs by turnover, volume growth and momentum. It starts at 15M and checks eight timeframes from 1M to 1W for up to three finalists. It chooses one execution timeframe and one setup or reports why it is waiting. Screening alone creates no alerts.
 
 OpenMarket supplies candles and renders a temporary chart by default. The agent compares closed order flow, open interest where applicable and nearby volume profile levels. It returns an annotated PNG with a conditional plan or a reason to wait. TP1 and TP2 each cover 50% of the original position. Minimum risk to reward is 1:1 at TP1 and 1:2 at TP2, measured from the least favorable entry.
 

@@ -4,6 +4,12 @@ Lead with the decision. Keep one compact plan in the user's language. Include th
 
 Use the actual **final** image block from `chart_screenshot`. Send it via the host's image attachment mechanism. If the host requires a file, save the original image bytes using their actual MIME extension to a unique local output path, then embed that image. Check the image opens. Never send base64 text, invent a file path, share it publicly or pass off the baseline as annotated. Include the OpenMarket workspace link if returned. Flag a temporary workspace and its expiry.
 
+## Automatic screen
+
+Lead with the selected pair, execution timeframe and decision. Include the UTC scan time and counts of returned listings, markets with complete metrics and finalists checked. Mention partial coverage. Give up to three concise candidate rows with direction, 15M momentum, closed relative volume, proposed interval and the decisive reason to select or reject. Explain when another interval beats 15M. Mark missing or short history. Avoid reporting heuristic ranks as probabilities. Include the full plan, chart and notification status only for the final selection.
+
+For a screen with no candidates there is no chart to create. Report WAIT for no suitable opportunity, BLOCKED for unusable data. For a reliable watch candidate without a valid setup, show its watch levels and the condition for another review. Never arm a shortlist.
+
 ## Valid plan
 
 Use this compact structure. Replace the sample values and evidence. The synthetic example is for formatting only. Never send its values to a service.
