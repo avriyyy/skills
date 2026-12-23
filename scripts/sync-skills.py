@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'uniflow-web'
 GUIDES = {
     'discovery': 'discovery questions services',
-    'style': 'questions visual-direction foundations icons ui-quality web',
+    'style': 'questions visual-direction foundations icons ui-quality ux web',
     'webframe': 'architecture services',
     'verify': 'verification',
     'deploy': 'delivery services',

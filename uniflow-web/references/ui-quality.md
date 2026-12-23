@@ -49,6 +49,8 @@ Give each chart a specific question, unit, and time range when applicable. Name 
 
 ## Design the full interaction
 
+Use [the UX guide](ux.md) to design component transitions, accessible input and recovery. Check what the user sees after a failed or interrupted action and how they resume.
+
 Use real links for destinations and buttons for actions. Verify the result beyond the click. Remove inert affordances. When a required action is unavailable, explain why and provide a working alternative if one exists.
 
 | State | Example for a deployment screen |

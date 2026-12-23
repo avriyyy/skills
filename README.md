@@ -78,6 +78,7 @@ The defaults below guide new projects. Existing projects retain their stack unle
 | --- | --- |
 | [Visual direction](uniflow-web/references/visual-direction.md) | Custom art direction, optional background illustrations and responsive layouts |
 | [Glassflow UI](uniflow-web/references/foundations.md) | Sky, Peach, Sage and Mist, light and dark modes, two fonts and [40 hand-drawn icons](uniflow-web/references/icons.md) |
+| [Interaction design](uniflow-style/references/ux.md) | Component motion, accessible navigation, form validation, loading states and error recovery |
 | [Frontend](uniflow-web/references/web.md) | TanStack Start, SolidJS, TypeScript and StyleX with isolated React-based Astryx controls |
 | [Application and data](uniflow-web/references/architecture.md) | Effect, Formisch, Valibot, Drizzle ORM, Turso and TanStack DB |
 | [Verification](uniflow-web/references/verification.md) | AEL specifications, behavior examples, TanStack Oracles and bounded tla-ts models |
