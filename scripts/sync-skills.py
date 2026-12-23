@@ -13,10 +13,12 @@ GUIDES = {
     'verify': 'verification',
     'deploy': 'delivery services',
 }
+# Standalone workflows own their playbooks and scripts. Only writing rules are shared.
+STANDALONE = ('vela',)
 
 
 def resources(key):
-    for guide in ["writing", *GUIDES[key].split()]:
+    for guide in ["writing", *GUIDES.get(key, '').split()]:
         yield WEB / 'references' / (guide + '.md')
     if key in ('plan', 'critic'):
         folder = 'planning' if key == 'plan' else 'critic'
@@ -36,7 +38,7 @@ def resources(key):
 
 def sync(check):
     errors = []
-    for key in GUIDES:
+    for key in (*GUIDES, *STANDALONE):
         dest = ROOT / ('uniflow-' + key)
         expected = {file.relative_to(WEB): file for file in resources(key)}
         for path, source in expected.items():
@@ -48,11 +50,13 @@ def sync(check):
             else:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(source.read_bytes())
+        if key in STANDALONE:
+            continue
         for folder in ['assets', 'scripts', 'references']:
             for file in (dest / folder).rglob('*'):
                 if file.is_file() and file.relative_to(dest) not in expected:
                     errors.append(f'Review stale resource: {file}')
-    for skill in [WEB, *(ROOT / ('uniflow-' + k) for k in GUIDES)]:
+    for skill in [WEB, *(ROOT / ('uniflow-' + k) for k in (*GUIDES, *STANDALONE))]:
         if skill.name not in ('uniflow-web', 'uniflow-deploy') and (skill / 'references/services.md').exists():
             errors.append(f'Unexpected account setup guide: {skill}')
         for doc in skill.rglob('*.md'):

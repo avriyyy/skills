@@ -3,13 +3,13 @@
 [![Skills CLI](https://img.shields.io/badge/skills.sh-CLI-171717)](https://skills.sh/docs)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-specification-45556C)](https://agentskills.io/specification)
 
-Seven reusable skills for coding agents building web applications. Start with an idea, agree on the product and visual direction, then carry the same acceptance criteria through implementation, testing and release.
+Reusable agent skills for building web applications and analyzing Binance markets. Choose the full web workflow, an individual web specialist or the standalone Vela skill.
 
-[Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [Examples](#examples) · [Technical stack](#technical-stack) · [Maintenance](#maintenance)
+[Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [Examples](#examples) · [Vela](#vela-market-analysis) · [Technical stack](#technical-stack) · [Maintenance](#maintenance)
 
 ## Quick start
 
-Install **Uniflow Web** for the complete workflow. It includes all six specialist workflows and their resources in one package.
+Install **Uniflow Web** for the complete web workflow. It includes all six specialist workflows and their resources in one package.
 
 ```sh
 npx skills add avriyyy/uniflow-skills --skill uniflow-web
@@ -21,13 +21,13 @@ Open your agent's skill picker and choose **Uniflow Web**, or enter `$uniflow-we
 
 ### Communication
 
-All seven skills include [Caveman Full](uniflow-web/references/writing.md) by default. Chat replies stay brief and use your language. Website copy, documentation and reviews use natural prose. New writing uses ordinary hyphens in place of long dashes.
+All skills include [Caveman Full](uniflow-web/references/writing.md) by default. Chat replies stay brief and use your language. Website copy, documentation and reviews use natural prose. New writing uses ordinary hyphens in place of long dashes.
 
 Use `/caveman lite`, `/caveman full`, `/caveman ultra` or `/caveman off` in your prompt to change the style. No separate skill is required.
 
 ## Skill catalog
 
-Choose a specialist when you already know which part of the project needs work. Each skill installs independently.
+Each skill installs independently. Uniflow Web includes the six web specialists. Install Vela separately.
 
 | Skill | Best for | Expected result |
 | --- | --- | --- |
@@ -38,6 +38,7 @@ Choose a specialist when you already know which part of the project needs work. 
 | [Verify](uniflow-verify/SKILL.md) | Checking behavior and edge cases | Reproducible checks, counterexamples and coverage limits |
 | [Critic](uniflow-critic/SKILL.md) | Exploring an existing app as a visitor | A CRITIC.md report with observed problems, evidence and retest steps |
 | [Deploy](uniflow-deploy/SKILL.md) | Preparing a review or release | Readiness findings, release evidence and a rollback plan |
+| [**Vela**](uniflow-vela/SKILL.md) | Reviewing Binance spot or perpetual markets | A Vela screenshot, conditional trading plan and automatic price alerts, or a reason to wait |
 
 ### Install a specialist
 
@@ -50,6 +51,7 @@ npx skills add avriyyy/uniflow-skills --skill uniflow-webframe
 npx skills add avriyyy/uniflow-skills --skill uniflow-verify
 npx skills add avriyyy/uniflow-skills --skill uniflow-critic
 npx skills add avriyyy/uniflow-skills --skill uniflow-deploy
+npx skills add avriyyy/uniflow-skills --skill uniflow-vela
 ```
 
 To browse the collection interactively, run `npx skills add avriyyy/uniflow-skills`. Append `--list` to inspect the catalog without installing anything.
@@ -72,6 +74,22 @@ The agent asks about unresolved decisions in your language, using native questio
 | `$uniflow-verify` | Reproduce a double booking with two clients and turn the failure into a regression test. |
 | `$uniflow-critic` | Try booking as a first-time visitor on desktop and mobile. Check the confirmation after reload. Write CRITIC.md without changing the app. |
 | `$uniflow-deploy` | Check the preview environment and rollback plan. Do not publish yet. |
+
+## Vela market analysis
+
+Connect [LuxAlgo MCP](https://www.luxalgo.com/mcp/) and keep your signed-in [Vela chart](https://vela.luxalgo.com/chart) visible. Use an agent with image support and Python 3.9+. The skill reads public Binance candles and can use an existing OpenMarket data connection for the same instrument. It needs no exchange credentials.
+
+| Command | Market |
+| --- | --- |
+| `$uniflow-vela BTCUSDT.P 15M` | Binance perpetual, 15 minutes |
+| `$uniflow-vela ETHUSDT 4H` | Binance spot, 4 hours |
+| `$uniflow-vela SOLUSDT.P 1H --no-alerts` | Annotate the hourly chart without setting alerts |
+
+**Live commands update the active Vela pane and automatically create one-time price alerts for a verified setup.** Entry, stop, TP1 and TP2 are independent notifications. If price is already in the entry zone, the report flags it immediately. Review remaining alerts when the plan expires. The skill never places orders.
+
+The agent checks closed candles on two timeframes, marks relevant structure and returns a screenshot. Each target covers 50% of the original position. From the least favorable entry, TP1 must offer at least 1:1 risk to reward and TP2 at least 1:2. A failed setup returns WAIT without alerts. Missing market evidence returns BLOCKED.
+
+[Technical playbook](uniflow-vela/references/analysis.md) · [Uniflow Structure indicator](uniflow-vela/assets/uniflow-structure.pine) · [Alert behavior](uniflow-vela/references/alerts.md) · [Vela tools](uniflow-vela/references/vela.md)
 
 ## Planning documents
 
@@ -109,13 +127,14 @@ See the [service connection guide](uniflow-web/references/services.md) for provi
 
 ## Maintenance
 
-Edit each skill's instructions in its own `SKILL.md` and agent metadata in `agents/openai.yaml`. Shared guides, assets and scripts are maintained in `uniflow-web/`.
+Edit each skill's instructions in its own `SKILL.md` and agent metadata in `agents/openai.yaml`. Shared web guides, assets and scripts are maintained in `uniflow-web/`. Vela owns its resources and shares only the writing rules.
 
 After changing shared resources, run these commands from the repository root with Python 3.9 or newer.
 
 ```sh
 python3 scripts/sync-skills.py
 python3 scripts/sync-skills.py --check
+python3 -B -m unittest discover -s tests
 npx skills add . --list
 ```
 

@@ -1,0 +1,29 @@
+//@version=6
+indicator("Uniflow Structure", shorttitle="UF Struct", overlay=true)
+int length = input.int(20, "Prior range bars", minval=5, maxval=100)
+float bodyFactor = input.float(0.6, "Minimum break body / prior mean true range", minval=0.0, step=0.1)
+bool showRange = input.bool(false, "Show prior range")
+bool showSweeps = input.bool(true, "Show sweeps")
+bool showBreaks = input.bool(true, "Show breaks")
+
+// Keep the test candle outside both baselines. On a two-sided sweep the sequence is unknown.
+float ceiling = ta.highest(high[1], length)
+float floorPrice = ta.lowest(low[1], length)
+float priorTR = ta.sma(ta.tr(true), 14)[1]
+bool ready = barstate.isconfirmed and bar_index >= math.max(15, length) and priorTR > 0
+bool tookHigh = high > ceiling
+bool tookLow = low < floorPrice
+bool inside = close > floorPrice and close < ceiling
+bool sweptLow = ready and tookLow and not tookHigh and inside
+bool sweptHigh = ready and tookHigh and not tookLow and inside
+bool pushedUp = ready and not tookLow and close > ceiling and close - open >= bodyFactor * priorTR
+bool pushedDown = ready and not tookHigh and close < floorPrice and open - close >= bodyFactor * priorTR
+
+color up = #009688
+color down = #E15C52
+plot(showRange ? ceiling : na, "Prior high", color.new(down, 55), style=plot.style_stepline)
+plot(showRange ? floorPrice : na, "Prior low", color.new(up, 55), style=plot.style_stepline)
+plotshape(showSweeps and sweptLow, "Low swept", shape.diamond, location.belowbar, up, size=size.tiny)
+plotshape(showSweeps and sweptHigh, "High swept", shape.diamond, location.abovebar, down, size=size.tiny)
+plotshape(showBreaks and pushedUp, "Break up", shape.triangleup, location.belowbar, up, size=size.tiny)
+plotshape(showBreaks and pushedDown, "Break down", shape.triangledown, location.abovebar, down, size=size.tiny)

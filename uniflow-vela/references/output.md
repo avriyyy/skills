@@ -1,0 +1,34 @@
+# Deliver the outlook
+
+Lead with the decision. Keep one compact plan in the user's language. Include the venue, market type, symbol, execution frame, data source, UTC timestamp and live reference. Report the higher frame separately. Preserve decimals and distinguish a conditional plan from a completed action.
+
+Use the actual **final** image block from `chart_peek`. Send it via the host's image attachment mechanism. If the host requires a file, save the original image bytes using their actual MIME extension to a unique local output path, then embed that image. Check the image opens. Never send base64 text, invent a file path, share it publicly or pass off the baseline as annotated. Include the matching `chart_url` returned by Vela. A link may open the market without reproducing every drawing.
+
+## Valid plan
+
+Use this compact structure. Replace the sample values and evidence. The synthetic example is for formatting only. Never send its values to a service.
+
+> **TESTUSDT.P · Binance Perp · 15M · LONG bersyarat**
+>
+> Harga 101 USDT · 14:02 UTC · konteks 1H naik
+>
+> *Embed the checked screenshot and link here.*
+>
+> - **Entry 99-100** hanya jika candle 15M menutup kembali di atas 100 lalu retest bertahan.
+> - **SL 98** di bawah swing low. Batal bila 98 tercapai sebelum entry.
+> - **TP1 102** · 50% · RR 1:1
+> - **TP2 104** · 50% · RR 1:2
+> - **Gabungan 1:1,5** jika keduanya tercapai. Acuan 100, sebelum biaya.
+> - Tinjau ulang pukul 14:45 UTC. Jangan kejar harga jika retest terlewat.
+>
+> - **Alasan** · Struktur 1H naik. Sweep di support disusul reclaim. Resistensi 102 bisa menahan kenaikan.
+> - **Alert** · Entry 100 turun, SL 98 turun, TP1 102 naik, TP2 104 naik. *Insert actual status and channel for each.*
+> - Alert berdiri sendiri dan bisa aktif sebelum entry. Tinjau sisa alert saat skenario batal. Tidak ada order yang dikirim.
+
+Give exact dated timestamps when crossing days. State the basis of costs, source limits and any missing tick check. If modeled costs apply, label gross chart RR and report the adjusted figures separately. The combined RR assumes both targets fill. Never imply a return forecast. Avoid long indicator lists, unsupported probabilities or leverage advice.
+
+## Other outcomes
+
+- **WAIT** with reliable data. Include a verified watch-level screenshot, the disqualifying observation and an exact condition for reconsideration. No invented position, exit levels or alerts.
+- **BLOCKED** when the connection, market or data cannot be verified. Name the missing evidence and one recovery step. Avoid numeric plans based on stale or mismatched data.
+- **Partial delivery** when the analysis passed but an image, write or notification failed. Clearly separate verified analysis from missing artifacts. Include the Vela link when available, the precise failure and any confirmed changes. Do not claim a screenshot or alerts were delivered when they were not.

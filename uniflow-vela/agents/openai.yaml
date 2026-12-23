@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow Vela"
+  short_description: "Analyze Binance candles and draw conditional plans in Vela"
+  default_prompt: "$uniflow-vela BTCUSDT.P 15M"
