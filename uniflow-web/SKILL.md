@@ -11,7 +11,7 @@ Work in the user's language. Start with the problem to solve. Keep one shared br
 
 ## Coordinate the work
 
-This package includes the five specialist workflows. Use its local guides directly. Never require a sibling skill installation or start another interview when switching stages. For a narrow request enter the relevant stage and stop at the requested outcome.
+This package includes the six specialist workflows. Use its local guides directly. Never require a sibling skill installation or start another interview when switching stages. For a narrow request enter the relevant stage and stop at the requested outcome.
 
 | Stage | Input | Carry forward |
 |---|---|---|
@@ -19,6 +19,7 @@ This package includes the five specialist workflows. Use its local guides direct
 | Style | Brief and brand | Visual direction, component states and responsive rules |
 | Webframe | Journey and UI states | Working vertical slice, contracts and migration notes |
 | Verify | Acceptance IDs and implementation | Reproductions, checks, gaps and release risks |
+| Critic | Running interface and user goals | Journey evidence, UX issues and retest steps |
 | Deploy | Verified revision and authorized target | Actual environment, smoke results and rollback target |
 
 Define acceptance before coding. Reuse the same IDs through testing and release. When requirements change, revisit dependent decisions and rerun affected checks. On resumption, recover the last verified state and continue from the next unresolved item. Report progress in conversation unless the user requests a separate artifact.
@@ -48,6 +49,7 @@ Follow [Service connections](references/services.md) when Clerk, Turso, TanStack
 3. **Design the first usable path.** Apply [interaction design and recovery](references/ux.md) to component motion, forms, focus, pending states and exceptions. Read [UI quality](references/ui-quality.md), [Glassflow UI foundations](references/foundations.md), [Astryx integration](references/web.md) and [icons](references/icons.md) for UI work. Use StyleX and the Glassflow UI assets. Follow the [compact scale](references/foundations.md#compact-web-scale). Offer Apply all in the accent question and use the [theme control](references/web.md#theme-control) for mode and accent selection. Keep React-based Astryx inside a lazy boundary in Solid. Preserve server-rendered content and native form semantics.
 4. **Build one complete path at a time.** Start with a failing example. Connect real UI, validation, authorization, domain logic, durable state and recovery as applicable. Verify the outcome before expanding. Keep scope, assumptions and evidence current when a decision changes.
 5. **Verify.** Run the relevant project checks, behavior examples and TanStack Oracles laws. Model sensitive state transitions with tla-ts. Check responsive layout, keyboard use, errors, retries and persistence. Distinguish passing, failing, blocked and inapplicable checks.
-6. **Deliver.** Follow [Delivery](references/delivery.md) for TanStack Source and Cloudflare. Honor existing remotes and release permissions. Report what works, what was tested, assumptions, remaining risks and the actual deployment state. Never imply a release from a local build.
+6. **Test the visitor experience.** For a new or changed interface, follow the [visitor test playbook](references/critic.md) on the affected journeys. Check the rendered outcome and recovery. When asked for a critique or visitor audit, write [CRITIC.md](references/critic-report.md) by default and leave the app unchanged unless fixes are explicitly requested. For routine builds, include observations in the existing handoff. Keep blocked checks visible.
+7. **Deliver.** Follow [Delivery](references/delivery.md) for TanStack Source and Cloudflare. Honor existing remotes and release permissions. Report what works, what was tested, assumptions, remaining risks and the actual deployment state. Never imply a release from a local build.
 
 Use references selectively. Keep small tasks small. Do not require a separate interview skill, private MCP server or additional coding agent.

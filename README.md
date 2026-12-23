@@ -3,13 +3,13 @@
 [![Skills CLI](https://img.shields.io/badge/skills.sh-CLI-171717)](https://skills.sh/docs)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-specification-45556C)](https://agentskills.io/specification)
 
-Six reusable skills for coding agents building web applications. Start with an idea, agree on the product and visual direction, then carry the same acceptance criteria through implementation, testing and release.
+Seven reusable skills for coding agents building web applications. Start with an idea, agree on the product and visual direction, then carry the same acceptance criteria through implementation, testing and release.
 
 [Quick start](#quick-start) · [Skill catalog](#skill-catalog) · [Examples](#examples) · [Technical stack](#technical-stack) · [Maintenance](#maintenance)
 
 ## Quick start
 
-Install **Uniflow Web** for the complete workflow. It includes all five specialist workflows and their resources in one package.
+Install **Uniflow Web** for the complete workflow. It includes all six specialist workflows and their resources in one package.
 
 ```sh
 npx skills add avriyyy/uniflow-skills --skill uniflow-web
@@ -21,7 +21,7 @@ Open your agent's skill picker and choose **Uniflow Web**, or enter `$uniflow-we
 
 ### Communication
 
-All six skills include [Caveman Full](uniflow-web/references/writing.md) by default. Chat replies stay brief and use your language. Website copy, documentation and reviews use natural prose. New writing uses ordinary hyphens in place of long dashes.
+All seven skills include [Caveman Full](uniflow-web/references/writing.md) by default. Chat replies stay brief and use your language. Website copy, documentation and reviews use natural prose. New writing uses ordinary hyphens in place of long dashes.
 
 Use `/caveman lite`, `/caveman full`, `/caveman ultra` or `/caveman off` in your prompt to change the style. No separate skill is required.
 
@@ -36,6 +36,7 @@ Choose a specialist when you already know which part of the project needs work. 
 | [Style](uniflow-style/SKILL.md) | Designing or refining an interface | Responsive Glassflow UI adapted to your frontend |
 | [Webframe](uniflow-webframe/SKILL.md) | Building a full-stack feature | A working flow across routes, forms, domain logic and storage |
 | [Verify](uniflow-verify/SKILL.md) | Checking behavior and edge cases | Reproducible checks, counterexamples and coverage limits |
+| [Critic](uniflow-critic/SKILL.md) | Exploring an existing app as a visitor | A CRITIC.md report with observed problems, evidence and retest steps |
 | [Deploy](uniflow-deploy/SKILL.md) | Preparing a review or release | Readiness findings, release evidence and a rollback plan |
 
 ### Install a specialist
@@ -47,6 +48,7 @@ npx skills add avriyyy/uniflow-skills --skill uniflow-plan
 npx skills add avriyyy/uniflow-skills --skill uniflow-style
 npx skills add avriyyy/uniflow-skills --skill uniflow-webframe
 npx skills add avriyyy/uniflow-skills --skill uniflow-verify
+npx skills add avriyyy/uniflow-skills --skill uniflow-critic
 npx skills add avriyyy/uniflow-skills --skill uniflow-deploy
 ```
 
@@ -68,6 +70,7 @@ The agent asks about unresolved decisions in your language, using native questio
 | `$uniflow-style` | Redesign the calendar in Sage with a subtle studio backdrop. Keep our existing framework. |
 | `$uniflow-webframe` | Implement the reservation form and enforce slot ownership in storage. |
 | `$uniflow-verify` | Reproduce a double booking with two clients and turn the failure into a regression test. |
+| `$uniflow-critic` | Try booking as a first-time visitor on desktop and mobile. Check the confirmation after reload. Write CRITIC.md without changing the app. |
 | `$uniflow-deploy` | Check the preview environment and rollback plan. Do not publish yet. |
 
 ## Planning documents
@@ -75,6 +78,14 @@ The agent asks about unresolved decisions in your language, using native questio
 `uniflow-plan` turns the agreed interview into a project file. `uniflow-web` uses the same document before building a new product. Use the existing documentation layout or start with `PRD.md` at the project root. For a single feature or a technical decision, the agent can use `SPEC.md` or `RFC.md`. Ask for chat only to skip file writes.
 
 [Document guide](uniflow-plan/references/planning.md) · [Worked PRD](uniflow-plan/assets/planning/PRD.md) · [Example JSON Schema](uniflow-plan/assets/planning/reservation.schema.json)
+
+## Visitor testing
+
+Use **Uniflow Critic** when an interface is ready to try. Provide a URL, running app or local project. The agent follows visible controls, checks the result, tries recovery and records what it could actually test. It preserves the application and writes `CRITIC.md` in the target project by default.
+
+Choose **Verify** for executable checks of product rules. Choose **Critic** to find what breaks or confuses a visitor in the rendered experience. A Critic finding can become a Verify regression test.
+
+[Visitor test playbook](uniflow-critic/references/critic.md) · [Report format](uniflow-critic/references/critic-report.md) · [Example CRITIC.md](uniflow-critic/assets/critic/CRITIC.md) · [Report checker](uniflow-critic/scripts/check-critic.py)
 
 ## Technical stack
 

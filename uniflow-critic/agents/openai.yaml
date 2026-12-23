@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow Critic"
+  short_description: "Test real user journeys and document UI and UX failures"
+  default_prompt: "Use $uniflow-critic to explore my app as a visitor, reproduce issues, and write CRITIC.md with evidence and retest steps."

@@ -9,6 +9,7 @@ GUIDES = {
     'plan': 'discovery questions services planning',
     'style': 'questions visual-direction foundations icons ui-quality ux web',
     'webframe': 'architecture services',
+    'critic': 'questions critic critic-report ux',
     'verify': 'verification',
     'deploy': 'delivery services',
 }
@@ -17,13 +18,19 @@ GUIDES = {
 def resources(key):
     for guide in ["writing", *GUIDES[key].split()]:
         yield WEB / 'references' / (guide + '.md')
-    if key == 'plan':
-        yield from (WEB / 'assets/planning').glob('*')
+    if key in ('plan', 'critic'):
+        folder = 'planning' if key == 'plan' else 'critic'
+        yield from (WEB / 'assets' / folder).glob('*')
+    if key == 'critic':
+        yield WEB / 'scripts/check-critic.py'
     if key == 'style':
         yield WEB / 'scripts/build-icons.py'
     if key in ('style', 'verify'):
         for file in (WEB / 'assets').rglob('*'):
-            if file.is_file() and 'planning' not in file.parts and ('verification' in file.parts) == (key == 'verify'):
+            group = file.relative_to(WEB / 'assets').parts[0]
+            if group in ('planning', 'critic'):
+                continue
+            if file.is_file() and (group == 'verification') == (key == 'verify'):
                 yield file
 
 
