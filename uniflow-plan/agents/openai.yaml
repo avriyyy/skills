@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uniflow Plan"
+  short_description: "Turn brainstorming into a PRD with diagrams and schemas"
+  default_prompt: "Use $uniflow-plan to interview me about my idea and write PRD.md with diagrams, data contracts and acceptance criteria."

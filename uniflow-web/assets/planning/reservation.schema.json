@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reservation request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slotId", "requestId"],
+  "properties": {
+    "slotId": {"type": "string", "pattern": "^slot_[0-9]{6}$"},
+    "requestId": {"type": "string", "pattern": "^req_[a-z0-9]{12}$"}
+  }
+}

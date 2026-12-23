@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'uniflow-web'
 GUIDES = {
-    'discovery': 'discovery questions services',
+    'plan': 'discovery questions services planning',
     'style': 'questions visual-direction foundations icons ui-quality ux web',
     'webframe': 'architecture services',
     'verify': 'verification',
@@ -17,11 +17,13 @@ GUIDES = {
 def resources(key):
     for guide in ["writing", *GUIDES[key].split()]:
         yield WEB / 'references' / (guide + '.md')
+    if key == 'plan':
+        yield from (WEB / 'assets/planning').glob('*')
     if key == 'style':
         yield WEB / 'scripts/build-icons.py'
     if key in ('style', 'verify'):
         for file in (WEB / 'assets').rglob('*'):
-            if file.is_file() and ('verification' in file.parts) == (key == 'verify'):
+            if file.is_file() and 'planning' not in file.parts and ('verification' in file.parts) == (key == 'verify'):
                 yield file
 
 

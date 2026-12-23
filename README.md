@@ -32,7 +32,7 @@ Choose a specialist when you already know which part of the project needs work. 
 | Skill | Best for | Expected result |
 | --- | --- | --- |
 | [**Uniflow Web**](uniflow-web/SKILL.md) | A complete site or redesign | A guided workflow from product brief to verified delivery |
-| [Discovery](uniflow-discovery/SKILL.md) | Exploring an idea or defining an MVP | A brief with user journeys, scope and acceptance examples |
+| [Plan](uniflow-plan/SKILL.md) | Exploring an idea or defining an MVP | A PRD with Mermaid diagrams, data contracts and traceable acceptance criteria |
 | [Style](uniflow-style/SKILL.md) | Designing or refining an interface | Responsive Glassflow UI adapted to your frontend |
 | [Webframe](uniflow-webframe/SKILL.md) | Building a full-stack feature | A working flow across routes, forms, domain logic and storage |
 | [Verify](uniflow-verify/SKILL.md) | Checking behavior and edge cases | Reproducible checks, counterexamples and coverage limits |
@@ -43,7 +43,7 @@ Choose a specialist when you already know which part of the project needs work. 
 Run the command for the skill you want.
 
 ```sh
-npx skills add avriyyy/uniflow-skills --skill uniflow-discovery
+npx skills add avriyyy/uniflow-skills --skill uniflow-plan
 npx skills add avriyyy/uniflow-skills --skill uniflow-style
 npx skills add avriyyy/uniflow-skills --skill uniflow-webframe
 npx skills add avriyyy/uniflow-skills --skill uniflow-verify
@@ -64,11 +64,17 @@ The agent asks about unresolved decisions in your language, using native questio
 
 | Skill | Example prompt |
 | --- | --- |
-| `$uniflow-discovery` | Interview me about cancellations and deposits. Stop at the booking brief. |
+| `$uniflow-plan` | Interview me about cancellations and deposits. Save the agreed booking rules in PRD.md with a flowchart and conflict scenarios. |
 | `$uniflow-style` | Redesign the calendar in Sage with a subtle studio backdrop. Keep our existing framework. |
 | `$uniflow-webframe` | Implement the reservation form and enforce slot ownership in storage. |
 | `$uniflow-verify` | Reproduce a double booking with two clients and turn the failure into a regression test. |
 | `$uniflow-deploy` | Check the preview environment and rollback plan. Do not publish yet. |
+
+## Planning documents
+
+`uniflow-plan` turns the agreed interview into a project file. `uniflow-web` uses the same document before building a new product. Use the existing documentation layout or start with `PRD.md` at the project root. For a single feature or a technical decision, the agent can use `SPEC.md` or `RFC.md`. Ask for chat only to skip file writes.
+
+[Document guide](uniflow-plan/references/planning.md) · [Worked PRD](uniflow-plan/assets/planning/PRD.md) · [Example JSON Schema](uniflow-plan/assets/planning/reservation.schema.json)
 
 ## Technical stack
 

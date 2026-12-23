@@ -1,6 +1,6 @@
 # Guided discovery
 
-Apply the grill-me interview pattern within this skill. Learn facts from the workspace, challenge assumptions with concrete cases, and let the user decide product tradeoffs. Carry forward facts, decisions, rejected options, open dependencies and delegated choices across turns. Keep this in conversation until writing project artifacts is in scope.
+Apply the grill-me interview pattern within this skill. Learn facts from the workspace, challenge assumptions with concrete cases, and let the user decide product tradeoffs. Carry forward facts, decisions, rejected options, open dependencies and delegated choices across turns. Keep interview notes in conversation until the planning stage closes. Then follow [Planning documents](planning.md) for the agreed output.
 
 Follow the [question protocol](questions.md) for every round.
 

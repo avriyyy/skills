@@ -1,4 +1,0 @@
-interface:
-  display_name: "Uniflow Discovery"
-  short_description: "Turn website ideas into a scoped product brief"
-  default_prompt: "Use $uniflow-discovery. Interview me about my website idea and stop at an actionable brief."

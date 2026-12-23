@@ -15,7 +15,7 @@ This package includes the five specialist workflows. Use its local guides direct
 
 | Stage | Input | Carry forward |
 |---|---|---|
-| Discovery | Idea or current product | Agreed journey, limits, acceptance IDs and open decisions |
+| Plan | Idea or current product | PRD.md or a scoped specification with stable IDs and open decisions |
 | Style | Brief and brand | Visual direction, component states and responsive rules |
 | Webframe | Journey and UI states | Working vertical slice, contracts and migration notes |
 | Verify | Acceptance IDs and implementation | Reproductions, checks, gaps and release risks |
@@ -32,6 +32,10 @@ Read [Discovery](references/discovery.md) before asking anything. Inspect releva
 - **Scoped fix, review or continuation.** Reuse known decisions. Ask only about material ambiguity. Stay in the requested mode. A review or planning request ends with findings or a plan.
 
 An unanswered question stays open. While waiting, do only independent read-only research. No timeout, preselected option or tool failure counts as agreement.
+
+## Planning output
+
+After brainstorming and visual direction, follow [Planning documents](references/planning.md). Write PRD.md for a new product or redesign unless the user requests another format or chat only. Reuse existing plans for continuations. Skip paperwork for a scoped fix. Carry the same requirements and acceptance IDs into implementation, verification and release. Stop at the document for planning-only requests.
 
 ## Optional services
 
