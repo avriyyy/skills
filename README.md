@@ -103,9 +103,9 @@ The defaults below guide new projects. Existing projects retain their stack unle
 
 ### Optional connections
 
-Choose Clerk, Turso, TanStack Source and Cloudflare independently. When a task requires account access, the agent checks available MCP connections and offers setup, manual steps or local-only work. Connecting an account does not authorize deployment.
+Choose Clerk, Turso, TanStack Source and Cloudflare independently. Plan records provider choices and Webframe uses local fixtures. For authorized account work, Web and Deploy check available MCP connections and offer setup, manual steps or local-only work. Connecting an account does not authorize deployment.
 
-See the [service connection guide](uniflow-web/references/services.md) for official endpoints and access checks.
+See the [service connection guide](uniflow-web/references/services.md) for provider documentation and access checks.
 
 ## Maintenance
 

@@ -12,10 +12,10 @@ For new applications use the defaults below. Start with the smallest complete fl
 | Domain | [Effect](https://effect.website/) | Use cases, typed errors, dependencies and resource lifetime |
 | Persistence | [Drizzle ORM](https://orm.drizzle.team/docs/connect-turso) and [Turso](https://docs.turso.tech/) | Schema, migrations, durable writes and constraints |
 | Client data | [TanStack DB for Solid](https://tanstack.com/db/latest/docs/framework/solid/overview) | Reactive collections, optimistic changes and reconciliation |
-| Evidence | [TanStack Oracles](https://github.com/TanStack/oracles) and [tla-ts](https://github.com/aidenybai/tla-ts) | Behavioral laws and bounded model checking |
+| Evidence | [TanStack Oracles](https://github.com/TanStack/oracles) and `tla-ts` | Behavioral laws and bounded model checking |
 | Delivery | [TanStack Source](https://source.tanstack.com/docs) and [Cloudflare Workers](https://tanstack.com/start/latest/docs/framework/solid/guide/hosting) | Git review and edge runtime |
 
-Treat hosted services as choices. Use [Service connections](services.md) for remote operations. Apply the Clerk and Cloudflare guidance below only to selected providers. Keep live account access optional for local development.
+Apply provider guidance only to selected services. Develop against local adapters and disposable test data. Generate migration files for review and test them on an isolated copy. Leave live changes to a separately authorized delivery task. Use project-approved, pinned tools for verification.
 
 ## Build one request end to end
 

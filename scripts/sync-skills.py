@@ -6,9 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / 'uniflow-web'
 GUIDES = {
-    'plan': 'discovery questions services planning',
+    'plan': 'discovery questions planning',
     'style': 'questions visual-direction foundations icons ui-quality ux web',
-    'webframe': 'architecture services',
+    'webframe': 'architecture',
     'critic': 'questions critic critic-report ux',
     'verify': 'verification',
     'deploy': 'delivery services',
@@ -53,10 +53,15 @@ def sync(check):
                 if file.is_file() and file.relative_to(dest) not in expected:
                     errors.append(f'Review stale resource: {file}')
     for skill in [WEB, *(ROOT / ('uniflow-' + k) for k in GUIDES)]:
+        if skill.name not in ('uniflow-web', 'uniflow-deploy') and (skill / 'references/services.md').exists():
+            errors.append(f'Unexpected account setup guide: {skill}')
         for doc in skill.rglob('*.md'):
-            if re.search(r'[\u2013\u2014]', doc.read_text()):
+            content = doc.read_text()
+            if re.search(r'[\u2013\u2014]', content):
                 errors.append(f'Use ASCII hyphens in skill prose: {doc}')
-            for link in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
+            if re.search(r'https?://mcp\.', content, re.I):
+                errors.append(f'Link to the provider setup guide instead of a direct MCP host: {doc}')
+            for link in re.findall(r'\]\(([^)]+)\)', content):
                 if '://' in link:
                     continue
                 path, _, anchor = link.partition('#')
