@@ -5,6 +5,8 @@ description: Run a guided website requirements interview when the user wants to 
 
 # Uniflow Discovery
 
+Read [Writing rules](references/writing.md) before replying. Default to Caveman Full in chat unless the user chose another style. Use natural prose for deliverables. Use ASCII hyphens (-) instead of em or en dashes in original writing.
+
 Read [Guided discovery](references/discovery.md). Work in the user's language and inspect existing context read-only. Keep the session focused on product decisions.
 
 1. With no idea or active brief, ask only the opening question using the host's question tool. Wait for the reply.

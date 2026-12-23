@@ -8,7 +8,7 @@ Read the user's words, brand assets, screenshots and current UI first. Carry for
 
 Use the [discovery question protocol](questions.md) in the user's language. Ask through the host's native question tool, falling back to numbered chat choices. Ask only about open decisions. Keep each round short, then wait. Users may answer **any question in their own words**, combine ideas, provide a reference or delegate. Use the host's built-in free-text entry when available. Otherwise offer a custom reply path in chat. Never force a preset or duplicate the host's Other field.
 
-### Round one — palette
+### Round one - palette
 
 Use the host question tool to ask which gradient accents the finished site should offer. Unless already decided, explicitly include **Apply all** (Indonesian **Terapkan semuanya**) alongside Sky, Peach, Sage and Mist. Explain that Apply all gives visitors four switchable gradients. If the tool limits choices, keep Apply all in the first round with a recommended preset and “More palettes”. Offer remaining presets in the follow-up. Preserve free text and delegation.
 
@@ -18,7 +18,7 @@ Use the host question tool to ask which gradient accents the finished site shoul
 - **Single preset or custom** keeps that palette fixed. Retain the circular light/dark toggle without the accent ring.
 - **Surprise me** delegates the decision. Never interpret it as a request to enable all accents automatically.
 
-### Round two — composition and imagery
+### Round two - composition and imagery
 
 Offer two or three layouts tied to the actual content. For a planner, a centered headline above a live demo lets visitors try it immediately. A split layout gives explanatory copy more space. For a dashboard, prioritize the working surface over a marketing hero.
 
@@ -38,7 +38,7 @@ When the user delegates the artwork, derive a motif from the product's purpose, 
 
 Treat the illustration as a responsive background layer behind the chosen section. Adapt its composition to the available space. Keep the strongest details away from text, controls and demos. Avoid attaching decorative objects to cards. For layered SVGs derive fills from accent and mode tokens, soften distant layers and blend edges into the page. Preserve the subject across themes. For raster assets use suitable crops and overlays. Keep decorative layers out of the accessibility tree and pointer interactions. Check all enabled palettes and modes at desktop and mobile widths for legibility, distortion and overflow.
 
-### Round three — typography and motion
+### Round three - typography and motion
 
 Where these choices matter, propose a paired direction such as Patrick Hand headings with Nunito Sans body and subtle Astryx feedback. Offer a more formal type treatment, brand fonts, user-defined choices or minimal motion. Keep legibility, keyboard focus and reduced motion support regardless of preference. Skip this round when covered by the brand or delegated.
 

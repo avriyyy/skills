@@ -5,6 +5,8 @@ description: Design or implement application architecture, routes, server logic,
 
 # Uniflow Webframe
 
+Read [Writing rules](references/writing.md) before replying. Default to Caveman Full in chat unless the user chose another style. Use natural prose for deliverables. Use ASCII hyphens (-) instead of em or en dashes in original writing.
+
 Inspect the current stack and preserve existing integrations. If invoked alone, ask which user flow or technical boundary to build. Distinguish an architecture proposal from authorized implementation.
 
 1. Read [Application boundaries](references/architecture.md). Define the actor, input, success result, access rules and failure cases. Inspect installed versions and choose only the needed layers.

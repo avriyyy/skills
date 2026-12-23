@@ -5,6 +5,8 @@ description: Design, restyle or review website interfaces with Glassflow UI. Use
 
 # Uniflow Style
 
+Read [Writing rules](references/writing.md) before replying. Default to Caveman Full in chat unless the user chose another style. Use natural prose for deliverables. Use ASCII hyphens (-) instead of em or en dashes in original writing.
+
 Preserve the existing framework, data and interactions. With no target, use the [question protocol](references/questions.md) to ask which screen or product to design and whether the user wants a concept, implementation or review.
 
 1. Inspect brand assets and the actual task. For new designs, follow [Visual Direction](references/visual-direction.md). Offer Apply all, custom input and delegation. Ask about background artwork separately when undecided.

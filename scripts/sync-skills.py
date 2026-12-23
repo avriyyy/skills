@@ -15,7 +15,7 @@ GUIDES = {
 
 
 def resources(key):
-    for guide in GUIDES[key].split():
+    for guide in ["writing", *GUIDES[key].split()]:
         yield WEB / 'references' / (guide + '.md')
     if key == 'style':
         yield WEB / 'scripts/build-icons.py'
@@ -45,6 +45,8 @@ def sync(check):
                     errors.append(f'Review stale resource: {file}')
     for skill in [WEB, *(ROOT / ('uniflow-' + k) for k in GUIDES)]:
         for doc in skill.rglob('*.md'):
+            if re.search(r'[\u2013\u2014]', doc.read_text()):
+                errors.append(f'Use ASCII hyphens in skill prose: {doc}')
             for link in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
                 if '://' in link:
                     continue

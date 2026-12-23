@@ -5,6 +5,8 @@ description: Prepare or execute authorized Git forge, MCP connection, Cloudflare
 
 # Uniflow Deploy
 
+Read [Writing rules](references/writing.md) before replying. Default to Caveman Full in chat unless the user chose another style. Use natural prose for deliverables. Use ASCII hyphens (-) instead of em or en dashes in original writing.
+
 Start read-only. If invoked alone, ask whether the user wants a readiness review, service setup, a preview, a production release or a rollback. A bare invocation authorizes no remote changes.
 
 1. Read [Delivery](references/delivery.md). Inspect repository state, remotes, revision, target environment, existing pipeline and rollback options. Keep the current forge and provider unless asked to migrate.

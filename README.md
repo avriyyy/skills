@@ -19,6 +19,12 @@ Use Node.js with npm and Git. Follow the [Skills CLI](https://github.com/vercel-
 
 Open your agent's skill picker and choose **Uniflow Web**, or enter `$uniflow-web` in agents that support skill mentions. With no prompt, the agent asks whether you want to explore an idea, start a new site or improve an existing one.
 
+### Communication
+
+All six skills include [Caveman Full](uniflow-web/references/writing.md) by default. Chat replies stay brief and use your language. Website copy, documentation and reviews use natural prose. New writing uses ordinary hyphens in place of long dashes.
+
+Use `/caveman lite`, `/caveman full`, `/caveman ultra` or `/caveman off` in your prompt to change the style. No separate skill is required.
+
 ## Skill catalog
 
 Choose a specialist when you already know which part of the project needs work. Each skill installs independently.

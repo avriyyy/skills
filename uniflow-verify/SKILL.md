@@ -5,6 +5,8 @@ description: Specify and verify web behavior with AEL, Given/When/Then scenarios
 
 # Uniflow Verify
 
+Read [Writing rules](references/writing.md) before replying. Default to Caveman Full in chat unless the user chose another style. Use natural prose for deliverables. Use ASCII hyphens (-) instead of em or en dashes in original writing.
+
 Read [Specification and verification](references/verification.md). If no target is clear, ask for the behavior, feature or change to verify. Respect read-only requests and use isolated fixtures.
 
 1. Identify the source of authority. Map each requirement ID to an observable outcome, an example and a failure boundary. Record any assumptions. Honor protected AEL contracts.

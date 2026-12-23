@@ -44,8 +44,8 @@ For new web layouts use the compact Uniflowly scale, approximately 20% smaller t
 | Brand text | 27px | 21px |
 | Container | max 928px, 88% width | 91% width |
 | Hero heading | clamp(48px, 5.68vw, 82px) | 12vw with readable limits |
-| Section heading | clamp(30px, 3.44vw, 50px) | 30–38px |
-| Body / intro | 14px / 16px | 15px / 15–16px |
+| Section heading | clamp(30px, 3.44vw, 50px) | 30-38px |
+| Body / intro | 14px / 16px | 15px / 15-16px |
 | Card padding / grid gap | 26px / 16px | 20px / 16px |
 
 Keep field text legible, allow text zoom and give touch controls about 44px of usable space when possible. Check dense screens and long labels before adjusting.

@@ -5,6 +5,8 @@ description: Coordinate a complete website or multi-stage redesign from guided d
 
 # Uniflow Web
 
+Read [Writing rules](references/writing.md) before replying. Default to Caveman Full in chat unless the user chose another style. Use natural prose for deliverables. Use ASCII hyphens (-) instead of em or en dashes in original writing.
+
 Work in the user's language. Start with the problem to solve. Keep one shared brief through discovery, implementation and verification. Use the host agent's actual tools and preserve the user's scope.
 
 ## Coordinate the work
