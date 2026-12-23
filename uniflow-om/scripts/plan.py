@@ -75,45 +75,52 @@ def check(market, side, low, high, sl, tp1, last, tp2, tick=None, cost_bps=None,
             "adjusted_rr": [rr(abs(p - entry) - cost, risk + cost) for p in targets] if cost_bps is not None else None}
 
 
-def alerts(plan, market, side):
-    """Propose independent one-time price crossings. This function has no side effects."""
+def alerts(plan, market, side, expires_at=None):
+    """Propose at most one notification as price crosses into the entry zone."""
     if plan.get("project_break") is not None:
         return []
-    last = plan["last"]
-    items = []
-    if last > plan["high"]:
-        items.append(("Entry", plan["high"]))
-    elif last < plan["low"]:
-        items.append(("Entry", plan["low"]))
-    items.extend([("SL", plan["stop"]), ("TP1 50%", plan["targets"][0]), ("TP2 50%", plan["targets"][1])])
-    return [{"name": f"UF {market['pair']} {market['interval']} {side.upper()} {name} {level:f}",
-             "exchange": market["exchange"], "symbol": market["rawSymbol"], "value": float(level),
-             "condition": "cross_up" if last < level else "cross_down", "repeat": "once"}
-            for name, level in items]
+    if plan["last"] > plan["high"]:
+        level, condition = plan["high"], "cross_down"
+    elif plan["last"] < plan["low"]:
+        level, condition = plan["low"], "cross_up"
+    else:
+        return []
+    request = {"name": f"UF {market['pair']} {market['interval']} {side.upper()} Entry {level:f}",
+               "exchange": market["exchange"], "symbol": market["rawSymbol"], "value": float(level),
+               "source": "price", "interval": "1m", "condition": condition, "repeat": "once"}
+    if expires_at is not None:
+        request["expires_at"] = expires_at
+    return [request]
 
 
 def diagram(plan, market, side, anchor, now, valid_bars):
     step = seconds(market["interval"])
     if not anchor <= now < anchor + step or not aligned(anchor, market["interval"]):
         raise ValueError("Refresh snapshot. Use current bar open in UTC")
-    start, end = int(anchor * 1000), int((anchor + step * 12) * 1000)
+    tp1, tp2 = plan["targets"]
+    if side != ("long" if tp2 > plan["entry"] else "short"):
+        raise ValueError("Position direction does not match the checked setup")
+    # OpenMarket requires a minimum two-bar span. Do not extend the actual deadline.
+    start, end = int(anchor * 1000), int((anchor + step * max(2, valid_bars)) * 1000)
 
     def point(role, t, p):
         return {"role": role, "time": t, "price": float(p)}
 
     drawings = [{"tool": "LongPosition" if side == "long" else "ShortPosition",
                  "anchors": [point("entry", start, plan["entry"]),
-                             point("target", end, plan["targets"][0]),
+                             point("target", end, tp2),
                              point("stop", end, plan["stop"])],
-                 "style": {"positionStats": ["target", "stop", "riskReward"], "compactStats": True}}]
+                 "style": {"positionStats": ["target", "stop", "riskReward"], "compactStats": True,
+                           "profitColor": "#00B58B", "stopColor": "#E4505C"}}]
     if plan["low"] != plan["high"]:
         drawings.append({"tool": "Rectangle",
                          "anchors": [point("from", start, plan["low"]), point("to", end, plan["high"])],
                          "style": {"color": "#679BFF18", "borderColor": "#679BFF99", "lineWidth": 1}})
-    tp2 = plan["targets"][1]
-    drawings.append({"tool": "HorizontalRay", "anchors": [point("point", start, tp2)],
-                     "text": f"TP2 50%  {tp2:f}  {plan['gross_rr'][1]}",
-                     "style": {"lineWidth": 1, "lineStyle": "dashed", "textPosition": "right"}})
+    label = "Projected TP1" if plan.get("project_break") is not None else "TP1"
+    drawings.append({"tool": "HorizontalRay", "anchors": [point("point", start, tp1)],
+                     "text": f"{label} 50%  {tp1:f}",
+                     "style": {"lineWidth": 1, "lineStyle": "dashed", "textPosition": "right",
+                               "color": "#159C83", "fontColor": "#159C83", "fontSize": 12}})
     return {"exchange": market["exchange"], "symbol": market["rawSymbol"], "interval": market["interval"],
             "review_by": iso(anchor + valid_bars * step), "drawings": drawings}
 
@@ -127,6 +134,7 @@ def main():
     parser.add_argument("--tick")
     parser.add_argument("--cost-bps", help="Total round-trip allowance in basis points of entry")
     parser.add_argument("--project-break", help="Unconfirmed breakout level inside a future retest zone. No alerts")
+    parser.add_argument("--no-alerts", action="store_true", help="Skip the entry alert request")
     parser.add_argument("--anchor", required=True, help="closed_through_exclusive from market.py")
     parser.add_argument("--valid-bars", type=int, default=3, help="Review horizon including current bar")
     args = parser.parse_args()
@@ -135,9 +143,10 @@ def main():
     market = resolve(args.pair, args.timeframe)
     plan = check(market, args.side, args.low, args.high, args.sl, args.tp1,
                  args.last, args.tp2, args.tick, args.cost_bps, args.project_break)
-    return {**plan, **diagram(plan, market, args.side, epoch(args.anchor), time.time(), args.valid_bars),
+    chart = diagram(plan, market, args.side, epoch(args.anchor), time.time(), args.valid_bars)
+    return {**plan, **chart,
             "entry_in_zone_now": plan["low"] <= plan["last"] <= plan["high"],
-            "alert_requests": alerts(plan, market, args.side)}
+            "alert_requests": [] if args.no_alerts else alerts(plan, market, args.side, chart["review_by"])}
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "uniflow-om" / "scripts"))
 import market
@@ -129,7 +130,7 @@ class Plans(unittest.TestCase):
             p = plan.check(PERP, side, *zone, stop, tp1, last, tp2)
             self.assertEqual(p["entry"], 100)
             self.assertEqual(p["last"], last)
-            self.assertEqual(len(plan.alerts(p, PERP, side)), 4)
+            self.assertEqual(len(plan.alerts(p, PERP, side)), 1)
 
     def test_entry_limit_accounts_for_costs_and_tick_direction(self):
         for side, stop, tp1, tp2, edge, valid in [
@@ -182,32 +183,70 @@ class Plans(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan.check(*args)
 
-    def test_short_diagram_and_alerts(self):
+    def test_short_diagram_and_entry_alert(self):
         p = plan.check(PERP, "short", 100, 101, 102, 98, 99, 96)
         self.assertEqual(p["entry"], 100)
         box, zone, line = plan.diagram(p, PERP, "short", 600, 631, 3)["drawings"]
         self.assertEqual(box["tool"], "ShortPosition")
-        self.assertEqual({a["role"]:a["price"] for a in box["anchors"]}, {"entry":100,"target":98,"stop":102})
-        self.assertEqual([a["time"] for a in box["anchors"]], [600000, 4200000, 4200000])
+        self.assertEqual({a["role"]:a["price"] for a in box["anchors"]}, {"entry":100,"target":96,"stop":102})
+        self.assertEqual([a["time"] for a in box["anchors"]], [600000, 1500000, 1500000])
         self.assertEqual(zone["tool"], "Rectangle")
         self.assertEqual(line["tool"], "HorizontalRay")
         self.assertEqual([x["price"] for x in zone["anchors"]], [100, 101])
-        self.assertEqual(line["anchors"][0]["price"], 96)
-        requests = plan.alerts(p, PERP, "short")
-        self.assertTrue(all(a["symbol"] == "TESTUSDT" and a["exchange"] == "BINANCE_FUTURES" and a["repeat"] == "once" for a in requests))
-        self.assertEqual([a["condition"] for a in requests], ["cross_up", "cross_up", "cross_down", "cross_down"])
+        self.assertEqual(line["anchors"][0]["price"], 98)
+        self.assertEqual(line["text"], "TP1 50%  98")
+        self.assertNotIn("text", box)
+        self.assertNotIn("text", zone)
+        self.assertEqual(plan.alerts(p, PERP, "short"), [
+            {"name": "UF TESTUSDT.P 5m SHORT Entry 100", "exchange": "BINANCE_FUTURES",
+             "symbol": "TESTUSDT", "source": "price", "value": 100, "interval": "1m",
+             "condition": "cross_up", "repeat": "once"}])
         for anchor in (300, 540, 900):
             with self.assertRaises(ValueError):
                 plan.diagram(p, PERP, "short", anchor, 631, 3)
+        with self.assertRaisesRegex(ValueError, "direction"):
+            plan.diagram(p, PERP, "long", 600, 631, 3)
 
-    def test_long_entry_direction_and_inside(self):
-        for last, expected in [(101, (100, "cross_down")), (98.5, (99, "cross_up")),
-                               (99, None), (99.5, None), (100, None)]:
-            p = plan.check(SPOT, "long", 99, 100, 98, 102, last, 104)
-            alerts = plan.alerts(p, SPOT, "long")
-            self.assertEqual(len(alerts), 4 if expected else 3)
-            self.assertTrue(all(a["exchange"] == "BINANCE" for a in alerts))
-            self.assertEqual(plan.diagram(p, SPOT, "long", 600, 631, 3)["drawings"][0]["tool"], "LongPosition")
-            if expected:
-                self.assertEqual((alerts[0]["value"], alerts[0]["condition"]), expected)
-            self.assertEqual([a["condition"] for a in alerts[-3:]], ["cross_down", "cross_up", "cross_up"])
+    def test_long_diagram_tracks_plan_and_exact_review_window(self):
+        venue = market.resolve("TESTUSDT.P", "15M")
+        p = plan.check(venue, "long", 99.25, 100.25, 98, 103, 101, 105.5)
+        for bars in [1, 3, 7]:
+            chart = plan.diagram(p, venue, "long", 900, 915, bars)
+            self.assertEqual(chart["review_by"], market.iso(900 + bars * 900))
+            self.assertEqual([d["tool"] for d in chart["drawings"]],
+                             ["LongPosition", "Rectangle", "HorizontalRay"])
+            box, zone, line = chart["drawings"]
+            end = (900 + max(bars, 2) * 900) * 1000
+            self.assertEqual([(a["role"], a["time"], a["price"]) for a in box["anchors"]],
+                             [("entry", 900000, 100.25), ("target", end, 105.5), ("stop", end, 98)])
+            self.assertEqual([(a["time"], a["price"]) for a in zone["anchors"]],
+                             [(900000, 99.25), (end, 100.25)])
+            self.assertEqual(line["anchors"], [{"role": "point", "time": 900000, "price": 103}])
+            self.assertEqual(line["style"]["lineStyle"], "dashed")
+            self.assertNotIn("\n", line["text"])
+            self.assertEqual(line["text"], "TP1 50%  103")
+
+    def test_only_near_entry_edge_in_either_direction(self):
+        for venue, side, sl, tp1, tp2 in [(SPOT, "long", 98, 102, 104), (PERP, "short", 101, 97, 95)]:
+            for last, expected in [(100.5, [(100, "cross_down")]), (98.5, [(99, "cross_up")]),
+                                   (99, []), (99.5, []), (100, [])]:
+                with self.subTest(side=side, last=last):
+                    p = plan.check(venue, side, 99, 100, sl, tp1, last, tp2)
+                    alerts = plan.alerts(p, venue, side)
+                    self.assertEqual([(a["value"], a["condition"]) for a in alerts], expected)
+                    self.assertTrue(all(a["exchange"] == venue["exchange"] for a in alerts))
+
+    def test_entry_alert_expires_with_plan_and_can_be_disabled(self):
+        argv = ["plan.py", "TESTUSDT.P", "5M", "long", "100", "100", "98", "102",
+                "--tp2", "104", "--last", "101", "--anchor", market.iso(600), "--valid-bars", "2"]
+        with patch.object(plan.time, "time", return_value=631), patch.object(sys, "argv", argv):
+            result = plan.main()
+            self.assertEqual(result["review_by"], market.iso(1200))
+            self.assertEqual([a["expires_at"] for a in result["alert_requests"]], [result["review_by"]])
+            self.assertEqual([d["tool"] for d in result["drawings"]], ["LongPosition", "HorizontalRay"])
+            self.assertEqual(result["drawings"][0]["anchors"][1]["price"], 104)
+            argv.append("--no-alerts")
+            muted = plan.main()
+            self.assertEqual(muted["alert_requests"], [])
+            self.assertEqual(muted["drawings"], result["drawings"])
+            self.assertEqual(muted["targets"], result["targets"])

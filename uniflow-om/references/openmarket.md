@@ -19,21 +19,22 @@ Use `chart_view` only if needed to frame 60-120 candles, relevant swings and roo
 
 ## Mark up the chart
 
-Read `chart_drawing_list` before layering drawings. Use `chart_drawing_schema` for exact tool names, roles, text and style keys. Use `chart_drawing_add` once per object from the plan's `drawings` array, with pane selection if required. Each anchor is a role, epoch time in **milliseconds**, and numeric price. Span shapes need at least two bars of width. Each call returns a drawing ID. Record it immediately.
+Read `chart_drawing_list` before layering drawings. Use `chart_drawing_schema` for exact tool names, roles, text and style keys. Use the same checked [plan.py](../scripts/plan.py) result for the chart and written plan. Call `chart_drawing_add` once per object in `drawings`. Record each returned drawing ID. Each anchor has a role, epoch time in **milliseconds** and numeric price.
 
 | Purpose | Tool and anchors |
 | --- | --- |
-| Risk and first target | `LongPosition` or `ShortPosition` with `entry` on the latest bar, `target` at TP1 and `stop` at SL on a later bar. Use compact risk/reward stats without hypothetical account size, PnL or quantity. |
-| Entry or reaction zone | A translucent `Rectangle` with `from` and `to` at opposite corners. Use the time and price of the actual base for context zones. |
-| TP2 or watch level | `HorizontalRay` with one `point` and short `text`. Keep the second target dashed. |
+| Position | Use `LongPosition` for a long or `ShortPosition` for a short. Anchor `entry` at the validated worst fill, the high edge for long or low edge for short. Set `stop` to SL and `target` to TP2. Use green for reward and red for risk. Keep compact native stats. |
+| Entry zone | A translucent `Rectangle` spans the exact low and high prices across the position window. Omit it for a single-price entry. |
+| First partial | One dashed `HorizontalRay` at TP1 with a short inline label for the 50% partial. A projected breakout carries a projection tag on this line. |
 | Context | `FibonacciRetracement` with chronological `from` and `to` on a confirmed impulse, or `TrendLine` with `start` and `end` through confirmed pivots. |
-| Missing price labels | A compact `Note` or `Text` with one `point` in open space. Include entry, SL and TP1 with 50% when native stats are insufficient. |
 
-Use at most two context annotations. For a projected break, add a visible label with the direction, required close and retest. The position diagram shows hypothetical risk only. For WAIT, mark one or two observed levels and a short condition without a position. `chart_drawing_auto` is useful for exploratory swings with an explicit lookback and strength. Verify its anchors. Never let automatic swing selection replace validated position levels. Do not move prices to make the image fit.
+Start at the setup candle's UTC open. End the position and rectangle at `review_by`. OpenMarket requires at least two bars of visual width. For a one-bar window only, use a two-bar drawing and keep the original deadline. The width shows the review window and makes no prediction about when price will reach a target.
+
+Keep the chart free of floating text, notes, callouts, summary cards and legends. Use only short labels attached to levels. Put prices, trigger, expiry, analysis and partial RR in chat. Use at most two optional context drawings. For WAIT, mark one or two observed levels without a position. Do not substitute auto-generated swings, the live quote, manual alert prices or a different setup's anchors.
 
 ## Verify and deliver
 
-1. Refresh state. Match drawing IDs, tools, timestamps, directions and exact prices using `chart_drawing_list`. Confirm no market or workspace switch. Check for intervening trades that invalidate the scenario.
+1. Refresh state. Verify workspace, venue, pair, interval and pane. Compare each saved drawing ID, tool and every time-price pair with the checked output. OpenMarket may reorder anchors. Verify SL < entry < TP1 < TP2 for long, or SL > entry > TP1 > TP2 for short. The native RR spans entry to TP2. Report the 50/50 blended RR separately. If any anchor differs, correct this run's object and verify again before notifying. Check for intervening trades that invalidate the scenario.
 2. Render the final `chart_screenshot`. Inspect the PNG for visible candles, correct pane, readable prices and enough space around labels. If clipped, adjust the view or use `chart_drawing_update` on this run's IDs only. Remove only this run's accidental duplicates. Never clear the chart.
 3. Budget one baseline, one final render and one correction. Respect the three renders per 30 seconds limit and any `retryAfterMs`. Wait for a pending render instead of duplicating calls. If the final image remains unverifiable, give a partial report and skip alert writes.
 4. Return the exact working link when supplied. Mention scratch expiry from the result. A screenshot remains useful after a temporary chart expires. Do not claim a chart was saved permanently.

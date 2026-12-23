@@ -52,7 +52,7 @@ Use [OpenMarket order flow](order-flow.md) to test participation, absorption and
 Run [plan.py](../scripts/plan.py) from the skill directory. Supply the actual live reference and the current candle's UTC open from the same snapshot. Replace all placeholders. Omit optional flags when unknown.
 
 ```text
-python3 scripts/plan.py PAIR TF long|short LOW HIGH SL TP1 --tp2 TP2 --last LAST --anchor OPEN_UTC [--tick TICK] [--cost-bps BPS] [--valid-bars N] [--project-break LEVEL]
+python3 scripts/plan.py PAIR TF long|short LOW HIGH SL TP1 --tp2 TP2 --last LAST --anchor OPEN_UTC [--tick TICK] [--cost-bps BPS] [--valid-bars N] [--project-break LEVEL] [--no-alerts]
 ```
 
 Risk is the absolute distance from the worst fill to SL. Reward is the distance to each target. Report risk:reward as 1:R. Require **TP1 >= 1:1** and **TP2 >= 1:2** independently, before rounding. The helper truncates displayed R to two decimals. An RR failure returns the limiting entry price for those fixed exits. Check whether an actual support or resistance zone satisfies that bound. Rerun the helper on the entire zone. Never use the bound as a technical level, stretch TP or shrink SL just to qualify.

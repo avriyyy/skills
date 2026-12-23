@@ -1,25 +1,25 @@
-# OpenMarket price alerts
+# OpenMarket entry alert
 
-For a live invocation automatically prepare one-time notifications after a conditional LONG or SHORT passes both RR checks and the annotated chart is verified. Price can still be outside the entry zone. A hypothetical breakout (`--project-break`) generates no alerts. Recheck the structure and rerun the standard plan on fresh data if asked after the break. Respect `--no-alerts`, explicit opt-outs and host permissions. Skip writes for examples, dry runs, read-only reviews, WAIT, BLOCKED, expired plans, unresolved instrument mismatches and failed visual verification.
+Create at most one price alert per verified setup. The only event is price crossing into the entry zone. Never create alerts for SL, TP1 or TP2, including after an entry notification. Keep exit levels in the plan and chart.
 
-## Access
+## Eligibility
 
-Discover `alert_list` and `alert_create` in OpenMarket. Check `chart_status.access`. Alerts require the **Alerts and watchlists** add-on (`mcp:alerts`). Chart control alone does not provide that scope. If missing or `scope_insufficient`, report the pending levels and ask the user to reconnect with the add-on enabled. If the scope is present but tools are missing, report the client limitation. Never switch providers, ask for trading access, install a background process or retry without a capability change.
+- Require a live invocation, a valid conditional LONG or SHORT, fresh data, both RR checks and a verified chart. In a screen, only the selected final plan qualifies.
+- Skip all writes for `--no-alerts`, projections awaiting a break, dry runs, read-only requests, WAIT, BLOCKED, expired or invalidated setups and unverified charts. Pass `--no-alerts` to [plan.py](../scripts/plan.py) when disabled.
+- Discover `alert_list` and `alert_create`. Check `chart_status.access` for **Alerts and watchlists** (`mcp:alerts`). If missing or refused, explain what is unavailable and how to reconnect with that option. Keep the chart and written plan. Never request trading access or credentials.
 
-## Prepare and verify
+## Boundary and expiry
 
-1. Refresh trade data. Check for invalidation, expired trigger, a new close or an earlier target hit. Reassess and rerun [plan.py](../scripts/plan.py) with the latest reference before arming. Use its `alert_requests` individually. Check fields against the live schema. The key fields are `exchange`, raw `symbol`, numeric `value`, `condition` and `repeat:"once"`. Price is the default source. Prefer the default 1m evaluation interval for crossing alerts. The setup timeframe stays in the label. Do not claim tick-by-tick execution.
-2. Use `alert_list` to match venue, symbol, price source, exact value, direction, evaluation interval, repeat and state. Reuse equivalent armed alerts. Do not duplicate pending alerts, override manual pauses or rearm a fired event for the same setup. Avoid exposing unrelated account data.
-3. Check capacity if reported. Create only missing events one at a time via `alert_create`. Verify the instrument, direction, value, returned ID and status. Only `armed` counts as active. Check `creating` or `not_armed` via the list. Never retry an ambiguous write before reconciling. Stop on an unexpected market, plan limit, denial or error. Pause only a misrouted alert just created by this run via its confirmed ID if supported.
-4. Report each event's true status including reused, pending, fired and missing. Use `alert_history` to check actual triggers when requested. Do not promise a delivery channel outside what the service confirms. Leave other alerts intact. Never delete an alert implicitly.
-
-| Event | Price crossing |
+| Latest trade price | Action |
 | --- | --- |
-| Price above entry area | `cross_down` at the upper edge |
-| Price below entry area | `cross_up` at the lower edge |
-| Already in the zone including either edge | Report in zone now and skip the new entry alert |
-| Long SL / short SL | `cross_down` / `cross_up` |
-| Long TP1 and TP2 | `cross_up` at each target |
-| Short TP1 and TP2 | `cross_down` at each target |
+| Above the entry zone | One `cross_down` at the upper edge |
+| Below the entry zone | One `cross_up` at the lower edge |
+| Inside the zone, including either edge | Report that price is already in the zone. Send no alert request. |
 
-Each TP represents 50% of the original hypothetical position. A crossing is a notification, never a fill or a confirmed close. A gap can leap across the entry zone. Alerts are independent. Stop or target can trigger before entry. The review deadline and temporary chart expiry do not cancel these alerts. Remind the user to review them on invalidation. Pause remaining IDs only if requested.
+These rules apply to both sides. The nearest boundary may differ from the worst-fill price used for RR. For a single-price entry, both edges are identical.
+
+1. Refresh prices and check for invalidation or a target hit before entry. Reassess after a new close. Run the helper on the verified plan with the real last price. Keep the original expiry when rechecking the same plan.
+2. Use only the returned `alert_requests`. A valid list is empty or contains one entry request using the exact exchange and raw symbol, price source, 1m evaluation, one crossing, `repeat:"once"` and `expires_at` matching the UTC entry deadline. Stop if these differ. Never fall back to an alert without an expiry.
+3. Read `alert_list` before writing. Compare the market, source, interval, actual rule value, condition, repeat, expiry and state. A name can retain an old price after a manual edit. Reuse an equivalent armed alert. Do not duplicate a pending rule, override manual changes or pauses, or rearm a fired event for the same setup.
+4. Create only the missing entry alert. Verify its ID, status and rule through `alert_list`. Only `armed` means active. Reconcile ambiguous responses before retrying. Report pending, refused, expired or mismatched results accurately. Pause a misrouted alert only if this run just created it and its ID is verified. Never delete an alert implicitly.
+5. Report the actual crossing level, direction, expiry and verified delivery channel in one line. A price crossing does not confirm a candle close, successful retest or fill. A gap can skip the zone. Do not promise continuous monitoring or automatic cancellation on early invalidation. Leave manually edited alerts intact unless the user requests a change.

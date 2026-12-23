@@ -12,7 +12,7 @@ For a screen with no candidates there is no chart to create. Report WAIT for no 
 
 ## Conditional plan or projection
 
-When only the entry trigger remains, label it conditional and give the exact trigger. If the break itself remains hypothetical, label it a projection, include both the break and retest rules, and report alerts as inactive. Both include an entry range, SL, TP1 and TP2, worst-fill RR, expiration, cancellation and an annotated chart. A missed trigger means no entry. Avoid presenting two opposing calls.
+When only the entry trigger remains, label it conditional and give the exact trigger. If the break itself remains hypothetical, label it a projection, include both the break and retest rules, and report the entry alert as inactive. Both include an entry range, SL, TP1 and TP2, worst-fill RR, expiration, cancellation and a native chart. Keep the full summary in chat. Never add a floating plan card to the chart. A missed trigger means no entry. Avoid presenting two opposing calls.
 
 Use this compact structure. Replace the sample values and evidence. The synthetic example is for formatting only. Never send its values to a service.
 
@@ -30,10 +30,9 @@ Use this compact structure. Replace the sample values and evidence. The syntheti
 > - Tinjau ulang pukul 14:45 UTC. Jangan kejar harga jika retest terlewat.
 >
 > - **Alasan** · Struktur 1H naik. Sweep di support disusul reclaim. CVD tiga candle tertutup menguat. Resistensi 102 bisa menahan kenaikan.
-> - **Alert** · Entry 100 turun, SL 98 turun, TP1 102 naik, TP2 104 naik. *Insert actual status and channel for each.*
-> - Alert berdiri sendiri dan bisa aktif sebelum entry. Tinjau sisa alert saat skenario batal. Tidak ada order yang dikirim.
+> - **Alert entry** · Turun ke 100, aktif di OpenMarket hingga 14:45 UTC. Tidak ada order yang dikirim.
 
-Give exact dated timestamps when crossing days. State the basis of costs, source limits and any missing tick check. If modeled costs apply, label gross chart RR and report the adjusted figures separately. The combined RR assumes both targets fill. Never imply a return forecast. Avoid long indicator lists, unsupported probabilities or leverage advice.
+Verify the entry alert status before reporting it. If price is already inside, state that directly. Give exact dated timestamps when crossing days. State the basis of costs, source limits and any missing tick check. The position box displays gross RR to TP2. Report adjusted figures separately if modeled costs apply. The combined RR assumes both targets fill. Never imply a return forecast. Avoid long indicator lists, unsupported probabilities or leverage advice.
 
 ## Other outcomes
 

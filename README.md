@@ -38,7 +38,7 @@ Each skill installs independently. Uniflow Web includes the six web specialists.
 | [Verify](uniflow-verify/SKILL.md) | Checking behavior and edge cases | Reproducible checks, counterexamples and coverage limits |
 | [Critic](uniflow-critic/SKILL.md) | Exploring an existing app as a visitor | A CRITIC.md report with observed problems, evidence and retest steps |
 | [Deploy](uniflow-deploy/SKILL.md) | Preparing a review or release | Readiness findings, release evidence and a rollback plan |
-| [**Uniflow OM**](uniflow-om/SKILL.md) | Screening momentum or reviewing a Binance pair | An OpenMarket screenshot, conditional trading plan and automatic price alerts, or a reason to wait |
+| [**Uniflow OM**](uniflow-om/SKILL.md) | Screening momentum or reviewing a Binance pair | An OpenMarket chart, conditional trading plan and one entry alert, or a reason to wait |
 
 ### Install a specialist
 
@@ -93,7 +93,9 @@ With no arguments, the [automatic screener](uniflow-om/references/screener.md) c
 
 OpenMarket supplies candles and renders a temporary chart by default. The agent compares closed order flow, open interest where applicable and nearby volume profile levels. It looks for a future pullback or retest even if the current price offers poor risk to reward. The annotated PNG shows one conditional setup or a clearly labeled projection awaiting a breakout. If neither has credible levels, the agent explains why. TP1 and TP2 each cover 50% of the original position. Minimum risk to reward is 1:1 at TP1 and 1:2 at TP2, measured from the least favorable entry. Unconfirmed breakout projections do not create alerts.
 
-**A verified setup automatically requests one-time OpenMarket alerts** at entry, stop and both targets when access permits. An entry already in the zone is reported immediately. Alerts can fire independently before entry and outlive the chart. Review them when the plan expires. The skill never executes trades.
+The position diagram uses the exact entry, stop and TP2 with a dashed line at TP1. The entry zone and position span the plan's review window, subject to OpenMarket's two-bar drawing minimum. The full summary stays in chat.
+
+**Only entry can trigger a notification.** A verified setup requests one OpenMarket alert at the nearest entry boundary, expiring at the review deadline. If price is already in the zone, the agent reports it immediately and skips the alert. SL, TP1 and TP2 stay in the plan without notifications. The skill never executes trades.
 
 [Technical playbook](uniflow-om/references/analysis.md) · [Order flow](uniflow-om/references/order-flow.md) · [Alert behavior](uniflow-om/references/alerts.md) · [Chart operations](uniflow-om/references/openmarket.md)
 
